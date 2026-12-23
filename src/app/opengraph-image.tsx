@@ -41,7 +41,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", marginTop: 14, fontSize: 26 }}>MS CS @ Northeastern · open to full-time May 2027</div>
           <div style={{ display: "flex", marginTop: "auto", fontSize: 24, gap: 14 }}>
             <span style={{ color: OK }}>→</span>
-            <span style={{ color: FG0, fontWeight: 700 }}>5 h → ~10 min</span>
+            <span style={{ color: FG0, fontWeight: 700 }}>5 h+ → ~10 min</span>
             <span>testbed recovery across a 9,000+ VM fleet</span>
           </div>
           <div style={{ display: "flex", marginTop: 10, fontSize: 24, gap: 14 }}>
