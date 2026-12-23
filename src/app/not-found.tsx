@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = { title: "Not found" };
 
 /** 404 — a shell error, in the site's TUI. */
 export default function NotFound() {
   return (
-    <main className="mx-auto grid min-h-dvh max-w-[80ch] place-items-center p-[1ch]">
+    <main id="main" className="mx-auto grid min-h-dvh max-w-[80ch] place-items-center p-[1ch]">
       <section box-="round" className="pane w-full">
         <h1 className="pane-title"><span className="k">[404]</span> not found</h1>
         <p><span className="accent">$</span> cd <span className="hi">this-page</span></p>
