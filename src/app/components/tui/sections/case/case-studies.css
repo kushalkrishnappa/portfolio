@@ -18,16 +18,20 @@
   @media (min-width: 64rem) {
     .cs-sum { display: none; }
     .cs-d::details-content { content-visibility: visible; display: block; }
-    /* grid-template-rows (one auto row per tab, then 1fr) is set inline. */
     .cs { display: grid; grid-template-columns: 34ch minmax(0, 1fr); column-gap: 3ch; }
     .cs-hint { display: block; }
+    /* Every tab shares one full-height area at a fixed 2.5lh slot (--n), so each can stay
+       stuck beside a long case: the list follows the reader instead of leaving a void. */
     .cs-tab {
-      display: block; grid-column: 1; padding: .25lh 1ch; cursor: pointer; color: var(--foreground1);
+      display: block; grid-column: 1; grid-row: 1; align-self: start; height: 2.5lh;
+      margin-top: calc(var(--n) * 2.5lh); position: sticky; top: calc(2lh + var(--n) * 2.5lh);
+      padding: .25lh 1ch; cursor: pointer; color: var(--foreground1);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .cs-tab:hover { color: var(--foreground0); }
     input:not(:checked) + .cs-tab:hover .cs-mark { visibility: visible; color: var(--dim); }
     .cs-tab .cs-mark { visibility: hidden; color: var(--accent); }
-    .cs-panel { display: none; grid-column: 2; grid-row: 1 / -1;
+    .cs-panel { display: none; grid-column: 2; grid-row: 1;
       border-left: 1px solid var(--background3); padding-left: 3ch; }
     input:checked + .cs-tab { background: var(--background1); color: var(--foreground0); }
     input:checked + .cs-tab .cs-mark { visibility: visible; }
