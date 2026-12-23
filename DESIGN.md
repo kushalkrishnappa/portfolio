@@ -7,7 +7,7 @@ code disagree, the code wins; fix this file.
 ## Foundation
 
 - **WebTUI** (`@webtui/css`, MIT) supplies the base, the `box-` utility and the
-  components (typography, button, badge, table, input, textarea, pre, separator),
+  components (typography, button, badge, input, textarea, pre),
   imported in `src/app/globals.css`. Layer order is
   `theme, base, utils, components, site, utilities`, so Tailwind utilities still win.
 - **Type**: JetBrains Mono everywhere (`--font-mono` via next/font), 15px, line
