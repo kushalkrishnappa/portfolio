@@ -69,7 +69,7 @@ export default function Hero() {
             {"          "}<span className="dim">├─</span> Everpure       mts 2         2023–24{"\n"}
             {"          "}<span className="dim">└─</span> Mercedes-Benz  swe           2022{"\n"}
             {"\n"}
-            <Log d="2023–24" u="everpure">Ubuntu 14 → 22 gate, 1,500 VMs</Log>
+            <Log d="2023–24" u="everpure">1,500 dev VMs, Ubuntu 14 → 22</Log>
           </pre>
         </div>
         <div className="unit-compact" aria-hidden="true">

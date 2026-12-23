@@ -55,7 +55,7 @@ export default function Education() {
             ))}
           </ul>
           <details>
-            <summary className="dim cursor-pointer">earlier certifications ▸</summary>
+            <summary className="dim cursor-pointer">earlier certifications</summary>
             <ul marker-="tree">
               {earlier.map((c) => (
                 <li key={c.name} className="dim">

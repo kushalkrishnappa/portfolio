@@ -4,7 +4,7 @@
 @layer components {
   .cs-tab, .cs-hint { display: none; }
   .cs { border: 0; padding: 0; margin: 0; min-width: 0; }
-  @media (max-width: 63.99rem) { .cs > input { display: none; } .cs-panel ~ .cs-panel { margin-top: 2lh; padding-top: 1lh; border-top: 1px dashed var(--background3); } }
+  @media (max-width: 63.99rem) { .cs > input { display: none; } .cs-panel ~ .cs-panel { margin-top: .5lh; padding-top: .5lh; border-top: 1px dashed var(--background3); } }
 
   /* Mobile: each case is a <details>; desktop shows content regardless and hides the summary. */
   .cs-sum { cursor: pointer; list-style: none; display: block; }

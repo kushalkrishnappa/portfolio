@@ -34,7 +34,7 @@ export default function Stack() {
       </p>
       <Groups groups={skillGroups} core />
       <details className="mt-[1lh]">
-        <summary className="dim cursor-pointer">more tools ▸</summary>
+        <summary className="dim cursor-pointer">more tools</summary>
         <Groups groups={moreSkills} core={false} />
       </details>
     </>

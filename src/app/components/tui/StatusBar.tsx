@@ -33,9 +33,7 @@ export default function StatusBar() {
       if (e.metaKey || e.ctrlKey || e.altKey || el.closest("input, textarea, select, [contenteditable]")) return;
       const i = Number(e.key) - 1;
       if (i >= 0 && i < SECTIONS.length) {
-        const el = document.getElementById(SECTIONS[i].id);
-        if (el) el.scrollIntoView();
-        else location.href = `/#${SECTIONS[i].id}`; // off the home page (e.g. /blogs)
+        location.href = `/#${SECTIONS[i].id}`; // sets the hash: back button, shareable URL, :target pane highlight
       } else if (e.key === "t") {
         const cur = document.documentElement.getAttribute("data-webtui-theme");
         const next = THEMES[(THEMES.findIndex((t) => t.id === cur) + 1) % THEMES.length].id;

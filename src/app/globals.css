@@ -73,6 +73,8 @@
   .pane { --box-border-color: var(--background3); padding: 1.5lh 3ch 1lh; }
   @media (max-width: 640px) { .pane { padding: 1.5lh 2ch 1lh; } }
   .pane:hover, .pane:focus-within { --box-border-color: var(--foreground2); }
+  /* tmux-style active pane: where a jump or deep link landed */
+  .pane:is(:target, :has(:target)) { --box-border-color: var(--accent); }
   .pane-title {
     position: absolute; top: 0; left: 2ch; translate: 0 -0%;
     padding: 0 1ch; background: var(--background0); color: var(--foreground0);

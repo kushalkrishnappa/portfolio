@@ -199,7 +199,7 @@ export const caseStudies: CaseStudy[] = [
     org: "RoonCyber.AI",
     year: "2026",
     metric: "9 of 12",
-    context: "engineers on it; 25+ features in 4 months",
+    context: "engineers adopted it; 25+ features, 4 months",
     problem:
       "AI-written work drifted from its spec: requirements fell out between PRD, spec and plan, and a wrong spec surfaced in code review, days late.",
     built:

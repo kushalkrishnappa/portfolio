@@ -39,7 +39,7 @@ export const experience: Role[] = [
     bullets: [
       { text: "Cut **testbed recovery from 5+ hours to ~10 min** across 2,000 testbeds and 9,000+ VMs with a self-healing reconciliation controller.", case: "fleet" },
       { text: "Designed the **rollout-safety gate** for fleet image deploys across a 3,000-machine pool.", case: "rollout" },
-      { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff, ~7× fewer peak DB reads." },
+      { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff, ~7× fewer peak DB reads.", case: "rollout" },
     ],
   },
   {

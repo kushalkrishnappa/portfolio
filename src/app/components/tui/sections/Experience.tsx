@@ -44,7 +44,7 @@ export default function Experience() {
             <Commit main end={last && !r.previously}>
               <h3 className="text-balance text-[var(--foreground0)]">
                 <span className="hi">{r.org}</span><span className="dim">{"\u00a0·"}</span>{" "}
-                <span className="font-normal text-[var(--foreground1)]">{r.title}</span>
+                <span className="font-normal text-[var(--foreground1)] whitespace-nowrap">{r.title}</span>
               </h3>
               <p className="dim">
                 <span className="accent whitespace-nowrap">{r.period}</span>{"\u00a0· "}
