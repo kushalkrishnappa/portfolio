@@ -113,7 +113,7 @@ export default function FleetSim() {
   }, [cols]);
 
   return (
-    <div ref={box} className="relative overflow-hidden">
+    <div ref={box} className="fleet-sim relative overflow-hidden">
       <span ref={probe} aria-hidden="true" className="invisible absolute whitespace-pre">0000000000</span>
       <p className="sr-only">Simulation: failed testbeds are detected and restored automatically by the reconciler.</p>
       <div aria-hidden="true">
