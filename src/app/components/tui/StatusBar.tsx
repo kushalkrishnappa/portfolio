@@ -77,14 +77,14 @@ export default function StatusBar() {
           </Link>
         ))}
       </nav>
-      <span className="ml-auto flex items-center gap-x-[1ch] md:gap-x-[2ch]">
-        <label className="flex items-center gap-x-[1ch]">
+      <span className="ml-auto flex min-w-0 items-center gap-x-[1ch] md:gap-x-[2ch]">
+        <label className="flex min-w-0 items-center gap-x-[1ch]">
           <span className="dim hidden sm:inline">theme <kbd>t</kbd></span>
           <select
             value={theme}
             aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
-            className="[field-sizing:content] pr-[2ch] max-w-[8ch] sm:max-w-[10ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
+            className="[field-sizing:content] min-w-0 pr-[2ch] max-w-[8ch] sm:max-w-[10ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
           >
             {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>

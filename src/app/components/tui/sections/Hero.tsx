@@ -74,9 +74,11 @@ export default function Hero() {
           <p><span className="dim">Active: </span><span className="ok">active (seeking)</span> <span className="spin" aria-hidden="true" /></p>
           <p><span className="dim">Location: </span>Boston, MA</p>
           <p className="dim">CGroup: /roles</p>
-          <p><span className="dim">├─</span> RoonCyber.AI <span className="dim">swe co-op 2026</span></p>
-          <p><span className="dim">├─</span> Everpure <span className="dim">mts 2 2023–24</span></p>
-          <p><span className="dim">└─</span> Mercedes-Benz <span className="dim">swe 2022</span></p>
+          <div className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-[2ch]">
+            <p><span className="dim">├─</span> RoonCyber.AI</p><p className="dim">swe co-op · 2026</p>
+            <p><span className="dim">├─</span> Everpure</p><p className="dim">mts 2 · 2023–24</p>
+            <p><span className="dim">└─</span> Mercedes-Benz</p><p className="dim">swe · 2022</p>
+          </div>
         </div>
       </figure>
     </div>
