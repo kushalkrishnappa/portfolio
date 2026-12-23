@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import localFont from "next/font/local";
 import { profile } from "@/data/profile";
@@ -20,6 +20,9 @@ const SITE_URL = "https://kushalkrishnappa.com";
 const SITE_TITLE = "Kushal Krishnappa — Backend & Platform Engineer";
 const SITE_DESCRIPTION =
   "Kushal Krishnappa, backend & platform engineer: self-healing fleets, tenant isolation and alerting within a minute, in Go, Temporal and AWS. Open to full-time roles from May 2027.";
+
+// Mobile browser chrome matches the default (Osmium) background.
+export const viewport: Viewport = { themeColor: "#1f1d2d" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
