@@ -136,6 +136,7 @@
     }
     *, *::before, *::after { animation: none !important; transition: none !important; }
     header, footer, form, .fleet-sim, .hero-actions, .cs-hint, .cs-sum-mark { display: none !important; }
+    .cs-sum > .block { padding-left: 3ch !important; } /* metric under the title once the 2ch marker is gone */
     .cs-d::details-content { content-visibility: visible; display: block; }
     figure, pre, li, .impact-cell { break-inside: avoid; }
     h2, h3, .pane-title { break-after: avoid; }
