@@ -81,6 +81,9 @@ const personJsonLd = {
   jobTitle: "Backend & Platform Engineer",
   email: `mailto:${profile.email}`,
   sameAs: profile.socials.map((s) => s.url),
+  address: { "@type": "PostalAddress", addressLocality: "Boston", addressRegion: "MA", addressCountry: "US" },
+  alumniOf: ["Northeastern University", "PES University"].map((name) => ({ "@type": "CollegeOrUniversity", name })),
+  knowsAbout: profile.chips,
 };
 
 export default function RootLayout({
