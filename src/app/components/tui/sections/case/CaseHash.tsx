@@ -14,7 +14,8 @@ export default function CaseHash() {
       const r = document.getElementById("cs-" + a.id.slice(5)) as HTMLInputElement | null;
       if (r) r.checked = true;
       const d = a.querySelector("details");
-      if (d) d.open = true;
+      // phones: a deep link opens only its case, so the accordion doesn't keep growing
+      if (d) details().forEach((x) => (x.open = x === d || desk.matches));
       a.scrollIntoView({ block: "start" });
     };
     const pick = (e: Event) => {
