@@ -103,6 +103,7 @@
   }
   ul[marker-~=tree] > li:last-child::after { bottom: auto; height: .5lh; }
 
+  kbd::before { content: "["; } kbd::after { content: "]"; }
   .skip { position: absolute; left: 1ch; top: -3lh; z-index: 60; padding: 0 1ch; background: var(--accent); color: var(--background0); }
   .skip:focus { top: .25lh; }
   .hi { color: var(--foreground0); }

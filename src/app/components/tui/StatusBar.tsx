@@ -54,11 +54,12 @@ export default function StatusBar() {
         aria-label="Jump to section"
         value=""
         onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
-        className="lg:hidden min-w-0 bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+        className="lg:hidden w-[7ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
       >
         <option value="">~ jump</option>
         {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
+      <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch] lg:hidden">▾</span>
       <nav aria-label="Sections" className="hidden lg:flex gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
           <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
@@ -74,10 +75,11 @@ export default function StatusBar() {
             value={theme}
             aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
-            className="max-w-[8ch] sm:max-w-[10ch] bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
+            className="max-w-[8ch] sm:max-w-[10ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
           >
             {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
+          <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch]">▾</span>
         </label>
         <a href={RESUME_HREF} download="KushalKrishnappa.pdf" className="accent font-bold">[résumé ↓]</a>
       </span>

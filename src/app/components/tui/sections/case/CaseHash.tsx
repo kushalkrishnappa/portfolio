@@ -9,8 +9,10 @@ export default function CaseHash() {
     // desktop always shows content; ::details-content covers new browsers, this covers the rest
     const sync = () => { if (desk.matches) details().forEach((d) => (d.open = true)); };
     const go = () => {
-      const a = document.getElementById(location.hash.slice(1));
-      if (!a?.id.startsWith("case-") || !a.matches(".cs-panel")) return;
+      const id = location.hash.slice(1);
+      if (!id.startsWith("case-")) return;
+      const a = document.getElementById(id);
+      if (!a?.matches(".cs-panel")) return;
       const r = document.getElementById("cs-" + a.id.slice(5)) as HTMLInputElement | null;
       if (r) r.checked = true;
       const d = a.querySelector("details");
