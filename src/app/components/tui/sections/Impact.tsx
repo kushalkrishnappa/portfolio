@@ -32,7 +32,7 @@ export default function Impact() {
 
       <FleetSim />
 
-      <ul className="grid grid-cols-2 gap-x-[1ch] lg:grid-cols-4">
+      <ul className="grid gap-x-[1ch] sm:grid-cols-2 lg:grid-cols-4">
         {STATS.map((s) => (
           <li key={s.ctx} box-="square" className="impact-cell max-sm:px-[1.5ch] sm:px-[2ch]">
             <strong className={`block leading-[1.2] ${s.n.length > 8 ? "text-[1.2em] sm:text-[1.6em]" : "text-[1.6em]"} text-[var(--foreground0)]`}>{s.n}</strong>

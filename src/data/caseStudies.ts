@@ -76,6 +76,7 @@ export const caseStudies: CaseStudy[] = [
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
     built:
       "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, and a wait for running tests.",
+    chose: "A plug-in interface, not a testbed-only gate: other teams implement check / request / cancel with their own state checks.",
     result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a read-through cache built with a partner team cut peak DB reads ~7×.",
     link: {
       href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",

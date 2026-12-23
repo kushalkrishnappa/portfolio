@@ -124,8 +124,8 @@ export default function FleetSim() {
           </div>
         ))}
         <p className="mt-[.5lh] min-h-[2lh]">
-          <span className="hi">reconciler</span>
-          <span className="dim"> · {frame.snap} restoring · {frame.rebuild} rebuilding · {frame.human} waiting on a human</span>
+          <span className="hi max-sm:hidden">reconciler · </span>
+          <span className="dim">{frame.snap} restoring · {frame.rebuild} rebuilding · {frame.human} waiting on a human</span>
           <span className="dim"> · sim</span>
         </p>
       </div>

@@ -29,6 +29,8 @@ export default function Hero() {
           <strong className="accent">Backend &amp; platform engineer</strong>
           <span className="dim"> · </span>
           <span className="text-[var(--foreground1)]">open to full-time from May 2027</span>
+          <br />
+          <span className="dim">2.5 years full-time + an 8-month co-op</span>
         </p>
 
         <p style={line(7)} className="max-w-[60ch]">
