@@ -72,7 +72,8 @@ export default function ContactForm() {
         <p role="status" aria-live="polite" className={status.type === "success" ? "ok" : status.type === "error" ? "hi" : "dim"}>
           {status.type === "error" && "✗ "}{status.type === "success" && "✓ "}
           {status.message || "Goes straight to my inbox."}
-          {status.type === "error" && <> Or email <a href={`mailto:${profile.email}`} className="hi">{profile.email}</a>.</>}
+          {/* the draft carries what they typed, so a failed send costs no retyping */}
+          {status.type === "error" && <> Or email it to <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Hello from ${form.name || "your site"}`)}&body=${encodeURIComponent(form.message)}`} className="hi">{profile.email}</a>.</>}
         </p>
       </div>
     </form>
