@@ -39,7 +39,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "2,000 OpenStack testbeds (9,000+ VMs). A failed one waited hours for a contractor, a Slack thread and a script that rebuilt 8 at a time.",
     built:
-      "An event-driven reconciliation controller on Temporal: one workflow per testbed under a semaphore sized live from Consul, and routes each failure to a snapshot restore or a full rebuild.",
+      "An event-driven reconciliation controller on Temporal that runs one workflow per testbed under a semaphore sized live from Consul and routes each failure to a snapshot restore or a full rebuild.",
     chose: "Act only on system-raised offlines. An engineer's deliberate offline looks identical to a failure, so the controller checks who set the state and never undoes it.",
     result: "Recovery fell from 5+ hours to about 10 minutes; testbed pool availability stayed above 95% during recovery.",
     stack: ["Python", "Go", "Temporal", "RabbitMQ", "Consul", "OpenStack"],
@@ -75,8 +75,8 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
     built:
-      "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, test-aware gating that waits for running tests.",
-    result: "Restarts roll through a pool in bounded waves. Then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a read-through cache built with a partner team cut peak DB reads ~7×.",
+      "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, and a wait for running tests.",
+    result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a read-through cache built with a partner team cut peak DB reads ~7×.",
     link: {
       href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",
       label: "rebuilt in Go and open-sourced by the deployer's maintainer",

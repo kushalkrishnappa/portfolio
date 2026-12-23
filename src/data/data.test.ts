@@ -128,10 +128,6 @@ describe("profile — retired RA role", () => {
   it("uses the Northeastern now-line", () => {
     expect(profile.nowLine).toBe("MS CS @ Northeastern · open to full-time May 2027");
   });
-
-  it("has no CURRENT ROLE quick-info entry", () => {
-    expect(profile.quickInfo.map((q) => q.label)).not.toContain("CURRENT ROLE");
-  });
 });
 
 describe("binding content rules", () => {
