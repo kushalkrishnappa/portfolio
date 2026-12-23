@@ -48,7 +48,7 @@ export default function StatusBar() {
   return (
     <header className="sticky top-0 z-50 flex items-center gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
       <Link href="/#about" className="font-bold no-underline">
-        <span className="accent">kk</span><span className="dim">@</span><span className="max-md:hidden">krishnappa</span>
+        <span className="accent"><span className="md:hidden">kk</span><span className="max-md:hidden">kushal</span></span><span className="dim">@</span><span className="max-md:hidden">krishnappa</span>
       </Link>
       <select
         aria-label="Jump to section"
