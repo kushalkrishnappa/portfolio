@@ -53,6 +53,9 @@
   /* Everforest's grey text sits under AA on its raised surface; pull it toward fg0. */
   [data-webtui-theme|=everforest] { --foreground1: color-mix(in oklab, var(--gray2) 50%, var(--fg)); --dim-mix: 15%; }
 
+  /* Secondary text: --foreground2 alone sits near 3.8:1, so mix it toward --foreground1. */
+  [data-webtui-theme] { --dim: color-mix(in oklab, var(--foreground2) var(--dim-mix, 50%), var(--foreground1)); }
+
   html { scroll-behavior: smooth; scroll-padding-top: 3lh; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   /* WebTUI sets break-all for grid-perfect terminals; prose must wrap on words. */
@@ -79,8 +82,7 @@
   /* Links keep their text colour (WebTUI greys them); the underline marks them. */
   a:not([is-~=button]), p a:not([is-~=button]), li a:not([is-~=button]) { color: inherit; text-decoration-color: var(--foreground2); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--accent); }
-  /* --foreground2 sits at ~3.8:1 in most themes; halfway to --foreground1 clears AA. */
-  .dim { color: color-mix(in oklab, var(--foreground2) var(--dim-mix, 50%), var(--foreground1)); }
+  .dim { color: var(--dim); }
   p, li, dd { text-wrap: pretty; }
   h1, h2, h3, h4, summary { text-wrap: balance; }
 

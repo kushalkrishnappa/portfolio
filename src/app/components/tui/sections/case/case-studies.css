@@ -36,7 +36,7 @@
 
   .cs-psr { display: grid; grid-template-columns: 8ch minmax(0, 1fr); column-gap: 1ch; row-gap: .5lh; }
   @media (max-width: 40rem) { .cs-psr { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .cs-psr dd { margin-bottom: .5lh; } }
-  .cs-psr dt { color: var(--foreground2); }
+  .cs-psr dt { color: var(--dim); }
   .cs-psr dd { color: var(--foreground1); }
 
   /* Box-drawing art: never wrap; scroll inside its own box on narrow screens. */
