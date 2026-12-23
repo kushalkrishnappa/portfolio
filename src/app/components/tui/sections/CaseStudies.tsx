@@ -42,7 +42,7 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
       <dl className="cs-psr mt-[1lh]">
         <dt>problem</dt><dd>{c.problem}</dd>
         <dt>built</dt><dd>{c.built}</dd>
-        {c.chose && <><dt>chose</dt><dd>{c.chose}</dd></>}
+        {c.chose && <><dt>decision</dt><dd>{c.chose}</dd></>}
         <dt>result</dt>
         <dd>
           <span className="hi">{c.result}</span>
