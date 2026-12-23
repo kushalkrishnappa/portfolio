@@ -17,8 +17,9 @@ export default function Impact() {
     <div className="flex flex-col gap-[1lh]">
       <figure>
         <figcaption>
-          <span className="hi">5 h+ → ~10 min testbed recovery</span>
-          <span className="text-[var(--foreground1)]"> · 9,000+ VM fleet</span>
+          {/* the page's biggest win reads at the same scale as the grid below, not smaller */}
+          <strong className="block leading-[1.2] text-[1.6em] text-[var(--foreground0)]">5 h+ → ~10 min</strong>
+          <span className="text-[var(--foreground1)]">testbed recovery · 9,000+ VM fleet</span>
           <span className="dim"> · <span className="whitespace-nowrap">Pure Storage <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim underline">→ case</a></span></span>
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
