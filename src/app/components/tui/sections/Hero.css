@@ -18,6 +18,9 @@
   @media (max-width: 40rem) {
     .unit-full { display: none; }
     .unit-compact { display: block; overflow-wrap: anywhere; }
+  }
+  /* 2×2 when the row can't hold all four: phones, and the narrow left column of the 2-col hero below xl. */
+  @media (max-width: 40rem), (min-width: 64rem) and (max-width: 79.99rem) {
     .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5lh 0; }
     .hero-actions > a:not([box-]) { width: calc(100% - 1ch); justify-self: center; }
     .hero-actions > a { width: 100%; justify-content: center; text-align: center; }

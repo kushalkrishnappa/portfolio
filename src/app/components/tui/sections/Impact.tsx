@@ -19,7 +19,7 @@ export default function Impact() {
         <figcaption>
           <span className="hi">5 h+ → ~10 min testbed recovery</span>
           <span className="text-[var(--foreground1)]"> · 9,000+ VM fleet</span>
-          <span className="dim"> · Everpure <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim whitespace-nowrap underline">→ case</a></span>
+          <span className="dim"> · <span className="whitespace-nowrap">Everpure <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim underline">→ case</a></span></span>
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
           <span className="dim">before</span>
