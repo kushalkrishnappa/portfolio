@@ -8,7 +8,7 @@ function Bullet({ text, case: id }: B) {
       {text.split("**").map((part, i) =>
         i % 2 ? <strong key={i} className="hi">{part}</strong> : part,
       )}
-      {id && <> <a href={`#case-${id}`} className="dim no-underline hover:underline">→ case</a></>}
+      {id && <> <a href={`#case-${id}`} className="dim no-underline hover:underline whitespace-nowrap">→ case</a></>}
     </li>
   );
 }
@@ -47,8 +47,8 @@ export default function Experience() {
                 <span className="font-normal text-[var(--foreground1)]">{r.title}</span>
               </h3>
               <p className="dim">
-                <span className="accent whitespace-nowrap">{r.period}</span>
-                <span className="whitespace-nowrap">&nbsp;·&nbsp;{r.location.replace(/ /g, "\u00a0")}</span>
+                <span className="accent whitespace-nowrap">{r.period}</span>{"\u00a0· "}
+                <span className="whitespace-nowrap">{r.location}</span>
               </p>
               <p className="mt-[.5lh] flex flex-wrap gap-x-[1ch] gap-y-[.25lh]">
                 <span className="sr-only">Stack:</span>
