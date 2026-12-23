@@ -1,7 +1,7 @@
 @layer components {
   .impact-cell { --box-border-color: var(--background3); }
   .impact-cell::before { content: ""; } /* drop WebTUI's "- " list marker; box border uses ::before */
-  .impact-bar { display: block; height: .75lh; align-self: center; background: repeating-linear-gradient(90deg, var(--foreground2) 0 1px, transparent 1px 3px); outline: 1px solid var(--foreground2); outline-offset: -1px; transform-origin: left; }
+  .impact-bar { display: block; height: .75lh; align-self: center; background: color-mix(in oklab, var(--foreground2) 40%, transparent); outline: 1px solid var(--foreground2); outline-offset: -1px; transform-origin: left; }
   .impact-bar-after { background: var(--accent); outline: 0; }
 
   /* Bars grow once as they scroll into view; browsers without scroll timelines show them static. */

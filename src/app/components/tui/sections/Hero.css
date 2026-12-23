@@ -15,7 +15,7 @@
     .unit-full { display: none; }
     .unit-compact { display: block; overflow-wrap: anywhere; }
     .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5lh 0; }
-    .hero-actions > a:not([box-]) { width: calc(100% - 2ch); justify-self: center; }
+    .hero-actions > a:not([box-]) { width: calc(100% - 1ch); justify-self: center; }
     .hero-actions > a { width: 100%; justify-content: center; text-align: center; }
   }
 }
