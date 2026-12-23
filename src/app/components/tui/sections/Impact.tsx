@@ -5,10 +5,10 @@ const caseLabel = (id: string) => `case study: ${caseStudies.find((c) => c.id ==
 
 // Figures from the Dec 2026 résumé. Context lines stay ≤45 chars.
 const STATS = [
-  { n: "9 of 12", ctx: "engineers adopted the AI workflow I co-built", at: "RoonCyber.AI", id: "harness" },
+  { n: "9 of 12", ctx: "engineers adopted the dev harness I co-built", at: "RoonCyber.AI", id: "harness" },
   { n: "0 dupes", ctx: "or dropped alerts, by design", at: "RoonCyber.AI", id: "alerts" },
   { n: "3 weeks", ctx: "takeover to launch, on the board's date", at: "RoonCyber.AI", id: "identities" },
-  { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Pure Storage", id: "rollout" },
+  { n: "~7×", ctx: "fewer peak DB reads after the retry-storm fix", at: "Pure Storage", id: "rollout" },
 ];
 
 /** Headline numbers: one before/after bar for the biggest win, then a grid. */

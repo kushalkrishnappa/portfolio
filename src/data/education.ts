@@ -7,7 +7,7 @@ export const education: Education[] = [
     period: "Jan 2025 – May 2027",
     gpa: "4.0/4.0",
     projects: [
-      "Multithreaded key-value server in C (pthreads): 7K+ requests at 16 threads, zero corrupt reads",
+      "Multithreaded key-value server in C (pthreads): 7,000+ requests at 16 threads, zero corrupt reads",
       "Agentic RAG over SEC 10-K filings: recall@5 0.67 → 1.00",
       "Calendar app (pair project) on an AVL-balanced interval tree, 368 tests, mutation-tested",
     ],

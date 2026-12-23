@@ -37,7 +37,7 @@ export const caseStudies: CaseStudy[] = [
     metric: "5 h+ → ~10 min",
     context: "testbed recovery across 9,000+ VMs",
     problem:
-      "2,000 OpenStack testbeds (9,000+ VMs). A failed one waited hours for a contractor, a Slack thread and a script that rebuilt 8 at a time.",
+      "2,000 OpenStack testbeds (9,000+ VMs). A failed testbed waited hours on a contractor, a Slack thread and a script that rebuilt 8 at a time.",
     built:
       "An event-driven reconciliation controller on Temporal: one workflow per testbed, a concurrency limit read live from Consul, and each failure routed to a snapshot restore or a full rebuild.",
     chose: "Act only on system-raised offlines. An engineer's deliberate offline looks identical to a failure, so the controller checks who set the state and never undoes it.",
@@ -75,7 +75,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
     built:
-      "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, and a wait for running tests.",
+      "The gate Dominator, the fleet image deployer, checks before any restart: per-group concurrency budgets in Consul, and a wait for running tests.",
     chose: "A plug-in interface on the deployer's existing check\u00a0/\u00a0request\u00a0/\u00a0cancel hook, not a testbed-only gate: other teams plug in their own state checks.",
     result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a partner team's read-through cache cut peak DB reads ~7×.",
     link: {
@@ -174,7 +174,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "An enterprise prospect needed programmatic API access to a multi-tenant platform, with no path from one tenant's key to another's data.",
     built:
-      "Designed the request path: hashed, prefixed keys shown once; a format check before any DB work; the tenant taken from the key, never the URL; row-level security set per transaction; one opaque 401 for every bad key; pub/sub eviction so a revoke beats the cache.",
+      "Designed the request path: hashed, prefixed keys shown once; a format check before any DB work; the tenant taken from the key, never the URL; row-level security set per transaction; one opaque 401 for every bad key; pub/sub eviction so a revoked key leaves the cache in seconds.",
     chose: "Validate keys against the primary, not a replica, so a just-revoked key can't pass on replica lag.",
     result: "The design was later reused to secure the platform's MCP server.",
     stack: ["Go", "Postgres RLS", "SHA-256"],
@@ -244,7 +244,7 @@ export const sideProjects: SideProject[] = [
     name: "beacon",
     href: "https://github.com/kap-theorem/beacon",
     stack: "go · temporal",
-    blurb: "Notification service: hashed API keys, idempotency keys, rate limits, one workflow per message, DLQ replay.",
+    blurb: "Notification service: hashed API keys, idempotency keys, rate limits, one workflow per message, dead-letter replay.",
     note: "primary author · 90% coverage gate",
   },
   {
@@ -271,7 +271,7 @@ export const sideProjects: SideProject[] = [
     name: "context-compaction-bench",
     href: "https://github.com/kushalkrishnappa/context-compaction-bench",
     stack: "python · vllm",
-    blurb: "LLM-agent benchmark: across 4,810 GH200 episodes, traced the accuracy drop from context compaction (68% → 59–63%) to skipped writes.",
+    blurb: "LLM-agent benchmark: across 4,810 episodes on GH200 GPUs, context compaction cut accuracy from 68% to 59–63%; traced the drop to skipped writes.",
     note: "team project",
   },
 ];

@@ -25,9 +25,9 @@ export const experience: Role[] = [
     period: "Jan – Aug 2026",
     stack: ["Go", "Postgres", "Neo4j", "AWS SQS", "React", "Claude Code"],
     bullets: [
-      { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule in 13 PRs, from Neo4j privilege queries to AWS IAM dormancy." },
+      { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule in 13 PRs, from Neo4j privilege queries to dormant-identity detection on AWS IAM." },
       { text: "Built **real-time AI-security alerting**: zero duplicate or dropped alerts across tenants, critical risks flagged within 60\u00a0s." },
-      { text: "Co-built an **8-stage agentic dev harness**, PRD to PR with a human approval gate at each stage: 9 of 12 engineers shipped 25+ features in 4 months." },
+      { text: "Co-built an **8-stage agentic dev harness** that takes a requirements doc to a pull request, with a human approval gate at each stage; 9 of 12 engineers shipped 25+ features with it in 4 months." },
     ],
   },
   {
