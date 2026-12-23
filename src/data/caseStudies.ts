@@ -103,7 +103,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "alerts",
-    title: "AI-security alert bell",
+    title: "AI-security alerting",
     org: "RoonCyber.AI",
     year: "2026",
     metric: "0 dupes, 0 drops",
@@ -166,7 +166,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "auth",
-    title: "Multi-tenant API-key auth",
+    title: "Multi-tenant API keys",
     org: "RoonCyber.AI",
     year: "2026",
     metric: "5 min → seconds",
