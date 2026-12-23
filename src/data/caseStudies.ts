@@ -80,7 +80,7 @@ export const caseStudies: CaseStudy[] = [
     result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a partner team's read-through cache cut peak DB reads ~7×.",
     link: {
       href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",
-      label: "rebuilt in Go and open-sourced by the deployer's maintainer",
+      label: "Later rebuilt in Go and open-sourced by the deployer's maintainer",
     },
     stack: ["Python", "Consul", "Dominator"],
     diagram: art`
