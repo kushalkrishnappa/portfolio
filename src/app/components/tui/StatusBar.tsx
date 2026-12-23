@@ -48,7 +48,7 @@ export default function StatusBar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 flex items-center gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
+    <header className="sticky top-0 z-50 flex items-center whitespace-nowrap gap-x-[1ch] sm:gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
       <Link href="/#about" className="font-bold no-underline">
         <span className="accent"><span className="md:hidden">kk</span><span className="max-md:hidden">kushal</span></span><span className="dim">@</span><span className="max-md:hidden">krishnappa</span>
       </Link>
@@ -76,7 +76,7 @@ export default function StatusBar() {
             value={theme}
             aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
-            className="max-w-[10ch] bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
+            className="max-w-[8ch] sm:max-w-[10ch] bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
           >
             {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
