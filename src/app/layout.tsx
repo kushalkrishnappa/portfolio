@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { profile } from "@/data/profile";
 import { THEMES, DEFAULT_THEME } from "@/app/components/tui/themes";
 
-const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
+// Self-hosted JetBrains Mono (OFL), variable weight. Google's build lacks the
+// box-drawing and arrow glyphs the ASCII diagrams need; this subset keeps them.
+const mono = localFont({
+  src: "../assets/fonts/JetBrainsMono-var.woff2",
+  variable: "--font-mono",
+  weight: "100 800",
+  display: "swap",
+});
 
 const SITE_URL = "https://kushalkrishnappa.com";
 const SITE_TITLE = "Kushal Krishnappa — Backend & Platform Engineer";

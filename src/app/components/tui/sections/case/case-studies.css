@@ -27,12 +27,9 @@
   .cs-psr dt { color: var(--foreground2); }
   .cs-psr dd { color: var(--foreground1); }
 
-  /* Box-drawing art: never wrap; scroll inside its own box on narrow screens.
-     The JetBrains Mono subset has no box-drawing glyphs and next/font's metric
-     fallback (Arial) draws them ~1.6ch wide, so skip it for real monospace. */
+  /* Box-drawing art: never wrap; scroll inside its own box on narrow screens. */
   .cs pre.cs-art {
     white-space: pre; overflow-x: auto; line-height: 1.2; padding: 1lh 2ch; background: var(--background1);
-    font-family: "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
   }
 
   .cs-ls > li::before { content: none; }
