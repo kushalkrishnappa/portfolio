@@ -10,7 +10,7 @@ function Groups({ groups }: { groups: typeof skillGroups }) {
       {groups.map((g) => (
         <li key={g.label} className="flex flex-wrap">
           <h3 className="w-[26ch] shrink-0 font-normal text-[var(--foreground1)]">{g.label}</h3>
-          <p className="basis-full pl-[2ch] sm:basis-0 sm:flex-1 sm:pl-0">
+          <p className="basis-full pl-[2ch] lg:basis-0 lg:flex-1 lg:pl-0">
             {g.skills.map((s, i) => (
               <span key={s}>
                 {/* separator trails its item, so a wrapped line never starts with "·" */}
