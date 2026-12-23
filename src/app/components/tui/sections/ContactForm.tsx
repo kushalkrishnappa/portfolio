@@ -1,0 +1,72 @@
+"use client";
+import { useId, useState, type ChangeEvent, type FormEvent } from "react";
+
+const EMPTY = { name: "", email: "", message: "" };
+
+/**
+ * Posts { name, email, message } to /api/contact (the route re-checks all three).
+ * Inputs are `required` (email `type="email"`) so the browser validates first.
+ */
+export default function ContactForm() {
+  const uid = useId();
+  const [form, setForm] = useState(EMPTY);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<{ type: "success" | "error" | null; message: string }>({ type: null, message: "" });
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setSending(true);
+    setStatus({ type: null, message: "" });
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setStatus({ type: "success", message: "Message sent. I'll get back to you soon." });
+        setForm(EMPTY);
+      } else {
+        setStatus({ type: "error", message: data.error || "Failed to send message. Please try again." });
+      }
+    } catch {
+      setStatus({ type: "error", message: "Network error. Please check your connection and try again." });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+
+  const field = "w-full min-w-0 focus-visible:outline focus-visible:outline-[var(--accent)]";
+  return (
+    <form onSubmit={onSubmit} aria-labelledby={`${uid}-cap`} className="flex flex-col gap-[1lh]">
+      <h3 id={`${uid}-cap`} className="dim"># send a message</h3>
+      <div className="grid gap-[1lh] sm:grid-cols-2 sm:gap-x-[2ch]">
+        <label className="flex flex-col">
+          <span><span className="hi">name</span><span className="dim">:</span></span>
+          <input type="text" name="name" autoComplete="name" required value={form.name} onChange={onChange} disabled={sending} className={field} />
+        </label>
+        <label className="flex flex-col">
+          <span><span className="hi">email</span><span className="dim">:</span></span>
+          <input type="email" name="email" autoComplete="email" required value={form.email} onChange={onChange} disabled={sending} className={field} />
+        </label>
+      </div>
+      <label className="flex flex-col">
+        <span><span className="hi">message</span><span className="dim">:</span></span>
+        <textarea name="message" rows={4} required value={form.message} onChange={onChange} disabled={sending} className={field} />
+      </label>
+      <div className="flex flex-wrap items-center gap-x-[2ch] gap-y-[1lh]">
+        <button type="submit" disabled={sending} size-="small" className="font-bold">
+          {sending ? "sending…" : <>send<span aria-hidden="true"> ↵</span></>}
+        </button>
+        <p role="status" aria-live="polite" className={status.type === "success" ? "ok" : status.type === "error" ? "hi" : "dim"}>
+          {status.type === "error" && "✗ "}{status.type === "success" && "✓ "}
+          {status.message || "Goes straight to my inbox."}
+        </p>
+      </div>
+    </form>
+  );
+}

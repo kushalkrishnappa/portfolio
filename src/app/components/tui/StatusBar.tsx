@@ -1,9 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { THEMES, DEFAULT_THEME } from "./themes";
-import { SECTIONS } from "./sections";
-
-export const RESUME_HREF = "/files/KushalKrishnappa.pdf";
+import { SECTIONS, RESUME_HREF } from "./sections";
 
 function setTheme(id: string) {
   document.documentElement.setAttribute("data-webtui-theme", id);

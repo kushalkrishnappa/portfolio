@@ -16,7 +16,7 @@ export const education: Education[] = [
       "Foundations of AI",
     ],
     projects: [
-      "Multithreaded key-value server in C, with a concurrency stress test that catches torn writes",
+      "Multithreaded key-value server in C (pthreads): 7K+ requests at 16 threads, zero corrupt reads",
       "Agentic RAG over SEC 10-K filings: recall@5 0.67 → 1.00",
       "Calendar app on an AVL-balanced interval tree, 368 tests plus mutation testing",
     ],

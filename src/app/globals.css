@@ -60,6 +60,9 @@
     font-weight: var(--font-weight-bold); line-height: 1lh; white-space: nowrap;
   }
   .pane-title .k { color: var(--accent); }
+  /* Links keep their text colour (WebTUI greys them); the underline marks them. */
+  a, p a, li a, blockquote a { color: inherit; text-decoration-color: var(--foreground2); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
   .dim { color: var(--foreground2); }
   .hi { color: var(--foreground0); }
   .accent { color: var(--accent); }
