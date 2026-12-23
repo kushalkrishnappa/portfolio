@@ -1,5 +1,8 @@
 import "./Impact.css";
 import FleetSim from "./FleetSim";
+import { caseStudies } from "@/data/caseStudies";
+
+const caseLabel = (id: string) => `case study: ${caseStudies.find((c) => c.id === id)?.title}`;
 
 // Figures from the Dec 2026 résumé. Context lines stay ≤45 chars.
 const STATS = [
@@ -17,7 +20,7 @@ export default function Impact() {
         <figcaption>
           <span className="hi">5 h+ → ~10 min testbed recovery</span>
           <span className="text-[var(--foreground1)]"> · 9,000+ VM fleet</span>
-          <span className="dim"> · Everpure <a href="#case-fleet" className="dim whitespace-nowrap underline">→ case</a></span>
+          <span className="dim"> · Everpure <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim whitespace-nowrap underline">→ case</a></span>
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
           <span className="dim">before</span>
@@ -37,7 +40,7 @@ export default function Impact() {
           <li key={s.ctx} className="impact-cell">
             <strong className={`block leading-[1.2] ${s.n.length > 8 ? "text-[1.2em] sm:text-[1.6em]" : "text-[1.6em]"} text-[var(--foreground0)]`}>{s.n}</strong>
             <span className="block">{s.ctx}</span>
-            <span className="block dim">{s.at} <a href={`#case-${s.id}`} className="dim whitespace-nowrap">→ case</a></span>
+            <span className="block dim">{s.at} <a href={`#case-${s.id}`} aria-label={caseLabel(s.id)} className="dim whitespace-nowrap">→ case</a></span>
           </li>
         ))}
       </ul>

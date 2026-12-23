@@ -92,8 +92,13 @@
   /* Themes tint headings (yellow on latte fails AA); hierarchy comes from weight, not hue. */
   h1, h2, h3, h4, h5, h6 { color: var(--foreground0); }
   /* Links keep their text colour (WebTUI greys them); the underline marks them. */
-  a:not([is-~=button]), p a:not([is-~=button]), li a:not([is-~=button]) { color: inherit; text-decoration-color: var(--foreground2); text-underline-offset: 3px; }
-  a:hover { text-decoration-color: var(--accent); }
+  /* :where keeps this at zero specificity so .hi/.dim on a link still win */
+  :where(a:not([is-~=button])) { color: inherit; text-decoration-color: var(--foreground2); text-underline-offset: 3px; }
+  a:not([is-~=button]):hover { text-decoration-line: underline; text-decoration-color: var(--accent); }
+  [is-~=button][box-]:hover { color: var(--accent); --box-border-color: var(--accent); }
+  [is-~=button]:not([box-]):hover { filter: brightness(1.1); }
+  /* WebTUI's button.css drops the outline; keyboard users need it back */
+  [is-~=button]:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
   .dim { color: var(--dim); }
   p, li, dd { text-wrap: pretty; }
   h1, h2, h3, h4, summary { text-wrap: balance; }

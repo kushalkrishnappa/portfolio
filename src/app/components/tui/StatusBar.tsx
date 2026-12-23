@@ -16,21 +16,26 @@ export default function StatusBar() {
   const [active, setActive] = useState<string>("");
 
   useEffect(() => {
-    const seen = new Set<string>();
-    const io = new IntersectionObserver((es) => {
-      es.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
-      const cur = SECTIONS.findLast((s) => seen.has(s.id));
-      if (cur) setActive(cur.id);
-    }, { rootMargin: "-20% 0px -40% 0px" });
-    SECTIONS.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
-    return () => io.disconnect();
+    // active = last pane whose top has passed 35% of the viewport; the page end always means the last pane
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const cur = atEnd ? SECTIONS.at(-1) : SECTIONS.findLast((s) => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) <= innerHeight * 0.35);
+      setActive((cur ?? SECTIONS[0]).id);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    return () => { removeEventListener("scroll", onScroll); removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
   useEffect(() => {
     setThemeState(document.documentElement.getAttribute("data-webtui-theme") ?? DEFAULT_THEME);
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
-      if (e.metaKey || e.ctrlKey || e.altKey || el.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || el.closest("input:not([type=radio]), textarea, select, [contenteditable]")) return;
       const i = Number(e.key) - 1;
       if (i >= 0 && i < SECTIONS.length) {
         location.href = `/#${SECTIONS[i].id}`; // sets the hash: back button, shareable URL, :target pane highlight

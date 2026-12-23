@@ -52,7 +52,7 @@ export default function Hero() {
           engineer co-op 2026; Everpure (Pure Storage) member of technical staff 2, 2023 to 2024;
           Mercedes-Benz R&amp;D software engineer 2022.
         </figcaption>
-        <div className="unit unit-full" tabIndex={0} role="region" aria-label="systemctl status kushal.service, scrollable">
+        <div className="unit unit-full">
           <pre aria-hidden="true">
             <span className="dim">$ </span>systemctl status kushal.service{"\n"}
             <span className="ok">●</span> <strong>kushal.service</strong> - 2.5 yrs full-time + 8-mo co-op{"\n"}

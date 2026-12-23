@@ -25,6 +25,7 @@
       display: block; grid-column: 1; padding: .25lh 1ch; cursor: pointer; color: var(--foreground1);
     }
     .cs-tab:hover { color: var(--foreground0); }
+    input:not(:checked) + .cs-tab:hover .cs-mark { visibility: visible; color: var(--dim); }
     .cs-tab .cs-mark { visibility: hidden; color: var(--accent); }
     .cs-panel { display: none; grid-column: 2; grid-row: 1 / -1;
       border-left: 1px solid var(--background3); padding-left: 3ch; }

@@ -18,13 +18,23 @@ export default function CaseHash() {
       const d = a.querySelector("details");
       // phones: a deep link opens only its case, so the accordion doesn't keep growing
       if (d) details().forEach((x) => (x.open = x === d || desk.matches));
-      a.scrollIntoView({ block: "start" });
+      // desktop: keep the pane title and the case list in view; phones: land on the case itself
+      (desk.matches ? document.getElementById("projects") : a)?.scrollIntoView({ block: "start" });
     };
     const pick = (e: Event) => {
       const t = e.target as HTMLInputElement;
       if (t.name === "case" && t.checked) history.replaceState(null, "", "#case-" + t.id.slice(3));
     };
+    // phones: opening a case by tap gives it a shareable hash too
+    const opened = (e: Event) => {
+      const d = e.target as HTMLElement;
+      if (!desk.matches && d.matches?.(".cs-d") && (d as HTMLDetailsElement).open) {
+        const art = d.closest(".cs-panel");
+        if (art?.id) history.replaceState(null, "", "#" + art.id);
+      }
+    };
     sync(); go();
+    document.addEventListener("toggle", opened, true);
     desk.addEventListener("change", sync);
     window.addEventListener("hashchange", go);
     document.addEventListener("change", pick);
@@ -32,6 +42,7 @@ export default function CaseHash() {
       desk.removeEventListener("change", sync);
       window.removeEventListener("hashchange", go);
       document.removeEventListener("change", pick);
+      document.removeEventListener("toggle", opened, true);
     };
   }, []);
   return null;
