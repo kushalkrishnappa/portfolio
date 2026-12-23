@@ -1,14 +1,15 @@
 @layer components {
-  .impact-cell { --box-border-color: var(--background3); }
   .impact-cell::before { content: ""; } /* drop WebTUI's "- " list marker; box border uses ::before */
-  .impact-bar { display: block; height: .75lh; align-self: center; background: color-mix(in oklab, var(--foreground2) 40%, transparent); outline: 1px solid var(--foreground2); outline-offset: -1px; transform-origin: left; }
-  .impact-bar-after { background: var(--accent); outline: 0; }
+  /* Character-cell bars, like a terminal progress meter: 1ch blocks with a hairline gap. */
+  .impact-bar { display: block; height: .75lh; align-self: center;
+    background: repeating-linear-gradient(to right, color-mix(in oklab, var(--foreground2) 55%, transparent) 0 calc(1ch - 2px), transparent calc(1ch - 2px) 1ch); }
+  .impact-bar-after { background: repeating-linear-gradient(to right, var(--accent) 0 calc(1ch - 2px), transparent calc(1ch - 2px) 1ch); }
 
-  /* Bars grow once as they scroll into view; browsers without scroll timelines show them static. */
+  /* Bars fill cell by cell as they scroll into view; browsers without scroll timelines show them static. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .impact-bar { animation: bar-fill linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+      .impact-bar { animation: bar-fill steps(48) both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     }
   }
-  @keyframes bar-fill { from { transform: scaleX(0); } }
+  @keyframes bar-fill { from { clip-path: inset(0 100% 0 0); } }
 }

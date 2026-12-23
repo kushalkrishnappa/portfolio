@@ -27,7 +27,7 @@ export default function Impact() {
           <span className="dim">5 h+</span>
           <span className="dim">after</span>
           {/* 10 min / 300 min ≈ 3.3%, floored to one cell so it stays visible */}
-          <span className="impact-bar impact-bar-after" style={{ width: "max(3.3%, 1ch)" }} />
+          <span className="impact-bar impact-bar-after" style={{ width: "max(1ch, round(3.3%, 1ch))" }} />
           <span className="accent">~10 min</span>
         </div>
       </figure>
