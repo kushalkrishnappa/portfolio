@@ -29,7 +29,7 @@ export default function Hero() {
         </p>
 
         <p style={line(7)} className="max-w-[60ch] text-balance">
-          Distributed systems that repair fleets of machines on their own, keep every tenant's data isolated and get
+          Distributed systems that repair fleets of machines on their own, keep every tenant&apos;s data isolated and get
           the right alert out within a minute.
         </p>
 
