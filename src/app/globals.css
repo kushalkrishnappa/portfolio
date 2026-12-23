@@ -51,7 +51,8 @@
 
 @layer components {
   /* A pane: WebTUI box with its title cut into the top border (lazygit-style). */
-  .pane { --box-border-color: var(--background3); }
+  .pane { --box-border-color: var(--background3); padding: 1.5lh 3ch 1lh; }
+  @media (max-width: 640px) { .pane { padding: 1.5lh 2ch 1lh; } }
   .pane:hover, .pane:focus-within { --box-border-color: var(--foreground2); }
   .pane-title {
     position: absolute; top: 0; left: 2ch; translate: 0 -0%;
