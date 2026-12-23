@@ -36,14 +36,22 @@
   [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }
   /* Latte's pastels sit near 3:1 on its light base; darken them to pass AA for text. */
   [data-webtui-theme=catppuccin-latte] {
-    --accent: color-mix(in oklab, var(--peach) 70%, black);
+    --foreground1: color-mix(in oklab, var(--subtext1) 70%, var(--text));
+    --dim-mix: 30%;
+    /* surface0 as the raised ground is too dark for body text; mantle keeps it light. */
+    --background1: var(--mantle);
+    --info: color-mix(in oklab, var(--blue) 70%, black);
+    --accent: color-mix(in oklab, var(--peach) 62%, black);
     --ok: color-mix(in oklab, var(--green) 70%, black);
     --warn: color-mix(in oklab, var(--yellow) 65%, black);
   }
-  [data-webtui-theme|=gruvbox] { --accent: var(--gb-orange); --ok: var(--gb-green); --info: var(--gb-blue); --warn: var(--gb-yellow); }
-  [data-webtui-theme=nord] { --accent: var(--nord12); --ok: var(--nord14); --info: var(--nord8); --warn: var(--nord13); }
+  [data-webtui-theme|=gruvbox] { --accent: var(--gb-orange); --ok: var(--gb-green); --info: var(--gb-aqua); --warn: var(--gb-yellow); }
+  /* Nord's orange (nord12) is 4.4:1 on nord0; lift it toward snow storm to pass AA. */
+  [data-webtui-theme=nord] { --accent: color-mix(in oklab, var(--nord12) 75%, var(--nord6)); --ok: var(--nord14); --info: var(--nord8); --warn: var(--nord13); }
   [data-webtui-theme|=everforest] { --accent: var(--orange); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }
-  [data-webtui-theme|=vitesse] { --accent: var(--orange); --ok: var(--green); --info: var(--aqua); --warn: var(--yellow); }
+  [data-webtui-theme|=vitesse] { --accent: var(--orange); --ok: color-mix(in oklab, var(--green) 70%, white); --info: var(--aqua); --warn: var(--yellow); }
+  /* Everforest's grey text sits under AA on its raised surface; pull it toward fg0. */
+  [data-webtui-theme|=everforest] { --foreground1: color-mix(in oklab, var(--gray2) 50%, var(--fg)); --dim-mix: 15%; }
 
   html { scroll-behavior: smooth; scroll-padding-top: 3lh; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -72,7 +80,7 @@
   a:not([is-~=button]), p a:not([is-~=button]), li a:not([is-~=button]) { color: inherit; text-decoration-color: var(--foreground2); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--accent); }
   /* --foreground2 sits at ~3.8:1 in most themes; halfway to --foreground1 clears AA. */
-  .dim { color: color-mix(in oklab, var(--foreground2), var(--foreground1)); }
+  .dim { color: color-mix(in oklab, var(--foreground2) var(--dim-mix, 50%), var(--foreground1)); }
   p, li, dd { text-wrap: pretty; }
   h1, h2, h3, h4, summary { text-wrap: balance; }
 

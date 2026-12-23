@@ -31,12 +31,21 @@ Use only theme variables, never hex values:
 | `--accent` / `.accent` | the ONE accent: prompts, jump keys, the critical path |
 | `--ok`, `--info`, `--warn` | sparing state colours (status dots, diagram arrows) |
 
+Every text token above is ≥4.5:1 on `--background0` and `--background1` in all seven
+themes (measured in the browser, 2026-12-23). Where a theme fell short, `globals.css`
+overrides it per theme: nord's accent, vitesse's green, gruvbox's info (aqua),
+everforest's and latte's `--foreground1`, latte's `--background1` (mantle), and
+`--dim-mix` (how much `--foreground2` goes into `.dim`; default 50%).
+
 ## Furniture
 
 - **Pane** (`components/tui/Pane.tsx`): rounded WebTUI box, its `<h2>` title cut into
   the top border as `[n] name`; the border brightens on hover/focus-within.
 - **Status bar** (`StatusBar.tsx`): sticky, `kushal@krishnappa`, numbered section
   links (keys 1–7), theme select, résumé download.
+- **Hero**: name as `<h1>`, role and availability under it, the résumé/email/github/linkedin
+  buttons; to its right a `systemctl status kushal.service` block (roles as the CGroup
+  tree, real milestones as journal lines), aria-hidden with an sr-only caption.
 - **Footer**: vim-style statusline.
 - **ASCII diagrams**: `<pre>`, aria-hidden with a caption; bright = key path,
   dim = context, accent = the critical component.
