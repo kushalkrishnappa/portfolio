@@ -53,6 +53,7 @@ export default function StatusBar() {
 
   const at = SECTIONS.findIndex((s) => s.id === active);
 
+  const here = at >= 0 ? `${at + 1}:${SECTIONS[at].label}` : "jump";
   return (
     <header className="sticky top-0 z-50 flex items-center whitespace-nowrap gap-x-[1ch] sm:gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
       <Link href="/#about" className="font-bold no-underline">
@@ -62,10 +63,12 @@ export default function StatusBar() {
         aria-label="Jump to section"
         value=""
         onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
-        className="min-[69rem]:hidden [field-sizing:content] pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+        // width in ch, not field-sizing (Safari < 26 sizes a select to its widest option); +2ch for the ▾ padding
+        style={{ width: `${here.length + 2}ch` }}
+        className="min-[69rem]:hidden pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
       >
         {/* tmux-style window name: where you are, and the menu to go elsewhere */}
-        <option value="">{at >= 0 ? `${at + 1}:${SECTIONS[at].label}` : "jump"}</option>
+        <option value="">{here}</option>
         {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
       <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch] min-[69rem]:hidden">▾</span>
@@ -86,7 +89,8 @@ export default function StatusBar() {
             value={theme}
             aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
-            className="[field-sizing:content] min-w-0 pr-[2ch] max-sm:absolute max-sm:inset-0 max-sm:opacity-0 appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+            style={{ "--w": `${(THEMES.find((t) => t.id === theme)?.label.length ?? 6) + 2}ch` } as React.CSSProperties}
+            className="sm:w-[var(--w)] min-w-0 pr-[2ch] max-sm:absolute max-sm:inset-0 max-sm:opacity-0 appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
           >
             {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
