@@ -24,7 +24,7 @@ export default function Contact() {
           {LINKS.map((l) => (
             <li key={l.k}>
               <span className="dim inline-block w-[6ch]">{l.k}</span>
-              <a href={l.href} className="hi" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              <a href={l.href} className="hi inline-block max-w-[calc(100%-6ch)] align-top break-all" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {l.label}
               </a>
             </li>

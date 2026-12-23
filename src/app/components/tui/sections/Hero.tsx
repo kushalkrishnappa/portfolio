@@ -53,8 +53,7 @@ export default function Hero() {
           Northeastern, 4.0 GPA. Active, seeking full-time work from May 2027. Based in Boston, MA.
           Stack: Go, Python, Kubernetes, Temporal, AWS, PostgreSQL. Roles: RoonCyber.AI software
           engineer co-op 2026; Everpure (Pure Storage) member of technical staff 2, 2023 to 2024;
-          Mercedes-Benz R&amp;D software engineer 2022. Journal: AI Identities launched on the board&apos;s
-          date; alert bell from PRD to production in 18 days; 1,500 dev VMs moved from Ubuntu 14 to 22 behind a permanent release gate.
+          Mercedes-Benz R&amp;D software engineer 2022. Journal: 1,500 dev VMs moved from Ubuntu 14 to 22 behind a permanent release gate.
         </figcaption>
         <div className="unit unit-full" tabIndex={0} role="region" aria-label="systemctl status kushal.service, scrollable">
           <pre aria-hidden="true">
@@ -71,9 +70,7 @@ export default function Hero() {
             {"          "}<span className="dim">├─</span> Everpure       mts 2         2023–24{"\n"}
             {"          "}<span className="dim">└─</span> Mercedes-Benz  swe           2022{"\n"}
             {"\n"}
-            <Log d="Jul 21" u="roon">AI Identities shipped on time</Log>
-            <Log d="2026" u="roon">alert bell PRD → prod in 18 days</Log>
-            <Log d="2023–24" u="pure">Ubuntu 14 → 22 gate, 1,500 VMs</Log>
+            <Log d="2023–24" u="everpure">Ubuntu 14 → 22 gate, 1,500 VMs</Log>
           </pre>
         </div>
         <div className="unit-compact" aria-hidden="true">
@@ -84,9 +81,7 @@ export default function Hero() {
           <p><span className="dim">├─</span> RoonCyber.AI <span className="dim">swe co-op 2026</span></p>
           <p><span className="dim">├─</span> Everpure <span className="dim">mts 2 2023–24</span></p>
           <p><span className="dim">└─</span> Mercedes-Benz <span className="dim">swe 2022</span></p>
-          {[["Jul 21", "roon", "AI Identities shipped on time"], ["2026", "roon", "alert bell PRD → prod in 18 days"], ["2023–24", "pure", "Ubuntu 14 → 22 gate, 1,500 VMs"]].map(([d, u, t]) => (
-            <p key={t} className="mt-[.5lh]"><span className="dim">{d}</span><br /><span className="accent">{u}:</span> {t}</p>
-          ))}
+          <p className="mt-[.5lh]"><span className="dim">2023–24</span> <span className="accent">everpure:</span> Ubuntu 14 → 22 gate, 1,500 VMs</p>
         </div>
       </figure>
     </div>

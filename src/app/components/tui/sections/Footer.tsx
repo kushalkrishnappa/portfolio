@@ -12,7 +12,7 @@ export default function Footer() {
       <span className="text-[var(--foreground0)]">kushalkrishnappa.com</span>
       {sep}
       <span className="dim max-sm:hidden"><kbd>1</kbd>–<kbd>{SECTIONS.length}</kbd> jump · <kbd>t</kbd> theme</span>
-      <span className="flex flex-wrap gap-x-[1ch] sm:ml-auto">
+      <span className="flex flex-wrap gap-x-[1ch] ml-auto">
         <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer">built with WebTUI</a>
         {sep}
         <span className="dim">© 2026<span className="max-sm:hidden"> {profile.name}</span></span>

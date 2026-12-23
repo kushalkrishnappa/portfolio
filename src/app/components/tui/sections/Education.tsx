@@ -3,7 +3,7 @@ import { publications } from "@/data/publications";
 import { certifications } from "@/data/certifications";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
-const Ext = () => <span aria-hidden="true"> ↗</span>;
+const Ext = () => <span aria-hidden="true">{"\u00a0↗"}</span>;
 // li text wraps under its first word, not under the tree glyph
 const earlier = certifications.filter((c) => !c.featured);
 const [paper] = publications; // the one paper; the context line below is written for it
@@ -24,7 +24,7 @@ export default function Education() {
               {e.gpa && <> <span is-="badge" variant-="background2">GPA {e.gpa}</span></>}
             </p>
             {e.honors && <p className="dim">{e.honors}</p>}
-            <p className="dim">courses: {e.coursework.join(" · ")}</p>
+            <p className="dim">courses: {e.coursework.map((c, i) => <span key={c}>{i > 0 && " · "}<span className="whitespace-nowrap">{c}</span></span>)}</p>
             {e.projects && (
               <ul marker-="tree" aria-label={`${e.school} course projects`}>
                 {e.projects.map((p) => <li key={p}>{p}</li>)}
@@ -50,7 +50,7 @@ export default function Education() {
             {certifications.filter((c) => c.featured).map((c) => (
               <li key={c.name}>
                 <a href={c.url} {...ext} className="hi">{c.name}<Ext /></a>
-                {c.date && <span className="dim"> · {c.date}</span>}
+                {c.date && <span className="dim whitespace-nowrap">{"\u00a0· "}{c.date}</span>}
               </li>
             ))}
           </ul>
@@ -60,7 +60,7 @@ export default function Education() {
               {earlier.map((c) => (
                 <li key={c.name} className="dim">
                   {c.url ? <a href={c.url} {...ext} className="dim">{c.name}<Ext /></a> : c.name}
-                  {c.date && <> · {c.date}</>}
+                  {c.date && <span className="whitespace-nowrap">{"\u00a0· "}{c.date}</span>}
                 </li>
               ))}
             </ul>

@@ -47,7 +47,7 @@ export default function Experience() {
                 <span className="font-normal text-[var(--foreground1)]">{r.title}</span>
               </h3>
               <p className="dim">
-                <span className="accent">{r.period}</span>
+                <span className="accent whitespace-nowrap">{r.period}</span>
                 <span className="whitespace-nowrap">&nbsp;·&nbsp;{r.location.replace(/ /g, "\u00a0")}</span>
               </p>
               <p className="mt-[.5lh] flex flex-wrap gap-x-[1ch] gap-y-[.25lh]">
