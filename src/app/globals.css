@@ -95,6 +95,9 @@
   [is-~=button]:not([box-]):hover { filter: brightness(1.1); }
   /* WebTUI's button.css drops the outline; keyboard users need it back */
   [is-~=button]:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  /* boxed buttons draw their border on ::before, inset from the element box; ring that, not the box */
+  [is-~=button][box-]:focus-visible { outline: none; }
+  [is-~=button][box-]:focus-visible::before { outline: 1px solid var(--accent); outline-offset: 2px; }
   .dim { color: var(--dim); }
   p, li, dd { text-wrap: pretty; }
   h1, h2, h3, h4, summary { text-wrap: balance; }
