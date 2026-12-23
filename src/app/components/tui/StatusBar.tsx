@@ -20,6 +20,7 @@ export default function StatusBar() {
     let raf = 0;
     const update = () => {
       raf = 0;
+      if (!document.getElementById(SECTIONS[0].id)) return setActive(""); // /blogs, 404: no panes to track
       const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
       const cur = atEnd ? SECTIONS.at(-1) : SECTIONS.findLast((s) => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) <= innerHeight * 0.35);
       setActive((cur ?? SECTIONS[0]).id);

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import { getAllPosts, getLatestPosts } from "@/lib/blog";
+import { getAllPosts } from "@/lib/blog";
 
 function manifest(posts: unknown[]) {
   return { generatedAt: "2026-06-24T00:00:00Z", posts };
@@ -122,8 +122,8 @@ describe("getAllPosts", () => {
   });
 });
 
-describe("getLatestPosts", () => {
-  it("returns at most `limit` newest posts", async () => {
+describe("getAllPosts order", () => {
+  it("lists posts newest first", async () => {
     const posts = [1, 2, 3, 4].map((n) => ({
       ...samplePost,
       slug: `p${n}`,
@@ -131,7 +131,7 @@ describe("getLatestPosts", () => {
       date: `2026-0${n}-01`,
     }));
     mockFetch(() => jsonResponse(manifest(posts)));
-    const latest = await getLatestPosts(2);
-    expect(latest.map((p) => p.slug)).toEqual(["p4", "p3"]);
+    const all = await getAllPosts();
+    expect(all.map((p) => p.slug)).toEqual(["p4", "p3", "p2", "p1"]);
   });
 });
