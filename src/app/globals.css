@@ -108,6 +108,12 @@
   :is([is-~=button], a)[box-]:focus-visible { outline: none; }
   :is([is-~=button], a)[box-]:focus-visible::before { outline: 1px solid var(--accent); outline-offset: 2px; }
   .dim { color: var(--dim); }
+  /* "a · b · c" that wraps with no "·" at either end of a line: every item leads with its dot,
+     and the row sits 3ch left inside a clipping box, so each line's first dot is cut off */
+  .dots { display: block; overflow: hidden; }
+  .dots > span { display: flex; flex-wrap: wrap; margin-left: -3ch; }
+  .dots > span > span { white-space: nowrap; }
+  .dots > span > span::before { content: "·"; content: "·" / ""; display: inline-block; width: 3ch; text-align: center; color: var(--dim); font-weight: 400; }
   p, li, dd { text-wrap: pretty; }
   h1, h2, h3, h4, summary { text-wrap: balance; }
 

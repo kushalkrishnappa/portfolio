@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Dots from "../Dots";
 import { experience, type Bullet as B } from "@/data/experience";
 
 /** `**key phrase**` → bright bold; the rest stays a step dimmer. */
@@ -45,11 +46,8 @@ export default function Experience() {
                 <span className="hi">{r.org}</span><span className="dim max-sm:hidden">{"\u00a0·"}</span>{" "}
                 <span className="font-normal text-[var(--foreground1)] whitespace-nowrap max-sm:block">{r.title}</span>
               </h3>
-              <p className="dim">
-                <span className="whitespace-nowrap"><span className="text-[var(--foreground1)]">{r.period}</span>{"\u00a0·"}</span>{" "}
-                <span className="whitespace-nowrap">{r.location}</span>
-              </p>
-              <p className="dim"><span className="sr-only">Stack: </span>{r.stack.map((s) => s.replaceAll(" ", "\u00a0")).join("\u00a0· ")}</p>
+              <p className="dim"><Dots items={[<span key="p" className="text-[var(--foreground1)]">{r.period}</span>, r.location]} /></p>
+              <p className="dim"><span className="sr-only">Stack: </span><Dots items={r.stack} /></p>
               <Bullets items={r.bullets} />
             </Commit>
             {r.previously && (
