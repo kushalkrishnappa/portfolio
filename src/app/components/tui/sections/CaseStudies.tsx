@@ -79,7 +79,7 @@ export default function CaseStudies() {
         {caseStudies.map((c, i) => (
           <Fragment key={c.id}>
             <input type="radio" name="case" id={`cs-${c.id}`} defaultChecked={i === 0} className="sr-only" />
-            <label htmlFor={`cs-${c.id}`} className="cs-tab" style={{ "--n": i } as React.CSSProperties}>
+            <label htmlFor={`cs-${c.id}`} className="cs-tab" style={{ "--n": i, "--rest": caseStudies.length - 1 - i } as React.CSSProperties}>
               <span className="cs-mark" aria-hidden="true">▸</span> <span className="dim">{String(i + 1).padStart(2, "0")}</span> {c.title}
               <span className="block pl-[5ch] dim">{c.metric}</span>
             </label>

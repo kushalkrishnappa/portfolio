@@ -24,6 +24,8 @@
     .cs-tab {
       display: block; grid-column: 1; grid-row: 1; align-self: start; height: 2.5lh;
       margin-top: calc(var(--n) * 2.5lh); position: sticky; top: calc(2lh + var(--n) * 2.5lh);
+      /* every tab's margin box ends at the list's bottom, so all six un-stick together instead of piling up */
+      margin-bottom: calc(var(--rest) * 2.5lh);
       padding: .25lh 1ch; cursor: pointer; color: var(--foreground1);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
