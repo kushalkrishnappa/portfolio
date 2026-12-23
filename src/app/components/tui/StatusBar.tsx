@@ -51,6 +51,8 @@ export default function StatusBar() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const at = SECTIONS.findIndex((s) => s.id === active);
+
   return (
     <header className="sticky top-0 z-50 flex items-center whitespace-nowrap gap-x-[1ch] sm:gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
       <Link href="/#about" className="font-bold no-underline">
@@ -60,9 +62,10 @@ export default function StatusBar() {
         aria-label="Jump to section"
         value=""
         onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
-        className="xl:hidden w-[7ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+        className="xl:hidden [field-sizing:content] pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
       >
-        <option value="">~ jump</option>
+        {/* tmux-style window name: where you are, and the menu to go elsewhere */}
+        <option value="">{at >= 0 ? `${at + 1}:${SECTIONS[at].label}` : "jump"}</option>
         {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
       <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch] xl:hidden">▾</span>
