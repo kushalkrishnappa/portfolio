@@ -34,6 +34,12 @@
   }
   [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --info: var(--blue-fg); --warn: var(--yellow-fg); }
   [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }
+  /* Latte's pastels sit near 3:1 on its light base; darken them to pass AA for text. */
+  [data-webtui-theme=catppuccin-latte] {
+    --accent: color-mix(in oklab, var(--peach) 70%, black);
+    --ok: color-mix(in oklab, var(--green) 70%, black);
+    --warn: color-mix(in oklab, var(--yellow) 65%, black);
+  }
   [data-webtui-theme|=gruvbox] { --accent: var(--gb-orange); --ok: var(--gb-green); --info: var(--gb-blue); --warn: var(--gb-yellow); }
   [data-webtui-theme=nord] { --accent: var(--nord12); --ok: var(--nord14); --info: var(--nord8); --warn: var(--nord13); }
   [data-webtui-theme|=everforest] { --accent: var(--orange); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }

@@ -1,0 +1,14 @@
+@layer components {
+  .impact-cell { --box-border-color: var(--background3); }
+  .impact-cell::before { content: ""; } /* drop WebTUI's "- " list marker; box border uses ::before */
+  .impact-bar { display: block; height: .75lh; align-self: center; background: var(--foreground2); transform-origin: left; }
+  .impact-bar-after { background: var(--accent); }
+
+  /* Bars grow once as they scroll into view; browsers without scroll timelines show them static. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .impact-bar { animation: bar-fill linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    }
+  }
+  @keyframes bar-fill { from { transform: scaleX(0); } }
+}
