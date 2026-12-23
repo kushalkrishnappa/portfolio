@@ -76,8 +76,8 @@ export const caseStudies: CaseStudy[] = [
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
     built:
       "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, and a wait for running tests.",
-    chose: "A plug-in interface, not a testbed-only gate: other teams implement check / request / cancel with their own state checks.",
-    result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a read-through cache built with a partner team cut peak DB reads ~7×.",
+    chose: "A plug-in interface on the deployer's existing check / request / cancel hook, not a testbed-only gate: other teams plug in their own state checks.",
+    result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a partner team's read-through cache cut peak DB reads ~7×.",
     link: {
       href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",
       label: "rebuilt in Go and open-sourced by the deployer's maintainer",
@@ -111,9 +111,9 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Critical AI risks had to reach the right tenant within a minute, from consumers that retry and run as several replicas.",
     built:
-      "Sole designer and builder, PRD to UI. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notification.",
+      "Designed and built it end to end, from the PM's PRD to the UI. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notification.",
     chose: "Defer overflow past the per-tick cap to the next tick instead of dropping it, so a burst never loses an alert.",
-    result: "In production 18 days after the PRD; every guard mutation-tested under the real least-privilege DB role.",
+    result: "Shipped to production with every guard mutation-tested under the real least-privilege DB role.",
     stack: ["Go", "Postgres", "SQS", "React"],
     diagram: art`
  {findings} ─► {SQS} ─► {consumer} ─► {Postgres}  open concerns
@@ -205,7 +205,7 @@ export const caseStudies: CaseStudy[] = [
       "AI-written work drifted from its spec: requirements fell out between PRD, spec and plan, and a wrong spec surfaced in code review, days late.",
     built:
       "An 8-stage harness, co-built with our tech lead, that takes Claude from PRD to PR with a human approval gate after every stage. I designed the stage pipeline, the validators, and the implementation and ticketing stages. Drift and spec-fidelity validators feed one auto-revise loop; every dropped requirement needs a recorded decision.",
-    result: "A wrong spec now costs minutes at a gate instead of days in review.",
+    result: "A wrong spec is now caught at a gate instead of days later in review.",
     stack: ["Claude Code", "MCP", "Jira", "git worktrees"],
     diagram: art`
  {PRD}
