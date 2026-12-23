@@ -23,7 +23,7 @@ export default function Contact() {
         <ul marker-="tree" aria-label="Direct links">
           {LINKS.map((l) => (
             <li key={l.k}>
-              <span className="dim hidden w-[8ch] sm:inline-block">{l.k}</span>
+              <span className="dim hidden w-[9ch] sm:inline-block">{l.k}</span>
               <a href={l.href} className="hi" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {l.label}
               </a>

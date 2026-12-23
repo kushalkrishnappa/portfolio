@@ -9,7 +9,7 @@ code disagree, the code wins; fix this file.
 - **WebTUI** (`@webtui/css`, MIT) supplies the base, the `box-` utility and the
   components (typography, button, badge, table, input, textarea, pre, separator),
   imported in `src/app/globals.css`. Layer order is
-  `theme, base, utils, components, utilities`, so Tailwind utilities still win.
+  `theme, base, utils, components, site, utilities`, so Tailwind utilities still win.
 - **Type**: JetBrains Mono everywhere (`--font-mono` via next/font), 15px, line
   height 1.5. Size and space in `ch` and `lh` so everything sits on the character grid.
 - **Prose wraps on words**: WebTUI's `word-break: break-all` is overridden.

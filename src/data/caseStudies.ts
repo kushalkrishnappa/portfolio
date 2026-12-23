@@ -1,0 +1,266 @@
+/**
+ * Case studies for the TUI home ([4] case studies) and the "also built" list.
+ *
+ * Diagram markup: `{text}` = bright (the key path), `⟦text⟧` = accent (the one
+ * critical component); everything else renders dim. Keep each line ≤ 76
+ * visible columns (caseStudies.test.ts checks it).
+ */
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  org: string;
+  year: string;
+  /** Headline number, read with `context` (≤ 45 chars). */
+  metric: string;
+  context: string;
+  problem: string;
+  built: string;
+  result: string;
+  link?: { href: string; label: string };
+  stack: string[];
+  diagram: string;
+  /** Text equivalent of the diagram (the art itself is aria-hidden). */
+  caption: string;
+}
+
+const art = (s: TemplateStringsArray) => s.raw[0].replace(/^\n/, "").replace(/\n$/, "");
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "fleet",
+    title: "Fleet reconciliation",
+    org: "Everpure (Pure Storage)",
+    year: "2023–24",
+    metric: "5 h → ~10 min",
+    context: "testbed recovery across 9,000+ VMs",
+    problem:
+      "2,000 OpenStack testbeds (9,000+ VMs). A failed one waited hours for a contractor, a Slack thread and a script that rebuilt 8 at a time.",
+    built:
+      "An event-driven reconciliation controller on Temporal: it acts only on system-raised offlines, runs one workflow per testbed under a semaphore sized live from Consul, and routes each failure to a snapshot restore or a full rebuild.",
+    result: "Recovery fell from 5+ hours to about 10 minutes; availability held above 95%.",
+    stack: ["Python", "Go", "Temporal", "RabbitMQ", "Consul", "OpenStack"],
+    diagram: art`
+ {testbed fails} ──► {inventory DB} ──► {RabbitMQ}  "offline" event
+                                    │
+                                    │ system-raised offlines only,
+                                    │ never a user's own
+                                    ▼
+ ⟦┌─────────────────────────────────────────────────────────┐⟧
+ ⟦│ reconciliation controller                     Temporal  │⟧
+ ⟦│⟧ {one workflow per testbed} · semaphore sized from Consul  ⟦│⟧
+ ⟦└────────────────────────────┬────────────────────────────┘⟧
+                              │ route each failure
+                ┌─────────────┴─────────────┐
+                ▼                           ▼
+       {┌──────────────────┐}        ┌──────────────────┐
+       {│ snapshot restore │}        │ full rebuild     │
+       {└────────┬─────────┘}        └────────┬─────────┘
+                └─────────────┬─────────────┘
+                              ▼
+                   {testbed back in the pool}`,
+    caption:
+      "A failed testbed raises an offline event on RabbitMQ. The reconciliation controller takes only system-raised offlines, runs one Temporal workflow per testbed, and sends each failure to a snapshot restore or a full rebuild until the testbed is back in the pool.",
+  },
+  {
+    id: "rollout",
+    title: "Rollout-safety gate",
+    org: "Everpure (Pure Storage)",
+    year: "2023–24",
+    metric: "3,000",
+    context: "machines per pool, never restarted at once",
+    problem:
+      "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
+    built:
+      "The disruption manager the fleet image deployer checks before any restart: per-group concurrency budgets in Consul and test-aware gating that waits for running tests. Then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered client backoff and a read-through cache.",
+    result: "Restarts roll through a pool in bounded waves; peak DB reads fell ~7×.",
+    link: {
+      href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",
+      label: "rebuilt in Go and open-sourced by the deployer's maintainer",
+    },
+    stack: ["Python", "Consul", "Redis", "Dominator"],
+    diagram: art`
+ {Dominator pushes an image to a 3,000-machine pool}
+                      │
+                      ▼
+           {1,000+ agents, one per VM}
+                      │ check · request · cancel
+                      ▼                           ▲ permitted ·
+ ⟦┌─────────────────────────────────────────────┐⟧  │ requested ·
+ ⟦│ disruption manager                          ├──┘⟧ denied
+ ⟦│⟧ overloaded? shed load: 503 + Retry-After    ⟦│⟧
+ ⟦└─────┬────────────────┬─────────────────┬────┘⟧
+       ▼                ▼                 ▼
+ {tests running?}   {group budget}      state reads
+ wait for them    N at a time       read-through cache
+ (inventory DB)   (Consul)          ~7× fewer peak reads`,
+    caption:
+      "Each VM's agent asks the disruption manager before a disruptive update. The manager answers permitted, requested or denied: it waits for running tests, keeps each group within a Consul concurrency budget, serves state reads from a read-through cache, and sheds load with 503 and Retry-After when overloaded.",
+  },
+  {
+    id: "alerts",
+    title: "AI-security alert bell",
+    org: "RoonCyber.AI",
+    year: "2026",
+    metric: "0 dupes, 0 drops",
+    context: "retries and replicas can't double-send",
+    problem:
+      "Critical AI risks had to reach the right tenant within a minute, from consumers that retry and run as several replicas.",
+    built:
+      "Sole designer and builder from the PRD: 3 detectors, schema, API, bell UI, per-user settings. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notify. Overflow is deferred, never dropped.",
+    result: "In production 18 days after the PRD; every guard mutation-tested under the real least-privilege DB role.",
+    stack: ["Go", "Postgres", "SQS", "React"],
+    diagram: art`
+ {findings} ─► {SQS} ─► {consumer} ─► {Postgres}  open concerns
+                                 │
+                                 ▼ every 60 s, each tenant
+ ⟦┌─────────────────────────────────────────────────────────┐⟧
+ ⟦│ sweep · one transaction per tenant                      │⟧
+ ⟦│⟧ {1 lock the tenant row}       replicas serialize here     ⟦│⟧
+ ⟦│⟧ {2 sync the dedup tracker}    one key per concern         ⟦│⟧
+ ⟦│⟧ {3 notify + raise watermark}  in the same commit          ⟦│⟧
+ ⟦│⟧ 4 cap per tick              overflow waits, never drops ⟦│⟧
+ ⟦│⟧ cold start                  one baseline row, no flood  ⟦│⟧
+ ⟦└────────────────────────────┬────────────────────────────┘⟧
+   3 detectors: high/critical · AI identity risk · shadow AI
+                              ▼
+               {feed} ─► {API} ─► {bell (React)}`,
+    caption:
+      "Findings arrive over SQS into Postgres. Every 60 seconds each tenant gets one sweep transaction: lock the tenant row so replicas serialize, sync a dedup tracker keyed per concern, then notify and raise the watermark in the same commit; overflow waits for the next tick. Three detectors feed it, and the feed reaches the bell through the API.",
+  },
+  {
+    id: "identities",
+    title: "AI Identities launch",
+    org: "RoonCyber.AI",
+    year: "2026",
+    metric: "3 weeks",
+    context: "from takeover to an on-schedule launch",
+    problem:
+      "The engineer building AI Identities left 3 weeks before a board-requested launch, with the write paths and privilege analysis unfinished.",
+    built:
+      "Took over the whole pipeline and shipped 13 PRs: Neo4j path queries computing effective IAM privileges, evidence-based dormancy from AWS last-used data, identity-to-workload links, read-after-write from the primary.",
+    result: "Launched on the board's date; thanked by the CEO and the Director of Product.",
+    stack: ["Go", "Neo4j", "Postgres", "AWS IAM"],
+    diagram: art`
+ {AWS IAM}  roles · policies · RoleLastUsed
+    │ scan
+    ▼
+ {identity hydrator (Go)} ─────────────────┐
+    │                                    ▼
+    ▼                                 {Postgres}
+ ⟦┌─ Neo4j · path query ────────────┐⟧  owner, read from the primary
+ ⟦│⟧ {identity}                        ⟦│⟧  last used ─► dormant?
+ ⟦│⟧  └─► {policy}                     ⟦│⟧  identity
+ ⟦│⟧       └─► {statement}             ⟦│⟧   └─runs-as─► workload
+ ⟦│⟧            └─► {actions}          ⟦│⟧                └─► application
+ ⟦│⟧                 └─► ⟦privilege⟧   ⟦│⟧
+ ⟦└─────────────────────────────────┘⟧`,
+    caption:
+      "A scan pulls roles, policies and last-used data from AWS IAM into an identity hydrator. In Neo4j a path query walks identity to policy to statement to actions to compute the effective privilege; Postgres holds owners, dormancy and the identity-to-workload-to-application links.",
+  },
+  {
+    id: "auth",
+    title: "Multi-tenant API-key auth",
+    org: "RoonCyber.AI",
+    year: "2026",
+    metric: "5 min → seconds",
+    context: "revocation, not a cache TTL, kills a key",
+    problem:
+      "An enterprise prospect needed programmatic API access to a multi-tenant platform, with no path from one tenant's key to another's data.",
+    built:
+      "Designed the request path: hashed, prefixed keys shown once; a format check before any DB work; the tenant taken from the key, never the URL; row-level security set per transaction; one opaque 401 for every bad key; pub/sub eviction so a revoke beats the cache.",
+    result: "The design was later reused to secure the platform's MCP server.",
+    stack: ["Go", "Postgres RLS", "SHA-256"],
+    diagram: art`
+ {client} ── {X-API-Key} ──┐
+                       ▼
+ ⟦┌─────────────────────────────────────────────────────────┐⟧
+ ⟦│ auth middleware                                         │⟧
+ ⟦│⟧ {1 prefix + format check}      before any DB work         ⟦│⟧
+ ⟦│⟧ {2 SHA-256 ─► cache} ─miss─► Postgres (primary)           ⟦│⟧
+ ⟦│⟧ {3 tenant = the key's tenant}  never the URL              ⟦│⟧
+ ⟦│⟧ {4 SET tenant per transaction} row-level security         ⟦│⟧
+ ⟦└──────────────┬───────────────────────────▲──────────────┘⟧
+                │ bad key: one opaque 401   │ evict
+                ▼                           │
+          {handler (scoped)}       revoke ─► pub/sub`,
+    caption:
+      "A request's API key passes a format check, is hashed with SHA-256 and looked up in a cache backed by the Postgres primary. The tenant comes from the key, never the URL, and is set per transaction so row-level security scopes every query. Any bad key gets the same 401; a revoke publishes an eviction to every cache.",
+  },
+  {
+    id: "harness",
+    title: "Agentic dev harness",
+    org: "RoonCyber.AI",
+    year: "2026",
+    metric: "9 of 12",
+    context: "engineers on it; 25+ features in 4 months",
+    problem:
+      "AI-written work drifted from its spec: requirements fell out between PRD, spec and plan, and a wrong spec surfaced in code review, days late.",
+    built:
+      "Co-built an 8-stage harness that takes Claude from PRD to PR with a human approval gate after every stage. Drift and spec-fidelity validators feed one auto-revise loop; every dropped requirement needs a recorded decision.",
+    result: "A wrong spec now costs minutes at a gate instead of days in review.",
+    stack: ["Claude Code", "MCP", "Jira", "git worktrees"],
+    diagram: art`
+ {PRD}
+  │                              {◆} = human approval gate
+  ▼
+ {1 research}  ─────────── {◆}        each draft
+ {2 tech spec} ─────────── {◆}            │
+ {3 ticketing (Jira)} ──── {◆}            ▼
+ {4 impl plan} ─────────── {◆}   ⟦┌─────────────────────────┐⟧
+ {5 orchestrator} ──────── {◆}   ⟦│ drift + spec-fidelity   │⟧
+ {6 implementation} ────── {◆}   ⟦│ validators              │⟧
+ {7 screenshots} ───────── {◆}   ⟦└────────────┬────────────┘⟧
+ {8 compliance} ────────── {◆}                ▼
+  │                         auto-revise loop; a dropped
+  ▼                         requirement needs a decision
+ {PR} ─► a human merges`,
+    caption:
+      "A PRD moves through eight stages, research to compliance, with a human approval gate after each. Every draft is checked by drift and spec-fidelity validators that feed an auto-revise loop; the output is a pull request a human merges.",
+  },
+];
+
+export interface SideProject {
+  name: string;
+  /** Omitted when the repo is private. */
+  href?: string;
+  stack: string;
+  blurb: string;
+  note?: string;
+}
+
+export const sideProjects: SideProject[] = [
+  {
+    name: "beacon",
+    href: "https://github.com/kap-theorem/beacon",
+    stack: "go · temporal",
+    blurb: "Notification service: hashed API keys, idempotency keys, rate limits, one workflow per message, DLQ replay.",
+    note: "primary author · 90% coverage gate",
+  },
+  {
+    name: "temporal-onprem-stack",
+    href: "https://github.com/kushalkrishnappa/temporal-onprem-stack",
+    stack: "nginx · mTLS",
+    blurb: "Self-hosted Temporal behind mTLS: a self-renewing private CA, Cloudflare Tunnel, Tailscale.",
+  },
+  {
+    name: "codeflow",
+    stack: "go · temporal",
+    blurb: "Agentic PRD → code, tests and PR, as a durable Temporal workflow.",
+    note: "private repo",
+  },
+  {
+    name: "ebpf-http-scan",
+    href: "https://github.com/kushalkrishnappa/ebpf-http-scan",
+    stack: "go · ebpf",
+    blurb: "HTTP capture with cilium/ebpf: fentry/fexit on tcp_recvmsg into a 256 KiB ring buffer.",
+    note: "in progress",
+  },
+  {
+    name: "context-compaction-bench",
+    href: "https://github.com/kushalkrishnappa/context-compaction-bench",
+    stack: "python · vllm",
+    blurb: "LLM-agent benchmark: 4,810 GH200 episodes traced compaction's accuracy drop (68% → 59–63%) to skipped writes.",
+    note: "team project",
+  },
+];

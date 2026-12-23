@@ -1,6 +1,6 @@
 /* Layer order first: WebTUI's base/utils/components slot between Tailwind's
    theme and utilities, so Tailwind utilities still win. */
-@layer theme, base, utils, components, utilities;
+@layer theme, base, utils, components, site, utilities;
 
 @import "tailwindcss";
 @import "@webtui/css/base.css";
@@ -55,7 +55,7 @@
   :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 }
 
-@layer components {
+@layer site {
   /* A pane: WebTUI box with its title cut into the top border (lazygit-style). */
   .pane { --box-border-color: var(--background3); padding: 1.5lh 3ch 1lh; }
   @media (max-width: 640px) { .pane { padding: 1.5lh 2ch 1lh; } }

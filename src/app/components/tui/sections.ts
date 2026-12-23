@@ -4,7 +4,7 @@ export const RESUME_HREF = "/files/KushalKrishnappa.pdf";
 export const SECTIONS = [
   { id: "about", label: "about" },
   { id: "impact", label: "impact" },
-  { id: "work", label: "work" },
+  { id: "work", label: "experience" },
   { id: "projects", label: "projects" },
   { id: "stack", label: "stack" },
   { id: "writing", label: "writing" },
