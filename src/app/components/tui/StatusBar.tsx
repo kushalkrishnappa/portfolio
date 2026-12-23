@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { THEMES, DEFAULT_THEME } from "./themes";
 import { SECTIONS, RESUME_HREF } from "./sections";
@@ -33,14 +34,14 @@ export default function StatusBar() {
 
   return (
     <header className="sticky top-0 z-50 flex flex-wrap items-center gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
-      <a href="/#about" className="font-bold no-underline">
+      <Link href="/#about" className="font-bold no-underline">
         <span className="accent">kushal</span><span className="dim">@</span>krishnappa
-      </a>
+      </Link>
       <nav aria-label="Sections" className="hidden md:flex gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
-          <a key={s.id} href={`/#${s.id}`} className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)]">
+          <Link key={s.id} href={`/#${s.id}`} className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)]">
             <span className="dim">{i + 1}</span> {s.label}
-          </a>
+          </Link>
         ))}
       </nav>
       <span className="ml-auto flex items-center gap-x-[2ch]">
