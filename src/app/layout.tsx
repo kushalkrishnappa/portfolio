@@ -21,8 +21,8 @@ const SITE_TITLE = "Kushal Krishnappa — Backend & Platform Engineer";
 const SITE_DESCRIPTION =
   "Kushal Krishnappa, backend & platform engineer: self-healing fleets, tenant isolation and alerting within a minute, in Go, Temporal and AWS. Open to full-time roles from May 2027.";
 
-// Mobile browser chrome matches the default (Osmium) background.
-export const viewport: Viewport = { themeColor: "#1f1d2d" };
+// Mobile browser chrome matches the status bar (Osmium --background1); StatusBar re-syncs it per theme.
+export const viewport: Viewport = { themeColor: "#242336" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

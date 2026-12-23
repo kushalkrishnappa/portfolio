@@ -4,9 +4,16 @@ import { useEffect, useState } from "react";
 import { THEMES, DEFAULT_THEME } from "./themes";
 import { SECTIONS, RESUME_HREF } from "./sections";
 
+/** Mobile browser chrome takes the status bar's colour, so it sits flush with the bar in every theme. */
+function syncChrome() {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--background1").trim();
+  if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
+}
+
 function setTheme(id: string) {
   document.documentElement.setAttribute("data-webtui-theme", id);
   try { localStorage.setItem("theme", id); } catch {}
+  syncChrome();
 }
 
 /** Sticky tmux-style top bar: section jumps (keys 1–7), theme picker (t), résumé. */
@@ -34,6 +41,7 @@ export default function StatusBar() {
 
   useEffect(() => {
     setThemeState(document.documentElement.getAttribute("data-webtui-theme") ?? DEFAULT_THEME);
+    syncChrome();
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (e.metaKey || e.ctrlKey || e.altKey || el.closest("input:not([type=radio]), textarea, select, [contenteditable]")) return;
