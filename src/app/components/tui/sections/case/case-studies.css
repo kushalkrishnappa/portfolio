@@ -40,9 +40,11 @@
   .cs-psr dd { color: var(--foreground1); }
 
   /* Box-drawing art: never wrap; scroll inside its own box on narrow screens. */
-  .cs pre.cs-art { white-space: pre; line-height: 1.2; padding: 1lh 2ch; margin: 0; width: max-content; min-width: 100%; }
+  .cs pre.cs-art { white-space: pre; line-height: 1.2; padding: 1lh 2ch; margin: 0; width: max-content; min-width: 100%;
+    /* shrink to fit the box (JetBrains Mono advance = .6em; +4 cols of padding), never below 8px; wider still scrolls */
+    font-size: max(8px, min(1em, calc(100cqw / ((var(--cols) + 4) * .6)))); }
   .cs-scroll {
-    overflow-x: auto; background-color: var(--background1);
+    container-type: inline-size; overflow-x: auto; background-color: var(--background1);
     /* edge fades: local covers hide the shadow at each scroll end */
     background-image: linear-gradient(to right, var(--background1), var(--background1)), linear-gradient(to left, var(--background1), var(--background1)),
       linear-gradient(to right, var(--background3), transparent), linear-gradient(to left, var(--background3), transparent);
@@ -50,8 +52,7 @@
     background-attachment: local, local, scroll, scroll;
   }
   .cs-scroll:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
-  .cs-more { text-align: right; font-size: .85em; }
-  @media (min-width: 64rem) { .cs-more { display: none; } }
+  .cs-more { display: none; }
 
   .cs-ls > li::before { content: none; }
 

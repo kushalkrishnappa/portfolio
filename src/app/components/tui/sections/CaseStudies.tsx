@@ -54,7 +54,7 @@ function Detail({ c, n, open }: { c: CaseStudy; n: number; open: boolean }) {
       </p>
       <figure className="mt-[1lh]">
         <div className="cs-scroll" tabIndex={0} role="region" aria-label={`${c.title} architecture diagram (scrolls sideways)`}>
-          <pre className="cs-art dim" aria-hidden="true"><Art src={c.diagram} /></pre>
+          <pre className="cs-art dim" aria-hidden="true" style={{ "--cols": Math.max(...c.diagram.split("\n").map((l) => [...l.replace(/[{}⟦⟧]/g, "")].length)) } as React.CSSProperties}><Art src={c.diagram} /></pre>
         </div>
         <p className="cs-more dim" aria-hidden="true">→ scroll</p>
         <figcaption className="sr-only">Diagram: {c.caption}</figcaption>
