@@ -7,7 +7,7 @@ export default function NotFound() {
       <section box-="round" className="pane w-full">
         <h1 className="pane-title"><span className="k">[404]</span> not found</h1>
         <p><span className="accent">$</span> cd <span className="hi">this-page</span></p>
-        <p className="dim">zsh: no such file or directory</p>
+        <p className="dim">cd: no such file or directory: this-page</p>
         <p className="mt-[1lh]">
           <Link href="/" className="accent">cd ~</Link> <span className="dim">— back to the portfolio</span>
         </p>
