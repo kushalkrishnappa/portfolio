@@ -147,6 +147,7 @@
     .cs-sum > .block { padding-left: 3ch !important; } /* metric under the title once the 2ch marker is gone */
     /* box borders are absolutely-positioned ::before frames; Chrome splits them across pages into stray rules */
     [box-]::before { display: none !important; }
+    main { gap: 1lh !important; padding-block: 0 !important; } /* paper needs less air between panes; lets impact share page 1 */
     #impact { break-inside: avoid; } /* headline, bar and all four stats print as one block */
     #impact ul { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
     .cs-d::details-content { content-visibility: visible; display: block; }
