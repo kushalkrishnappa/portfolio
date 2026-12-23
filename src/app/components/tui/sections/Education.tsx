@@ -14,9 +14,9 @@ export default function Education() {
       <div className="flex flex-col gap-[1lh]">
         {education.map((e) => (
           <article key={e.school}>
-            <div className="sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-[2ch]">
+            <div className="sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-[1ch]">
               <h3 className="hi text-balance">{e.school}</h3>
-              <p className="dim"><span className="sr-only">, </span>{e.period}</p>
+              <p className="dim"><span className="max-sm:hidden" aria-hidden="true">· </span><span className="sr-only">, </span>{e.period}</p>
             </div>
             <p>
               {e.degree}

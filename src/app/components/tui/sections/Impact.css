@@ -7,7 +7,7 @@
   /* Bars grow once as they scroll into view; browsers without scroll timelines show them static. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .impact-bar { animation: bar-fill linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      .impact-bar { animation: bar-fill linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     }
   }
   @keyframes bar-fill { from { transform: scaleX(0); } }

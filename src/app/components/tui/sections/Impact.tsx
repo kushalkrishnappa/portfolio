@@ -4,8 +4,8 @@ import FleetSim from "./FleetSim";
 // Figures from the Dec 2026 résumé. Context lines stay ≤45 chars.
 const STATS = [
   { n: "9 of 12", ctx: "engineers adopted the AI workflow I co-built", at: "RoonCyber.AI", id: "harness" },
-  { n: "0 dupes", ctx: "or drops, by design · mutation-tested", at: "RoonCyber.AI", id: "alerts" },
-  { n: "3 weeks", ctx: "takeover → board-requested launch, on time", at: "RoonCyber.AI", id: "identities" },
+  { n: "0 dupes", ctx: "or dropped alerts, by design", at: "RoonCyber.AI", id: "alerts" },
+  { n: "3 weeks", ctx: "takeover → the board's launch, on time", at: "RoonCyber.AI", id: "identities" },
   { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Everpure", id: "rollout" },
 ];
 
@@ -17,7 +17,7 @@ export default function Impact() {
         <figcaption>
           <span className="hi">5 h+ → ~10 min testbed recovery</span>
           <span className="text-[var(--foreground1)]"> · 9,000+ VM fleet</span>
-          <span className="dim"> · Everpure <a href="#case-fleet" className="dim whitespace-nowrap">→ case</a></span>
+          <span className="dim"> · Everpure <a href="#case-fleet" className="dim whitespace-nowrap underline">→ case</a></span>
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
           <span className="dim">before</span>

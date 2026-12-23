@@ -38,7 +38,7 @@ export const experience: Role[] = [
     stack: ["Python", "Go", "Temporal", "OpenStack", "Consul", "Redis", "Packer"],
     bullets: [
       { text: "Cut **testbed recovery from 5+ hours to ~10 min** across 2,000 testbeds and 9,000+ VMs with a self-healing reconciliation controller." },
-      { text: "Designed the **rollout-safety gate** for fleet image deploys across a 3,000-machine pool." },
+      { text: "Designed the **rollout-safety gate** for fleet image deploys across a pool of 3,000 machines." },
       { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff, ~7× fewer peak DB reads." },
     ],
   },

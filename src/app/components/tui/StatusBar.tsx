@@ -19,9 +19,9 @@ export default function StatusBar() {
     const seen = new Set<string>();
     const io = new IntersectionObserver((es) => {
       es.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
-      const cur = SECTIONS.find((s) => seen.has(s.id));
+      const cur = SECTIONS.findLast((s) => seen.has(s.id));
       if (cur) setActive(cur.id);
-    }, { rootMargin: "-20% 0px -60% 0px" });
+    }, { rootMargin: "-20% 0px -40% 0px" });
     SECTIONS.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, []);
@@ -54,13 +54,13 @@ export default function StatusBar() {
         aria-label="Jump to section"
         value=""
         onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
-        className="lg:hidden w-[7ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+        className="xl:hidden w-[7ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
       >
         <option value="">~ jump</option>
         {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
-      <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch] lg:hidden">▾</span>
-      <nav aria-label="Sections" className="hidden lg:flex gap-x-[1ch]">
+      <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch] xl:hidden">▾</span>
+      <nav aria-label="Sections" className="hidden xl:flex gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
           <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
             className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)] aria-[current=true]:text-[var(--foreground0)] aria-[current=true]:font-bold aria-[current=true]:underline underline-offset-4">

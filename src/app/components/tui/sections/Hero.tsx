@@ -12,7 +12,7 @@ const Row = ({ k, children }: { k: string; children: React.ReactNode }) => <>{K(
 /** whoami pane: left = name, pitch, proof, actions; right = `systemctl status` of his career. */
 export default function Hero() {
   return (
-    <div className="boot grid gap-x-[4ch] gap-y-[1lh] pt-[.5lh] md:grid-cols-[minmax(0,1fr)_auto]">
+    <div className="boot grid gap-x-[4ch] gap-y-[1lh] pt-[.5lh] xl:grid-cols-[minmax(0,1fr)_auto]">
       <div className="flex min-w-0 flex-col gap-[1lh]">
         <p className="dim" style={line(0)} aria-hidden="true">
           <span className="accent">$</span> <span className="boot-type">whoami</span>
@@ -26,11 +26,9 @@ export default function Hero() {
           <strong className="accent">Backend &amp; platform engineer</strong>
           <br />
           <span className="text-[var(--foreground1)]">open to full-time from May 2027</span>
-          <br />
-          <span className="dim">2.5 years full-time + 8-month co-op</span>
         </p>
 
-        <p style={line(7)} className="max-w-[60ch]">
+        <p style={line(7)} className="max-w-[60ch] text-pretty">
           Distributed systems that repair fleets on their own, keep tenants isolated and get
           the right alert out in under a minute.
         </p>
@@ -46,9 +44,9 @@ export default function Hero() {
         </nav>
       </div>
 
-      <figure style={line(6)} className="m-0 min-w-0 md:w-max md:max-w-[58ch]">
+      <figure style={line(6)} className="m-0 min-w-0 md:w-max md:max-w-[58ch] md:self-center">
         <figcaption className="sr-only">
-          systemctl status kushal.service: Backend and platform engineer. MS in Computer Science at
+          systemctl status kushal.service: 2.5 years full-time plus an 8-month co-op. MS in Computer Science at
           Northeastern, 4.0 GPA. Active, seeking full-time work from May 2027. Based in Boston, MA.
           Stack: Go, Python, Kubernetes, Temporal, AWS, PostgreSQL. Roles: RoonCyber.AI software
           engineer co-op 2026; Everpure (Pure Storage) member of technical staff 2, 2023 to 2024;
@@ -57,7 +55,7 @@ export default function Hero() {
         <div className="unit unit-full" tabIndex={0} role="region" aria-label="systemctl status kushal.service, scrollable">
           <pre aria-hidden="true">
             <span className="dim">$ </span>systemctl status kushal.service{"\n"}
-            <span className="ok">●</span> <strong>kushal.service</strong> - Backend &amp; platform engineer{"\n"}
+            <span className="ok">●</span> <strong>kushal.service</strong> - 2.5 yrs full-time + 8-mo co-op{"\n"}
             <Row k="Loaded:">loaded (MS CS Northeastern · 4.0 GPA)</Row>
             <Row k="Active:"><span className="ok">active (seeking)</span> <span className="spin" aria-hidden="true" /></Row>
             <Row k="Location:">Boston, MA</Row>
@@ -71,7 +69,7 @@ export default function Hero() {
         </div>
         <div className="unit-compact" aria-hidden="true">
           <p><span className="dim">$ </span>systemctl status kushal.service</p>
-          <p><span className="ok">●</span> <strong>kushal.service</strong> - Backend &amp; platform engineer</p>
+          <p><span className="ok">●</span> <strong>kushal.service</strong> <span className="inline-block">- 2.5 yrs full-time + 8-mo co-op</span></p>
           <p><span className="dim">Loaded: </span>MS CS Northeastern · 4.0 GPA</p>
           <p><span className="dim">Active: </span><span className="ok">active (seeking)</span> <span className="spin" aria-hidden="true" /></p>
           <p><span className="dim">Location: </span>Boston, MA</p>

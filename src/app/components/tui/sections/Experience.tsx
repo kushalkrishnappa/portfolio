@@ -49,13 +49,13 @@ export default function Experience() {
                 <span className="accent whitespace-nowrap">{r.period}</span><span className="max-sm:hidden">{"\u00a0· "}</span>
                 <span className="whitespace-nowrap max-sm:block">{r.location}</span>
               </p>
-              <p className="dim"><span className="sr-only">Stack: </span>{r.stack.join(" · ")}</p>
+              <p className="dim"><span className="sr-only">Stack: </span>{r.stack.join("\u00a0· ")}</p>
               <Bullets items={r.bullets} />
             </Commit>
             {r.previously && (
               <Commit main={false} end={last}>
                 <h4 className="text-balance font-normal text-[var(--foreground1)]">
-                  {r.previously.title} <span className="dim">· {r.previously.period}</span>
+                  <span className="whitespace-nowrap">{r.previously.title}</span> <span className="dim">· {r.previously.period}</span>
                 </h4>
                 <Bullets items={r.previously.bullets} />
               </Commit>
