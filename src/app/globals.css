@@ -60,6 +60,8 @@
     font-weight: var(--font-weight-bold); line-height: 1lh; white-space: nowrap;
   }
   .pane-title .k { color: var(--accent); }
+  /* Themes tint headings (yellow on latte fails AA); hierarchy comes from weight, not hue. */
+  h1, h2, h3, h4, h5, h6 { color: var(--foreground0); }
   /* Links keep their text colour (WebTUI greys them); the underline marks them. */
   a, p a, li a, blockquote a { color: inherit; text-decoration-color: var(--foreground2); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--accent); }
