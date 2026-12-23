@@ -1,7 +1,8 @@
 "use client";
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 
-const EMPTY = { name: "", email: "", message: "" };
+// `website` is a honeypot: hidden from people, filled by bots, checked by the API.
+const EMPTY = { name: "", email: "", message: "", website: "" };
 
 /**
  * Posts { name, email, message } to /api/contact (the route re-checks all three).
@@ -58,6 +59,10 @@ export default function ContactForm() {
         <span><span className="hi">message</span><span className="dim">:</span></span>
         <textarea name="message" rows={4} required value={form.message} onChange={onChange} disabled={sending} className={field} />
       </label>
+      {/* Honeypot: off-screen and skipped by keyboard and screen readers; bots fill it. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>website <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} /></label>
+      </div>
       <div className="flex flex-wrap items-center gap-x-[2ch] gap-y-[1lh]">
         <button type="submit" disabled={sending} size-="small" className="font-bold">
           {sending ? "sending…" : <>send<span aria-hidden="true"> ↵</span></>}

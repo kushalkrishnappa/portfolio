@@ -43,8 +43,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
+  // Relative, so each page's canonical is its own URL (pages override as needed).
   alternates: {
-    canonical: SITE_URL,
+    canonical: "./",
   },
   openGraph: {
     type: "website",
@@ -65,7 +66,6 @@ export const metadata: Metadata = {
       { url: '/kk.svg', type: 'image/svg+xml' }
     ],
     shortcut: '/kk.ico',
-    apple: '/kk.svg',
   },
 };
 
@@ -92,9 +92,6 @@ export default function RootLayout({
     <html lang="en" data-webtui-theme={DEFAULT_THEME} className={mono.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeGate }} />
-        <link rel="icon" href="/kk.ico" sizes="32x32" />
-        <link rel="icon" href="/kk.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/kk.ico" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
