@@ -49,7 +49,7 @@ export default function Experience() {
                 <span className="whitespace-nowrap"><span className="text-[var(--foreground1)]">{r.period}</span>{"\u00a0·"}</span>{" "}
                 <span className="whitespace-nowrap">{r.location}</span>
               </p>
-              <p className="dim"><span className="sr-only">Stack: </span>{r.stack.join("\u00a0· ")}</p>
+              <p className="dim"><span className="sr-only">Stack: </span>{r.stack.map((s) => s.replaceAll(" ", "\u00a0")).join("\u00a0· ")}</p>
               <Bullets items={r.bullets} />
             </Commit>
             {r.previously && (

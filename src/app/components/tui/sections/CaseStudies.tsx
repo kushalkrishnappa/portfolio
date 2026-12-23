@@ -52,7 +52,7 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
       </dl>
       <p className="mt-[1lh] flex flex-wrap gap-x-[1ch] gap-y-[.5lh]">
         <span className="sr-only">Stack:</span>
-        <span className="dim">{c.stack.join(" · ")}</span>
+        <span className="dim">{c.stack.map((s) => s.replaceAll(" ", "\u00a0")).join("\u00a0· ")}</span>
       </p>
       {/* the reconciler at work: where "restoring / rebuilding" means something */}
       {c.id === "fleet" && <div className="mt-[1lh]"><FleetSim /></div>}
