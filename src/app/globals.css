@@ -1,18 +1,70 @@
-@import "tailwindcss";
+/* Layer order first: WebTUI's base/utils/components slot between Tailwind's
+   theme and utilities, so Tailwind utilities still win. */
+@layer theme, base, utils, components, utilities;
 
-/*
- * Site base. Every page is a Field Manual surface: its tokens, type and
- * furniture live in components/manual/field-manual.css (see DESIGN.md).
- * This only sets the near-black ground for the instant before that sheet
- * paints, and keeps the page from scrolling sideways. `clip` (not `hidden`)
- * so body never becomes a scroll container and sticky stages still pin.
- */
-html,
-body {
-  background: #06080c;
-  color: #e9edf3;
+@import "tailwindcss";
+@import "@webtui/css/base.css";
+@import "@webtui/css/utils/box.css";
+@import "@webtui/css/components/typography.css";
+@import "@webtui/css/components/button.css";
+@import "@webtui/css/components/badge.css";
+@import "@webtui/css/components/table.css";
+@import "@webtui/css/components/input.css";
+@import "@webtui/css/components/textarea.css";
+@import "@webtui/css/components/pre.css";
+@import "@webtui/css/components/separator.css";
+@import "@webtui/theme-osmium";
+@import "@webtui/theme-catppuccin";
+@import "@webtui/theme-gruvbox";
+@import "@webtui/theme-nord";
+@import "@webtui/theme-everforest";
+@import "@webtui/theme-vitesse";
+
+/* Semantic accents per theme: themes name their colours differently. */
+@layer base {
+  :root {
+    --font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+    --font-size: 15px;
+    --line-height: 1.5;
+    --box-border-width: 1px;
+    --accent: var(--foreground0);
+    --ok: var(--foreground0);
+    --info: var(--foreground1);
+    --warn: var(--foreground0);
+  }
+  [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --info: var(--blue-fg); --warn: var(--yellow-fg); }
+  [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }
+  [data-webtui-theme|=gruvbox] { --accent: var(--gb-orange); --ok: var(--gb-green); --info: var(--gb-blue); --warn: var(--gb-yellow); }
+  [data-webtui-theme=nord] { --accent: var(--nord12); --ok: var(--nord14); --info: var(--nord8); --warn: var(--nord13); }
+  [data-webtui-theme|=everforest] { --accent: var(--orange); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }
+  [data-webtui-theme|=vitesse] { --accent: var(--orange); --ok: var(--green); --info: var(--aqua); --warn: var(--yellow); }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 3lh; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  /* WebTUI sets break-all for grid-perfect terminals; prose must wrap on words. */
+  html, body { word-break: normal; overflow-wrap: anywhere; }
+  body { overflow-x: clip; min-height: 100dvh; }
+  ::selection { background: var(--accent); color: var(--background0); }
+  a { color: inherit; }
+  :focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 }
 
-body {
-  overflow-x: clip;
+@layer components {
+  /* A pane: WebTUI box with its title cut into the top border (lazygit-style). */
+  .pane { --box-border-color: var(--background3); }
+  .pane:hover, .pane:focus-within { --box-border-color: var(--foreground2); }
+  .pane-title {
+    position: absolute; top: 0; left: 2ch; translate: 0 -0%;
+    padding: 0 1ch; background: var(--background0); color: var(--foreground0);
+    font-weight: var(--font-weight-bold); line-height: 1lh; white-space: nowrap;
+  }
+  .pane-title .k { color: var(--accent); }
+  .dim { color: var(--foreground2); }
+  .hi { color: var(--foreground0); }
+  .accent { color: var(--accent); }
+  .ok { color: var(--ok); }
+  .info { color: var(--info); }
+  .cursor::after { content: "█"; color: var(--accent); animation: blink 1.1s steps(1) infinite; margin-left: .2ch; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
 }

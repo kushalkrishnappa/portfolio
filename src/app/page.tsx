@@ -1,13 +1,17 @@
-import FieldManual from "@/app/components/manual/FieldManual";
-import Appendices from "@/app/components/manual/sheets/Appendices";
+import StatusBar from "@/app/components/tui/StatusBar";
+import Pane from "@/app/components/tui/Pane";
 import { getAllPosts } from "@/lib/blog";
 
-/** How many of the latest posts Appendix C lists (the rest live on /blogs). */
-const FIELD_NOTES_ON_HOME = 4;
-
 export default async function Home() {
-  // Fetched on the server; getAllPosts returns [] when the manifest is empty
-  // or unreachable, and Appendix C then shows its quiet empty line.
+  // getAllPosts returns [] when the manifest is empty or unreachable.
   const posts = await getAllPosts();
-  return <FieldManual appendices={<Appendices posts={posts.slice(0, FIELD_NOTES_ON_HOME)} total={posts.length} />} />;
+  return (
+    <>
+      <StatusBar />
+      <main className="mx-auto flex max-w-[110ch] flex-col gap-[1lh] px-[1ch] py-[2lh]">
+        <Pane id="about" n={1} title="whoami"><p>hero — {posts.length} posts</p></Pane>
+        <Pane id="impact" n={2} title="impact"><p>…</p></Pane>
+      </main>
+    </>
+  );
 }

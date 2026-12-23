@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { JetBrains_Mono } from "next/font/google";
 import { profile } from "@/data/profile";
+import { THEMES, DEFAULT_THEME } from "@/app/components/tui/themes";
 
-// Fonts: every page is a Field Manual surface (.fm root); its four families
-// load via next/font in components/manual/fonts.ts.
+const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
 
 const SITE_URL = "https://kushalkrishnappa.com";
 const SITE_TITLE = "Kushal Krishnappa — Backend & Platform Engineer";
@@ -61,12 +62,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Field Manual motion gate. Runs before first paint (like v3's head script):
-// on the homepage, unless the visitor prefers reduced motion, mark <html> with
-// `motion` so sheets start undrawn. If the motion runtime has not started
-// within 5s (JS failed or is very slow), fall back to the static, fully drawn
-// layout and remember that so the runtime stays static too.
-const fieldManualGate = `(function(){try{if(location.pathname!=="/")return;var d=document.documentElement;var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!m)d.classList.add("motion");setTimeout(function(){if(!window.__fmStarted){window.__fmGaveUp=true;d.classList.remove("motion");}},5000);}catch(e){}})();`;
+// Theme gate: apply the saved WebTUI theme before first paint (no flash).
+const themeGate = `(function(){try{var t=localStorage.getItem("theme");if(${JSON.stringify(THEMES.map((t) => t.id))}.indexOf(t)>-1)document.documentElement.setAttribute("data-webtui-theme",t);}catch(e){}})();`;
 
 // JSON-LD Person structured data — sameAs points at the socials in profile.ts.
 const personJsonLd = {
@@ -85,9 +82,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-webtui-theme={DEFAULT_THEME} className={mono.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: fieldManualGate }} />
+        <script dangerouslySetInnerHTML={{ __html: themeGate }} />
         <link rel="icon" href="/kk.ico" sizes="32x32" />
         <link rel="icon" href="/kk.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/kk.ico" />
@@ -96,7 +93,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

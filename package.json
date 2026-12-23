@@ -10,6 +10,13 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@webtui/css": "^0.1.10",
+    "@webtui/theme-catppuccin": "^0.0.5",
+    "@webtui/theme-everforest": "^0.0.5",
+    "@webtui/theme-gruvbox": "^0.0.3",
+    "@webtui/theme-nord": "^0.0.4",
+    "@webtui/theme-osmium": "^0.0.1",
+    "@webtui/theme-vitesse": "^0.0.3",
     "gsap": "^3.13.0",
     "lenis": "^1.3.11",
     "next": "15.5.19",

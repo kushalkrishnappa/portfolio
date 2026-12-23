@@ -1,0 +1,10 @@
+/** Page sections in order; the index+1 is the keyboard shortcut. */
+export const SECTIONS = [
+  { id: "about", label: "about" },
+  { id: "impact", label: "impact" },
+  { id: "work", label: "work" },
+  { id: "projects", label: "projects" },
+  { id: "stack", label: "stack" },
+  { id: "writing", label: "writing" },
+  { id: "contact", label: "contact" },
+] as const;

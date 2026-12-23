@@ -1,0 +1,63 @@
+"use client";
+import { useEffect, useState } from "react";
+import { THEMES, DEFAULT_THEME } from "./themes";
+import { SECTIONS } from "./sections";
+
+export const RESUME_HREF = "/files/KushalKrishnappa.pdf";
+
+function setTheme(id: string) {
+  document.documentElement.setAttribute("data-webtui-theme", id);
+  try { localStorage.setItem("theme", id); } catch {}
+}
+
+/** Sticky tmux-style top bar: section jumps (keys 1–7), theme picker (t), résumé. */
+export default function StatusBar() {
+  const [theme, setThemeState] = useState<string>(DEFAULT_THEME);
+
+  useEffect(() => {
+    setThemeState(document.documentElement.getAttribute("data-webtui-theme") ?? DEFAULT_THEME);
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement;
+      if (e.metaKey || e.ctrlKey || e.altKey || el.closest("input, textarea, select, [contenteditable]")) return;
+      const i = Number(e.key) - 1;
+      if (i >= 0 && i < SECTIONS.length) {
+        document.getElementById(SECTIONS[i].id)?.scrollIntoView();
+      } else if (e.key === "t") {
+        const cur = document.documentElement.getAttribute("data-webtui-theme");
+        const next = THEMES[(THEMES.findIndex((t) => t.id === cur) + 1) % THEMES.length].id;
+        setTheme(next);
+        setThemeState(next);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <header className="sticky top-0 z-50 flex flex-wrap items-center gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
+      <a href="#about" className="font-bold no-underline">
+        <span className="accent">kushal</span><span className="dim">@</span>krishnappa
+      </a>
+      <nav aria-label="Sections" className="hidden md:flex gap-x-[1ch]">
+        {SECTIONS.map((s, i) => (
+          <a key={s.id} href={`#${s.id}`} className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)]">
+            <span className="dim">{i + 1}</span> {s.label}
+          </a>
+        ))}
+      </nav>
+      <span className="ml-auto flex items-center gap-x-[2ch]">
+        <label className="flex items-center gap-x-[1ch]">
+          <span className="dim">theme <kbd>t</kbd></span>
+          <select
+            value={theme}
+            onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
+            className="bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+          >
+            {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+          </select>
+        </label>
+        <a href={RESUME_HREF} download="KushalKrishnappa.pdf" className="accent font-bold">[résumé ↓]</a>
+      </span>
+    </header>
+  );
+}
