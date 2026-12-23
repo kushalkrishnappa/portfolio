@@ -41,7 +41,7 @@ export const caseStudies: CaseStudy[] = [
     built:
       "An event-driven reconciliation controller on Temporal: one workflow per testbed, a concurrency limit read live from Consul, and each failure routed to a snapshot restore or a full rebuild.",
     chose: "Act only on system-raised offlines. An engineer's deliberate offline looks identical to a failure, so the controller checks who set the state and never undoes it.",
-    result: "Recovery fell from 5+ hours to about 10 minutes; testbed pool availability stayed above 95% during recovery.",
+    result: "Recovery fell from 5+ hours to about 10 minutes; testbed availability rose above 95%.",
     stack: ["Python", "Go", "Temporal", "RabbitMQ", "Consul", "OpenStack"],
     diagram: art`
  {testbed fails} ──► {inventory DB} ──► {RabbitMQ}  "offline" event
