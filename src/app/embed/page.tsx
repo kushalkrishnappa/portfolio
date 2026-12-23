@@ -27,9 +27,15 @@ export default function EmbedSignature() {
           {profile.name}
         </span>
         <span className="mt-[1lh] block">
-          <span className="accent">{profile.role}</span>
-          <span className="dim"> · </span>
-          <span className="text-[var(--foreground1)]">{profile.nowLine}</span>
+          {/* each phrase stays whole; its separator trails it so no line starts with "·" */}
+          {[profile.role, ...profile.nowLine.split(" · ")].map((s, i, all) => (
+            <span key={s}>
+              <span className="whitespace-nowrap">
+                <span className={i ? "text-[var(--foreground1)]" : "accent"}>{s}</span>
+                {i < all.length - 1 && <span className="dim"> ·</span>}
+              </span>{" "}
+            </span>
+          ))}
         </span>
         <span className="mt-[.5lh] block dim">
           → kushalkrishnappa.com<span className="cursor" aria-hidden="true" />
