@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 // Cell states: 0 healthy, 1 failed, 2 restoring (snapshot), 3 restoring (rebuild), 4 operator-offline.
-const GLYPH = ["·", "✗", "◐", "◐", "○"];
+// every glyph must exist in the self-hosted JetBrains Mono subset, or a fallback font breaks the grid
+const GLYPH = ["·", "✗", "◌", "◎", "○"];
 const COLOR = ["var(--dim)", "var(--warn)", "var(--accent)", "var(--accent)", "var(--dim)"];
 const ROWS = 4;
 const MAX_COLS = 48;
