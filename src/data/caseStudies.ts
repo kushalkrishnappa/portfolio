@@ -156,10 +156,10 @@ export const caseStudies: CaseStudy[] = [
     ▼                                 {Postgres}
  ⟦┌─ Neo4j · path query ────────────┐⟧  owner, read from the primary
  ⟦│⟧ {identity}                        ⟦│⟧  last used ─► dormant?
- ⟦│⟧  └─► {policy}                     ⟦│⟧  identity
- ⟦│⟧       └─► {statement}             ⟦│⟧   └─runs-as─► workload
- ⟦│⟧            └─► {actions}          ⟦│⟧                └─► application
- ⟦│⟧                 └─► ⟦privilege⟧   ⟦│⟧
+ ⟦│⟧  └─► {policy}                     ⟦│⟧
+ ⟦│⟧       └─► {statement}             ⟦│⟧  identity
+ ⟦│⟧            └─► {actions}          ⟦│⟧   └─runs-as─► workload
+ ⟦│⟧                 └─► ⟦privilege⟧   ⟦│⟧                └─► application
  ⟦└─────────────────────────────────┘⟧`,
     caption:
       "A scan pulls roles, policies and last-used data from AWS IAM into an identity hydrator. In Neo4j a path query walks identity to policy to statement to actions to compute the effective privilege; Postgres holds owners, dormancy and the identity-to-workload-to-application links.",
