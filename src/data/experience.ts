@@ -4,7 +4,7 @@
  */
 
 /** `case` = id of the matching case study (links to #case-<id>). */
-export type Bullet = { text: string; case?: string };
+export type Bullet = { text: string };
 
 export interface Role {
   org: string;
@@ -25,9 +25,9 @@ export const experience: Role[] = [
     period: "Jan – Aug 2026",
     stack: ["Go", "Postgres", "Neo4j", "AWS SQS", "React", "Claude Code"],
     bullets: [
-      { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule: 13 PRs of Neo4j identity-risk queries.", case: "identities" },
-      { text: "Built **real-time AI-security alerting**: zero duplicate or dropped alerts across tenants, critical risks flagged within 60 s.", case: "alerts" },
-      { text: "Co-built an **8-stage agentic dev harness**, PRD to PR behind human gates: 9 of 12 engineers shipped 25+ features in 4 months.", case: "harness" },
+      { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule: 13 PRs of Neo4j identity-risk queries." },
+      { text: "Built **real-time AI-security alerting**: zero duplicate or dropped alerts across tenants, critical risks flagged within 60\u00a0s." },
+      { text: "Co-built an **8-stage agentic dev harness**, PRD to PR behind human gates: 9 of 12 engineers shipped 25+ features in 4 months." },
     ],
   },
   {
@@ -37,9 +37,9 @@ export const experience: Role[] = [
     period: "Jan 2023 – Dec 2024",
     stack: ["Python", "Go", "Temporal", "OpenStack", "Consul", "Redis", "Packer"],
     bullets: [
-      { text: "Cut **testbed recovery from 5+ hours to ~10 min** across 2,000 testbeds and 9,000+ VMs with a self-healing reconciliation controller.", case: "fleet" },
-      { text: "Designed the **rollout-safety gate** for fleet image deploys across a 3,000-machine pool.", case: "rollout" },
-      { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff, ~7× fewer peak DB reads.", case: "rollout" },
+      { text: "Cut **testbed recovery from 5+ hours to ~10 min** across 2,000 testbeds and 9,000+ VMs with a self-healing reconciliation controller." },
+      { text: "Designed the **rollout-safety gate** for fleet image deploys across a 3,000-machine pool." },
+      { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff, ~7× fewer peak DB reads." },
     ],
   },
   {

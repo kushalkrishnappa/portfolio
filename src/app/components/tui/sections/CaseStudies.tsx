@@ -50,7 +50,7 @@ function Detail({ c, n, open }: { c: CaseStudy; n: number; open: boolean }) {
       </dl>
       <p className="mt-[1lh] flex flex-wrap gap-x-[1ch] gap-y-[.5lh]">
         <span className="sr-only">Stack:</span>
-        {c.stack.map((s) => <span key={s} is-="badge" variant-="background2">{s}</span>)}
+        <span className="dim">{c.stack.join(" · ")}</span>
       </p>
       <figure className="mt-[1lh]">
         <div className="cs-scroll" tabIndex={0} role="region" aria-label={`${c.title} architecture diagram (scrolls sideways)`}>

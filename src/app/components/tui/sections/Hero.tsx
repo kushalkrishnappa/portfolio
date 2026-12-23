@@ -8,9 +8,6 @@ const line = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const K = (k: string) => <span className="dim">{k.padStart(9)}</span>;
 const Row = ({ k, children }: { k: string; children: React.ReactNode }) => <>{K(k)} {children}{"\n"}</>;
-const Log = ({ d, u, children }: { d: string; u: string; children: string }) => (
-  <><span className="dim">{d.padEnd(9)}</span><span className="accent">{u}:</span> {children}{"\n"}</>
-);
 
 /** whoami pane: left = name, pitch, proof, actions; right = `systemctl status` of his career. */
 export default function Hero() {
@@ -30,7 +27,7 @@ export default function Hero() {
           <br />
           <span className="text-[var(--foreground1)]">open to full-time from May 2027</span>
           <br />
-          <span className="dim">2.5 years full-time + an 8-month co-op</span>
+          <span className="dim">2.5 years full-time + 8-month co-op</span>
         </p>
 
         <p style={line(7)} className="max-w-[60ch]">
@@ -55,7 +52,7 @@ export default function Hero() {
           Northeastern, 4.0 GPA. Active, seeking full-time work from May 2027. Based in Boston, MA.
           Stack: Go, Python, Kubernetes, Temporal, AWS, PostgreSQL. Roles: RoonCyber.AI software
           engineer co-op 2026; Everpure (Pure Storage) member of technical staff 2, 2023 to 2024;
-          Mercedes-Benz R&amp;D software engineer 2022. Journal: 1,500 dev VMs moved from Ubuntu 14 to 22 behind a permanent release gate.
+          Mercedes-Benz R&amp;D software engineer 2022.
         </figcaption>
         <div className="unit unit-full" tabIndex={0} role="region" aria-label="systemctl status kushal.service, scrollable">
           <pre aria-hidden="true">
@@ -70,9 +67,6 @@ export default function Hero() {
             {"          "}<span className="dim">├─</span> RoonCyber.AI   swe co-op     2026{"\n"}
             {"          "}<span className="dim">├─</span> Everpure       mts 2         2023–24{"\n"}
             {"          "}<span className="dim">└─</span> Mercedes-Benz  swe           2022{"\n"}
-            {"\n"}
-            <Log d="2023–24" u="everpure">1,500 dev VMs, Ubuntu 14 → 22</Log>
-            <span className="cursor" />
           </pre>
         </div>
         <div className="unit-compact" aria-hidden="true">

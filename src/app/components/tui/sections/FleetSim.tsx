@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // every glyph must exist in the self-hosted JetBrains Mono subset, or a fallback font breaks the grid
 const GLYPH = ["·", "✗", "◌", "◎", "○"];
 const COLOR = ["var(--dim)", "var(--warn)", "var(--accent)", "var(--accent)", "var(--dim)"];
-const ROWS = 4;
+const ROWS = 2;
 const MAX_COLS = 48;
 const TICK = 150;
 
@@ -125,9 +125,9 @@ export default function FleetSim() {
           </div>
         ))}
         <p className="mt-[.5lh] min-h-[2lh]">
+          <span className="dim">sim · </span>
           <span className="hi max-sm:hidden">reconciler · </span>
           <span className="dim">{frame.snap} restoring · {frame.rebuild} rebuilding · {frame.human} waiting on a human</span>
-          <span className="dim"> · sim</span>
         </p>
       </div>
     </div>

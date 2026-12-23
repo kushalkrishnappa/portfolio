@@ -2,13 +2,12 @@ import type { ReactNode } from "react";
 import { experience, type Bullet as B } from "@/data/experience";
 
 /** `**key phrase**` → bright bold; the rest stays a step dimmer. */
-function Bullet({ text, case: id }: B) {
+function Bullet({ text }: B) {
   return (
     <li className="text-[var(--foreground1)]">
       {text.split("**").map((part, i) =>
         i % 2 ? <strong key={i} className="hi">{part}</strong> : part,
       )}
-      {id && <> <a href={`#case-${id}`} className="dim whitespace-nowrap">→ case</a></>}
     </li>
   );
 }
@@ -16,7 +15,7 @@ function Bullet({ text, case: id }: B) {
 /** One `git log --graph` row: a node + rail on the left, the entry on the right. */
 function Commit({ main, end, children }: { main: boolean; end: boolean; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[1ch_1fr] gap-x-[2ch]">
+    <div className="grid grid-cols-[1ch_1fr] gap-x-[2ch] max-sm:gap-x-[1ch]">
       <span aria-hidden="true" className="flex flex-col items-center">
         <span className={main ? "accent" : "dim"}>{main ? "●" : "○"}</span>
         {!end && <span className="w-px flex-1 bg-[var(--background3)]" />}
@@ -43,12 +42,12 @@ export default function Experience() {
           <li key={r.org}>
             <Commit main end={last && !r.previously}>
               <h3 className="text-balance text-[var(--foreground0)]">
-                <span className="hi">{r.org}</span><span className="dim">{"\u00a0·"}</span>{" "}
-                <span className="font-normal text-[var(--foreground1)] whitespace-nowrap">{r.title}</span>
+                <span className="hi">{r.org}</span><span className="dim max-sm:hidden">{"\u00a0·"}</span>{" "}
+                <span className="font-normal text-[var(--foreground1)] whitespace-nowrap max-sm:block">{r.title}</span>
               </h3>
               <p className="dim">
-                <span className="accent whitespace-nowrap">{r.period}</span>{"\u00a0· "}
-                <span className="whitespace-nowrap">{r.location}</span>
+                <span className="accent whitespace-nowrap">{r.period}</span><span className="max-sm:hidden">{"\u00a0· "}</span>
+                <span className="whitespace-nowrap max-sm:block">{r.location}</span>
               </p>
               <p className="dim"><span className="sr-only">Stack: </span>{r.stack.join(" · ")}</p>
               <Bullets items={r.bullets} />

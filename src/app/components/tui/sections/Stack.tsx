@@ -1,4 +1,4 @@
-import { skillGroups, moreSkills } from "@/data/skills";
+import { skillGroups } from "@/data/skills";
 import { profile } from "@/data/profile";
 
 // What a backend/platform recruiter scans for: bold and bright.
@@ -27,7 +27,7 @@ function Groups({ groups, core }: { groups: typeof skillGroups; core: boolean })
   );
 }
 
-/** `tree`-style core skill groups, with the long tail folded into a <details>. */
+/** `tree`-style core skill groups. */
 export default function Stack() {
   return (
     <>
@@ -35,10 +35,6 @@ export default function Stack() {
         $ tree stack/ <span aria-hidden="true">·</span> core tools, grouped
       </p>
       <Groups groups={skillGroups} core />
-      <details className="mt-[1lh]">
-        <summary className="dim cursor-pointer">more tools</summary>
-        <Groups groups={moreSkills} core={false} />
-      </details>
     </>
   );
 }

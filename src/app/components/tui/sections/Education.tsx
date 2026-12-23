@@ -5,13 +5,12 @@ import { certifications } from "@/data/certifications";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const Ext = () => <span aria-hidden="true">{"\u00a0↗"}</span>;
 // li text wraps under its first word, not under the tree glyph
-const earlier = certifications.filter((c) => !c.featured);
 const [paper] = publications; // the one paper; the context line below is written for it
 
 /** Degrees, the IEEE paper and certifications as compact terminal rows. */
 export default function Education() {
   return (
-    <div className="grid gap-[1lh] lg:grid-cols-[3fr_2fr] lg:gap-x-[3ch]">
+    <div className="grid max-w-[80ch] gap-[1.5lh]">
       <div className="flex flex-col gap-[1lh]">
         {education.map((e) => (
           <article key={e.school}>
@@ -54,17 +53,6 @@ export default function Education() {
               </li>
             ))}
           </ul>
-          <details>
-            <summary className="dim cursor-pointer">earlier certifications</summary>
-            <ul marker-="tree">
-              {earlier.map((c) => (
-                <li key={c.name} className="dim">
-                  {c.url ? <a href={c.url} {...ext} className="dim">{c.name}<Ext /></a> : c.name}
-                  {c.date && <span className="whitespace-nowrap max-sm:block"><span className="max-sm:hidden">{"\u00a0· "}</span>{c.date}</span>}
-                </li>
-              ))}
-            </ul>
-          </details>
         </section>
       </div>
     </div>

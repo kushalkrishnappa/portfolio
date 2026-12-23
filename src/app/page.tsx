@@ -20,7 +20,7 @@ export default function Home() {
         <Pane id="work" n={3} title="experience"><Experience /></Pane>
         <Pane id="projects" n={4} title="case studies"><CaseStudies /></Pane>
         <Pane id="stack" n={5} title="stack"><Stack /></Pane>
-        <Pane id="education" n={6} title="education · research · certs"><Education /></Pane>
+        <Pane id="education" n={6} title="education"><Education /></Pane>
         <Pane id="contact" n={7} title="contact"><Contact /></Pane>
       </main>
       <Footer />

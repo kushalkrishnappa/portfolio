@@ -60,7 +60,7 @@
      arrowheads then pulse in reading order. Colour/visibility only, so nothing shifts. */
   @media (prefers-reduced-motion: no-preference) {
     .cs-art .cl { animation: cs-in 0s steps(1) both; animation-delay: calc(var(--i, 0) * 35ms); }
-    .cs-art .ar { animation: cs-pulse 9s linear infinite; animation-delay: calc(2s + var(--a, 0) * 220ms); }
+    .cs-art .ar { animation: cs-pulse 9s linear 1; animation-delay: calc(2s + var(--a, 0) * 220ms); }
     @keyframes cs-in { from { visibility: hidden; } }
     @keyframes cs-pulse { 0%, 5%, 100% { color: inherit; } 1.5% { color: var(--accent); } }
     /* "also built" rows print in one by one as the list scrolls into view */
