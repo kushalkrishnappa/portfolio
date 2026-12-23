@@ -21,11 +21,11 @@ export default async function Home() {
         <Pane id="about" n={1} title="about"><Hero /></Pane>
         <Pane id="impact" n={2} title="impact"><Impact /></Pane>
         <Pane id="work" n={3} title="experience"><Experience /></Pane>
-        <Pane id="projects" n={4} title="projects"><CaseStudies /></Pane>
+        <Pane id="projects" n={4} title="case studies"><CaseStudies /></Pane>
         <Pane id="stack" n={5} title="stack"><Stack /></Pane>
-        <Pane id="education" title="education · research · certs"><Education /></Pane>
-        <Pane id="writing" n={6} title="writing"><Writing posts={posts.slice(0, 5)} total={posts.length} /></Pane>
-        <Pane id="contact" n={7} title="contact"><Contact /></Pane>
+        <Pane id="education" n={6} title="education · research · certs"><Education /></Pane>
+        <Pane id="writing" n={7} title="writing"><Writing posts={posts.slice(0, 5)} total={posts.length} /></Pane>
+        <Pane id="contact" n={8} title="contact"><Contact /></Pane>
       </main>
       <Footer />
     </>

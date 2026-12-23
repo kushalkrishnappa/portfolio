@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { SECTIONS } from "@/app/components/tui/sections";
 
 // Separators only on desktop, where the line never wraps.
 const sep = <span className="dim max-sm:hidden" aria-hidden="true">│</span>;
@@ -10,7 +11,7 @@ export default function Footer() {
       <span is-="badge" className="[--badge-color:var(--accent)] [--badge-text:var(--background0)] font-bold">NORMAL</span>
       <span className="text-[var(--foreground0)]">kushalkrishnappa.com</span>
       {sep}
-      <span className="dim max-sm:hidden"><kbd>1</kbd>–<kbd>7</kbd> jump · <kbd>t</kbd> theme</span>
+      <span className="dim max-sm:hidden"><kbd>1</kbd>–<kbd>{SECTIONS.length}</kbd> jump · <kbd>t</kbd> theme</span>
       <span className="flex flex-wrap gap-x-[1ch] sm:ml-auto">
         <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer">built with WebTUI</a>
         {sep}

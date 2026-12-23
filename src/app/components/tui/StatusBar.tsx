@@ -9,7 +9,7 @@ function setTheme(id: string) {
   try { localStorage.setItem("theme", id); } catch {}
 }
 
-/** Sticky tmux-style top bar: section jumps (keys 1–7), theme picker (t), résumé. */
+/** Sticky tmux-style top bar: section jumps (keys 1–8), theme picker (t), résumé. */
 export default function StatusBar() {
   const [theme, setThemeState] = useState<string>(DEFAULT_THEME);
 
@@ -33,7 +33,9 @@ export default function StatusBar() {
       if (e.metaKey || e.ctrlKey || e.altKey || el.closest("input, textarea, select, [contenteditable]")) return;
       const i = Number(e.key) - 1;
       if (i >= 0 && i < SECTIONS.length) {
-        document.getElementById(SECTIONS[i].id)?.scrollIntoView();
+        const el = document.getElementById(SECTIONS[i].id);
+        if (el) el.scrollIntoView();
+        else location.href = `/#${SECTIONS[i].id}`; // off the home page (e.g. /blogs)
       } else if (e.key === "t") {
         const cur = document.documentElement.getAttribute("data-webtui-theme");
         const next = THEMES[(THEMES.findIndex((t) => t.id === cur) + 1) % THEMES.length].id;
@@ -54,12 +56,12 @@ export default function StatusBar() {
         aria-label="Jump to section"
         value=""
         onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
-        className="md:hidden min-w-0 bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+        className="lg:hidden min-w-0 bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
       >
         <option value="">~ jump</option>
         {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
-      <nav aria-label="Sections" className="hidden md:flex gap-x-[1ch]">
+      <nav aria-label="Sections" className="hidden lg:flex gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
           <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
             className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)] aria-[current=true]:text-[var(--foreground0)] aria-[current=true]:font-bold aria-[current=true]:underline underline-offset-4">
