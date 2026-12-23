@@ -6,8 +6,8 @@ import { RESUME_HREF } from "@/app/components/tui/sections";
 
 const LINKS = [
   { k: "email", label: profile.email, href: `mailto:${profile.email}` },
-  ...profile.socials.map((s) => ({ k: s.name.toLowerCase(), label: s.handle, href: s.url })),
-  { k: "résumé", label: "KushalKrishnappa.pdf", href: RESUME_HREF },
+  ...profile.socials.map((s) => ({ k: s.name === "LinkedIn" ? "in" : "gh", label: s.handle, href: s.url })),
+  { k: "cv", label: "KushalKrishnappa.pdf", href: RESUME_HREF },
 ];
 
 /** Closing pitch, direct links, and the message form. */
@@ -23,7 +23,7 @@ export default function Contact() {
         <ul marker-="tree" aria-label="Direct links">
           {LINKS.map((l) => (
             <li key={l.k}>
-              <span className="dim hidden w-[9ch] sm:inline-block">{l.k}</span>
+              <span className="dim inline-block w-[6ch]">{l.k}</span>
               <a href={l.href} className="hi" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {l.label}
               </a>

@@ -4,12 +4,10 @@ import { experience } from "@/data/experience";
 /** `**key phrase**` → bright bold; the rest stays a step dimmer. */
 function Bullet({ text }: { text: string }) {
   return (
-    <li className="grid grid-cols-[2ch_1fr] text-[var(--foreground1)]">
-      <span>
-        {text.split("**").map((part, i) =>
-          i % 2 ? <strong key={i} className="hi">{part}</strong> : part,
-        )}
-      </span>
+    <li className="text-[var(--foreground1)]">
+      {text.split("**").map((part, i) =>
+        i % 2 ? <strong key={i} className="hi">{part}</strong> : part,
+      )}
     </li>
   );
 }
@@ -29,7 +27,7 @@ function Commit({ main, end, children }: { main: boolean; end: boolean; children
 
 function Bullets({ items }: { items: string[] }) {
   return (
-    <ul marker-="open tree" className="mt-[.5lh] [--list-marker-color:var(--foreground2)]">
+    <ul marker-="tree" className="mt-[.5lh]">
       {items.map((b) => <Bullet key={b} text={b} />)}
     </ul>
   );
@@ -43,12 +41,13 @@ export default function Experience() {
         return (
           <li key={r.org}>
             <Commit main end={last && !r.previously}>
-              <h3 className="text-[var(--foreground0)]">
+              <h3 className="text-balance text-[var(--foreground0)]">
                 <span className="hi">{r.org}</span> <span className="dim">·</span>{" "}
                 <span className="font-normal text-[var(--foreground1)]">{r.title}</span>
               </h3>
               <p className="dim">
-                <span className="accent">{r.period}</span> · {r.location}
+                <span className="accent">{r.period}</span>
+                <span className="whitespace-nowrap">&nbsp;·&nbsp;{r.location.replace(/ /g, "\u00a0")}</span>
               </p>
               <p className="mt-[.5lh] flex flex-wrap gap-x-[1ch] gap-y-[.25lh]">
                 <span className="sr-only">Stack:</span>
@@ -60,7 +59,7 @@ export default function Experience() {
             </Commit>
             {r.previously && (
               <Commit main={false} end={last}>
-                <h4 className="font-normal text-[var(--foreground1)]">
+                <h4 className="text-balance font-normal text-[var(--foreground1)]">
                   {r.previously.title} <span className="dim">· {r.previously.period}</span>
                 </h4>
                 <Bullets items={r.previously.bullets} />

@@ -16,10 +16,10 @@ export default function Education() {
       <div className="flex flex-col gap-[1lh]">
         {education.map((e) => (
           <article key={e.school}>
-            <h3 className="flex flex-wrap justify-between gap-x-[2ch]">
-              <span className="hi">{e.school}</span>
-              <span className="dim font-normal">{e.period}</span>
-            </h3>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-[2ch]">
+              <h3 className="hi text-balance">{e.school}</h3>
+              <p className="dim"><span className="sr-only">, </span>{e.period}</p>
+            </div>
             <p>
               {e.degree}
               {e.gpa && <> <span is-="badge" variant-="background2">GPA {e.gpa}</span></>}
@@ -55,15 +55,17 @@ export default function Education() {
               </li>
             ))}
           </ul>
-          <p className="dim">
-            earlier:{" "}
-            {earlier.map((c, i) => (
-              <span key={c.name}>
-                {i > 0 && " · "}
-                {c.url ? <a href={c.url} {...ext} className="dim">{c.name}</a> : c.name}
-              </span>
-            ))}
-          </p>
+          <details>
+            <summary className="dim cursor-pointer">earlier certifications ▸</summary>
+            <ul marker-="tree" className={HANG}>
+              {earlier.map((c) => (
+                <li key={c.name} className="dim">
+                  {c.url ? <a href={c.url} {...ext} className="dim">{c.name}<Ext /></a> : c.name}
+                  {c.date && <> · {c.date}</>}
+                </li>
+              ))}
+            </ul>
+          </details>
         </section>
       </div>
     </div>

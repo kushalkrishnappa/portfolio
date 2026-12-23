@@ -1,16 +1,21 @@
 import { SkillGroup } from "@/types";
 
+/** The six groups a recruiter scans first. */
 export const skillGroups: SkillGroup[] = [
   { label: "Languages", skills: ["Go", "Python", "Rust", "Java", "TypeScript", "SQL", "C", "C++"] },
-  { label: "Backend", skills: ["gRPC", "Protocol Buffers", "REST / OpenAPI", "Spring Boot", "Flask", "Multi-tenancy", "Concurrency"] },
+  { label: "Backend & distributed", skills: ["gRPC", "Protocol Buffers", "REST / OpenAPI", "Spring Boot", "Multi-tenancy", "Concurrency"] },
   { label: "Orchestration", skills: ["Temporal", "Kubernetes", "Docker", "Nomad", "KubeVirt"] },
-  { label: "Data & messaging", skills: ["PostgreSQL", "Redis", "MongoDB", "Neo4j", "TimescaleDB", "RabbitMQ", "SQS / SNS", "Azure Event Hubs", "PySpark", "Delta Lake"] },
-  { label: "Cloud platforms", skills: ["AWS", "AWS Lambda", "API Gateway", "Azure", "Azure Policy", "GCP"] },
-  { label: "Infrastructure", skills: ["Linux", "OpenStack", "Terraform", "Packer", "Ansible", "Dominator", "Consul", "nginx", "Tailscale", "Cloudflare Tunnel"] },
+  { label: "Data & messaging", skills: ["PostgreSQL", "Redis", "MongoDB", "RabbitMQ", "SQS / SNS", "Azure Event Hubs"] },
+  { label: "Cloud & infra", skills: ["AWS", "Azure", "GCP", "Terraform", "Linux", "OpenStack", "Ansible"] },
+  { label: "Observability & testing", skills: ["OpenTelemetry", "Prometheus", "Grafana", "Datadog", "Mutation testing", "Property-based tests"] },
+];
+
+/** Everything else, folded away under "more tools". */
+export const moreSkills: SkillGroup[] = [
+  { label: "Data", skills: ["Neo4j", "TimescaleDB", "PySpark", "Delta Lake"] },
+  { label: "Cloud & infra", skills: ["AWS Lambda", "API Gateway", "Azure Policy", "Packer", "Dominator", "Consul", "nginx", "Tailscale", "Cloudflare Tunnel"] },
   { label: "Security", skills: ["Postgres RLS", "mTLS / PKI", "OAuth 2.0", "eBPF (cilium/ebpf)", "Infisical", "Vault"] },
   { label: "AI & agents", skills: ["Claude Code", "MCP", "Agentic workflows", "LangGraph", "Pinecone", "vLLM"] },
-  { label: "Observability", skills: ["OpenTelemetry", "Prometheus", "Grafana", "Datadog"] },
-  { label: "Testing", skills: ["Mutation testing", "Property-based tests", "testcontainers", "Playwright", "pytest", "Race detector"] },
-  { label: "CI/CD", skills: ["GitHub Actions", "Jenkins", "Azure DevOps"] },
-  { label: "Frontend", skills: ["React", "TanStack Query", "Vue.js"] },
+  { label: "Testing", skills: ["Race detector", "testcontainers", "Playwright", "pytest"] },
+  { label: "CI/CD & frontend", skills: ["GitHub Actions", "Jenkins", "Azure DevOps", "React", "TanStack Query", "Vue.js", "Flask"] },
 ];

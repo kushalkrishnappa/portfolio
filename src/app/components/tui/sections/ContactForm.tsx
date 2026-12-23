@@ -42,7 +42,7 @@ export default function ContactForm() {
 
   const field = "w-full min-w-0 focus-visible:outline focus-visible:outline-[var(--accent)]";
   return (
-    <form onSubmit={onSubmit} aria-labelledby={`${uid}-cap`} className="flex flex-col gap-[1lh]">
+    <form method="post" action="/api/contact" onSubmit={onSubmit} aria-labelledby={`${uid}-cap`} className="flex flex-col gap-[1lh]">
       <h3 id={`${uid}-cap`} className="dim"># send a message</h3>
       <div className="grid gap-[1lh] sm:grid-cols-2 sm:gap-x-[2ch]">
         <label className="flex flex-col">
