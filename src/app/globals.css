@@ -67,6 +67,8 @@
 }
 
 @layer site {
+  /* latte's surface1 badge ground is 4.39:1 with text; surface0 is 5.17:1. */
+  [data-webtui-theme=catppuccin-latte] [is-~=badge][variant-=background2] { --badge-color: var(--surface0); }
   /* A pane: WebTUI box with its title cut into the top border (lazygit-style). */
   .pane { --box-border-color: var(--background3); padding: 1.5lh 3ch 1lh; }
   @media (max-width: 640px) { .pane { padding: 1.5lh 2ch 1lh; } }
