@@ -36,7 +36,7 @@ export default function Hero() {
           the right alert out in under a minute.
         </p>
 
-        <nav aria-label="Contact" className="flex flex-wrap gap-x-[2ch] gap-y-[.5lh]">
+        <nav aria-label="Contact" className="hero-actions">
           <a is-="button" href={RESUME_HREF} download="KushalKrishnappa.pdf"
             className="no-underline font-bold [--button-primary:var(--accent)]">
             résumé ↓
@@ -54,10 +54,9 @@ export default function Hero() {
           Stack: Go, Python, Kubernetes, Temporal, AWS, PostgreSQL. Roles: RoonCyber.AI software
           engineer co-op 2026; Everpure (Pure Storage) member of technical staff 2, 2023 to 2024;
           Mercedes-Benz R&amp;D software engineer 2022. Journal: AI Identities launched on the board&apos;s
-          date; alert bell from PRD to production in 18 days; testbed recovery from 5 hours to about
-          10 minutes across 9,000+ VMs.
+          date; alert bell from PRD to production in 18 days; 1,500 dev VMs moved from Ubuntu 14 to 22 behind a permanent release gate.
         </figcaption>
-        <div className="unit" tabIndex={0} role="region" aria-label="systemctl status kushal.service, scrollable">
+        <div className="unit unit-full" tabIndex={0} role="region" aria-label="systemctl status kushal.service, scrollable">
           <pre aria-hidden="true">
             <span className="dim">$ </span>systemctl status kushal.service{"\n"}
             <span className="ok">●</span> <strong>kushal.service</strong> - Backend &amp; platform engineer{"\n"}
@@ -74,8 +73,20 @@ export default function Hero() {
             {"\n"}
             <Log d="Jul 21" u="roon">AI Identities shipped on time</Log>
             <Log d="2026" u="roon">alert bell PRD → prod in 18 days</Log>
-            <Log d="2023–24" u="pure">testbed MTTR 5 h → ~10 min</Log>
+            <Log d="2023–24" u="pure">Ubuntu 14 → 22 gate, 1,500 VMs</Log>
           </pre>
+        </div>
+        <div className="unit-compact" aria-hidden="true">
+          <p><span className="dim">$ </span>systemctl status kushal.service</p>
+          <p><span className="ok">●</span> <strong>kushal.service</strong> - Backend &amp; platform engineer</p>
+          <p><span className="dim">Active: </span><span className="ok">active (seeking)</span> · full-time May 2027</p>
+          <p className="dim">CGroup: /roles</p>
+          <p><span className="dim">├─</span> RoonCyber.AI <span className="dim">swe co-op 2026</span></p>
+          <p><span className="dim">├─</span> Everpure <span className="dim">mts 2 2023–24</span></p>
+          <p><span className="dim">└─</span> Mercedes-Benz <span className="dim">swe 2022</span></p>
+          {[["Jul 21", "roon", "AI Identities shipped on time"], ["2026", "roon", "alert bell PRD → prod in 18 days"], ["2023–24", "pure", "Ubuntu 14 → 22 gate, 1,500 VMs"]].map(([d, u, t]) => (
+            <p key={t} className="mt-[.5lh]"><span className="dim">{d}</span><br /><span className="accent">{u}:</span> {t}</p>
+          ))}
         </div>
       </figure>
     </div>

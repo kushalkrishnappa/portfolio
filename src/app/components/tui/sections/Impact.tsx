@@ -2,8 +2,8 @@ import "./Impact.css";
 
 // Figures from the Dec 2026 résumé. Context lines stay ≤45 chars.
 const STATS = [
-  { n: "9 of 12", ctx: "engineers adopted the agentic dev harness", at: "RoonCyber.AI" },
-  { n: "exactly-once", ctx: "alert delivery across tenants, < 60 s", at: "RoonCyber.AI" },
+  { n: "9 of 12", ctx: "engineers adopted the AI dev workflow he co-built", at: "RoonCyber.AI" },
+  { n: "0 dupes", ctx: "and 0 dropped alerts across tenants · < 60 s", at: "RoonCyber.AI" },
   { n: "3 wks", ctx: "takeover → board-requested launch, on time", at: "RoonCyber.AI" },
   { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Everpure" },
 ];

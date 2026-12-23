@@ -41,7 +41,7 @@ export default function ContactForm() {
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const field = "w-full min-w-0 focus-visible:outline focus-visible:outline-[var(--accent)]";
+  const field = "w-full min-w-0 border border-[var(--dim)] focus:border-[var(--accent)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent)]";
   return (
     <form method="post" action="/api/contact" onSubmit={onSubmit} aria-labelledby={`${uid}-cap`} className="flex flex-col gap-[1lh]">
       <h3 id={`${uid}-cap`} className="dim"># send a message</h3>
@@ -64,8 +64,8 @@ export default function ContactForm() {
         <label>website <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} /></label>
       </div>
       <div className="flex flex-wrap items-center gap-x-[2ch] gap-y-[1lh]">
-        <button type="submit" disabled={sending} size-="small" className="font-bold">
-          {sending ? "sending…" : <>send<span aria-hidden="true"> ↵</span></>}
+        <button type="submit" disabled={sending} className="font-bold [--button-primary:var(--accent)]">
+          {sending ? "sending…" : "send message ↵"}
         </button>
         <p role="status" aria-live="polite" className={status.type === "success" ? "ok" : status.type === "error" ? "hi" : "dim"}>
           {status.type === "error" && "✗ "}{status.type === "success" && "✓ "}

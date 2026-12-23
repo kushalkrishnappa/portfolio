@@ -38,7 +38,7 @@ export const caseStudies: CaseStudy[] = [
       "2,000 OpenStack testbeds (9,000+ VMs). A failed one waited hours for a contractor, a Slack thread and a script that rebuilt 8 at a time.",
     built:
       "An event-driven reconciliation controller on Temporal: it acts only on system-raised offlines, runs one workflow per testbed under a semaphore sized live from Consul, and routes each failure to a snapshot restore or a full rebuild.",
-    result: "Recovery fell from 5+ hours to about 10 minutes; availability held above 95%.",
+    result: "Recovery fell from 5+ hours to about 10 minutes; testbed pool availability stayed above 95% during recovery.",
     stack: ["Python", "Go", "Temporal", "RabbitMQ", "Consul", "OpenStack"],
     diagram: art`
  {testbed fails} ──► {inventory DB} ──► {RabbitMQ}  "offline" event

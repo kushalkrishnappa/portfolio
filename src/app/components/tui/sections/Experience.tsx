@@ -1,13 +1,14 @@
 import type { ReactNode } from "react";
-import { experience } from "@/data/experience";
+import { experience, type Bullet as B } from "@/data/experience";
 
 /** `**key phrase**` → bright bold; the rest stays a step dimmer. */
-function Bullet({ text }: { text: string }) {
+function Bullet({ text, case: id }: B) {
   return (
     <li className="text-[var(--foreground1)]">
       {text.split("**").map((part, i) =>
         i % 2 ? <strong key={i} className="hi">{part}</strong> : part,
       )}
+      {id && <> <a href={`#case-${id}`} className="dim no-underline hover:underline">→ case</a></>}
     </li>
   );
 }
@@ -25,10 +26,10 @@ function Commit({ main, end, children }: { main: boolean; end: boolean; children
   );
 }
 
-function Bullets({ items }: { items: string[] }) {
+function Bullets({ items }: { items: B[] }) {
   return (
     <ul marker-="tree" className="mt-[.5lh]">
-      {items.map((b) => <Bullet key={b} text={b} />)}
+      {items.map((b) => <Bullet key={b.text} {...b} />)}
     </ul>
   );
 }
