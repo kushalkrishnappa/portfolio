@@ -83,7 +83,7 @@ export default function StatusBar() {
       <nav aria-label="Sections" className="hidden min-[69rem]:flex self-center gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
           <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
-            className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)] aria-[current=true]:text-[var(--foreground0)] aria-[current=true]:font-bold aria-[current=true]:underline underline-offset-4">
+            className="pointer-coarse:py-[10.75px] no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)] aria-[current=true]:text-[var(--foreground0)] aria-[current=true]:font-bold aria-[current=true]:underline underline-offset-4">
             <span className="dim">{i + 1}</span> {s.label}
           </Link>
         ))}
