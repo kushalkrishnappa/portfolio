@@ -13,6 +13,19 @@ function setTheme(id: string) {
 export default function StatusBar() {
   const [theme, setThemeState] = useState<string>(DEFAULT_THEME);
 
+  const [active, setActive] = useState<string>("");
+
+  useEffect(() => {
+    const seen = new Set<string>();
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id)));
+      const cur = SECTIONS.find((s) => seen.has(s.id));
+      if (cur) setActive(cur.id);
+    }, { rootMargin: "-20% 0px -60% 0px" });
+    SECTIONS.forEach((s) => { const el = document.getElementById(s.id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+
   useEffect(() => {
     setThemeState(document.documentElement.getAttribute("data-webtui-theme") ?? DEFAULT_THEME);
     const onKey = (e: KeyboardEvent) => {
@@ -33,25 +46,35 @@ export default function StatusBar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 flex flex-wrap items-center gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
+    <header className="sticky top-0 z-50 flex items-center gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
       <Link href="/#about" className="font-bold no-underline">
-        <span className="accent">kushal</span><span className="dim">@</span>krishnappa
+        <span className="accent">kk</span><span className="dim">@</span><span className="max-md:hidden">krishnappa</span>
       </Link>
+      <select
+        aria-label="Jump to section"
+        value=""
+        onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
+        className="md:hidden min-w-0 bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+      >
+        <option value="">~ jump</option>
+        {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
+      </select>
       <nav aria-label="Sections" className="hidden md:flex gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
-          <Link key={s.id} href={`/#${s.id}`} className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)]">
+          <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
+            className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)] aria-[current=true]:text-[var(--foreground0)] aria-[current=true]:font-bold aria-[current=true]:underline underline-offset-4">
             <span className="dim">{i + 1}</span> {s.label}
           </Link>
         ))}
       </nav>
-      <span className="ml-auto flex items-center gap-x-[2ch]">
+      <span className="ml-auto flex items-center gap-x-[1ch] md:gap-x-[2ch]">
         <label className="flex items-center gap-x-[1ch]">
           <span className="dim hidden sm:inline">theme <kbd>t</kbd></span>
           <select
             value={theme}
             aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
-            className="bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+            className="max-w-[10ch] bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
           >
             {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>

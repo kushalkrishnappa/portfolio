@@ -11,10 +11,6 @@ export default function Footer() {
       {sep}
       <span className="dim max-sm:hidden"><kbd>1</kbd>–<kbd>7</kbd> jump · <kbd>t</kbd> theme</span>
       <span className="flex flex-wrap gap-x-[1ch] sm:ml-auto">
-        {profile.socials.map((s) => (
-          <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer">{s.name.toLowerCase()}</a>
-        ))}
-        {sep}
         <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer">built with WebTUI</a>
         {sep}
         <span className="dim">© 2026 {profile.name}</span>
