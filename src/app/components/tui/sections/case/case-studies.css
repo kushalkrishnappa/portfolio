@@ -2,7 +2,7 @@
    needs no JS: input + label + article repeat per case; the checked one shows.
    Below 64rem every case is stacked and the picker is hidden. */
 @layer components {
-  .cs-tab, .cs-hint { display: none; }
+  .cs-tab { display: none; }
   .cs { border: 0; padding: 0; margin: 0; min-width: 0; }
   @media (max-width: 63.99rem) { .cs > input { display: none; } .cs-panel ~ .cs-panel { margin-top: .5lh; padding-top: .5lh; border-top: 1px dashed var(--background3); } }
 
@@ -19,7 +19,6 @@
     .cs-sum { display: none; }
     .cs-d::details-content { content-visibility: visible; display: block; }
     .cs { display: grid; grid-template-columns: 34ch minmax(0, 1fr); column-gap: 3ch; }
-    .cs-hint { display: block; }
     /* Every tab shares one full-height area at a fixed 2.5lh slot (--n), so each can stay
        stuck beside a long case: the list follows the reader instead of leaving a void. */
     .cs-tab {

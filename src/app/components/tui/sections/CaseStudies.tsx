@@ -28,10 +28,10 @@ function Art({ src }: { src: string }) {
 
 const link = "hi underline decoration-[var(--foreground2)] underline-offset-2 hover:decoration-[var(--accent)]";
 
-function Detail({ c, n, open }: { c: CaseStudy; n: number; open: boolean }) {
+function Detail({ c, n }: { c: CaseStudy; n: number }) {
   return (
     <article id={`case-${c.id}`} aria-labelledby={`case-${c.id}-h`} className="cs-panel min-w-0">
-      <details open={open} className="cs-d">
+      <details className="cs-d">
       <summary className="cs-sum">
         <span className="cs-sum-mark" aria-hidden="true" />
         <span className="accent">{String(n).padStart(2, "0")}</span> <span className="hi">{c.title}</span>
@@ -70,7 +70,7 @@ export default function CaseStudies() {
   return (
     <>
       <p className="cs-hint dim mb-[1lh]">
-        {caseStudies.length} systems · pick one <span aria-hidden="true">(click or ↑ ↓)</span>
+        {caseStudies.length} systems · <span className="lg:hidden">tap one to open</span><span className="max-lg:hidden">pick one <span aria-hidden="true">(click or ↑ ↓)</span></span>
       </p>
       <CaseHash />
       <fieldset className="cs">
@@ -82,7 +82,7 @@ export default function CaseStudies() {
               <span className="cs-mark" aria-hidden="true">▸</span> <span className="dim">{String(i + 1).padStart(2, "0")}</span> {c.title}
               <span className="block pl-[5ch] dim">{c.metric}</span>
             </label>
-            <Detail c={c} n={i + 1} open={i === 0} />
+            <Detail c={c} n={i + 1} />
           </Fragment>
         ))}
       </fieldset>

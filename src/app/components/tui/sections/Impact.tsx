@@ -7,7 +7,7 @@ const caseLabel = (id: string) => `case study: ${caseStudies.find((c) => c.id ==
 const STATS = [
   { n: "9 of 12", ctx: "engineers adopted the AI workflow I co-built", at: "RoonCyber.AI", id: "harness" },
   { n: "0 dupes", ctx: "or dropped alerts, by design", at: "RoonCyber.AI", id: "alerts" },
-  { n: "3 weeks", ctx: "takeover → the board's launch, on time", at: "RoonCyber.AI", id: "identities" },
+  { n: "3 weeks", ctx: "from takeover to an on-time board launch", at: "RoonCyber.AI", id: "identities" },
   { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Everpure", id: "rollout" },
 ];
 
