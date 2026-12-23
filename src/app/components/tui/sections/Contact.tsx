@@ -14,7 +14,7 @@ const LINKS = [
 /** Closing pitch, direct links, and the message form. */
 export default function Contact() {
   return (
-    <div className="grid gap-[2lh] lg:grid-cols-[2fr_3fr] lg:gap-x-[3ch]">
+    <div className="grid gap-[2lh] xl:grid-cols-[2fr_3fr] xl:gap-x-[3ch]">
       <div className="flex flex-col gap-[1lh]">
         <p className="hi">
           Open to backend, platform, infra and SRE roles, full-time from May 2027.

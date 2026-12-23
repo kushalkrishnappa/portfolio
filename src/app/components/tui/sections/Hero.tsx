@@ -28,7 +28,7 @@ export default function Hero() {
           <span className="text-[var(--foreground1)]">open to full-time from May 2027</span>
         </p>
 
-        <p style={line(7)} className="max-w-[60ch] text-pretty">
+        <p style={line(7)} className="max-w-[60ch] text-balance">
           Distributed systems that repair fleets on their own, keep tenants isolated and get
           the right alert out within a minute.
         </p>
