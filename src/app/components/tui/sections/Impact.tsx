@@ -8,7 +8,7 @@ const STATS = [
   { n: "9 of 12", ctx: "engineers adopted the AI workflow I co-built", at: "RoonCyber.AI", id: "harness" },
   { n: "0 dupes", ctx: "or dropped alerts, by design", at: "RoonCyber.AI", id: "alerts" },
   { n: "3 weeks", ctx: "takeover to launch, on the board's date", at: "RoonCyber.AI", id: "identities" },
-  { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Everpure", id: "rollout" },
+  { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Pure Storage", id: "rollout" },
 ];
 
 /** Headline numbers: one before/after bar for the biggest win, then a grid. */
@@ -19,7 +19,7 @@ export default function Impact() {
         <figcaption>
           <span className="hi">5 h+ → ~10 min testbed recovery</span>
           <span className="text-[var(--foreground1)]"> · 9,000+ VM fleet</span>
-          <span className="dim"> · <span className="whitespace-nowrap">Everpure <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim underline">→ case</a></span></span>
+          <span className="dim"> · <span className="whitespace-nowrap">Pure Storage <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim underline">→ case</a></span></span>
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
           <span className="dim">before</span>

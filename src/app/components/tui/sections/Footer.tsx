@@ -1,8 +1,8 @@
 import { profile } from "@/data/profile";
 import { SECTIONS } from "@/app/components/tui/sections";
 
-// Separators only on desktop, where the line never wraps.
-const sep = <span className="dim max-sm:hidden" aria-hidden="true">│</span>;
+// Separators only from lg, where the items they divide are shown and the line never wraps.
+const sep = <span className="dim max-lg:hidden" aria-hidden="true">│</span>;
 
 /** vim/tmux-style statusline closing the page. */
 export default function Footer() {
@@ -13,9 +13,9 @@ export default function Footer() {
       {sep}
       <span className="dim max-sm:hidden"><kbd>1</kbd>–<kbd>{SECTIONS.length}</kbd> jump · <kbd>t</kbd> theme</span>
       <span className="flex flex-wrap gap-x-[1ch] ml-auto">
-        <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer">built with WebTUI</a>
+        <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer" className="max-lg:hidden">built with WebTUI</a>
         {sep}
-        <span className="dim">© 2026<span className="max-lg:hidden"> {profile.name}</span></span>
+        <span className="dim">© 2026 {profile.name}</span>
       </span>
     </footer>
   );

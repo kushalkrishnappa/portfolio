@@ -63,20 +63,21 @@ export default function Hero() {
             {"          AWS · PostgreSQL\n"}
             <Row k="CGroup:">/roles</Row>
             {"          "}<span className="dim">├─</span> RoonCyber.AI   swe co-op     2026{"\n"}
-            {"          "}<span className="dim">├─</span> Everpure       mts 2         2023–24{"\n"}
+            {"          "}<span className="dim">├─</span> Pure Storage   mts 2         2023–24{"\n"}
             {"          "}<span className="dim">└─</span> Mercedes-Benz  swe           2022{"\n"}
           </pre>
         </div>
         <div className="unit-compact" aria-hidden="true">
           <p><span className="dim">$ </span>systemctl status kushal.service</p>
-          <p><span className="ok">●</span> <strong>kushal.service</strong> <span className="inline-block">- 2.5 yrs full-time + 8-mo co-op</span></p>
+          <p><span className="ok">●</span> <strong>kushal.service</strong></p>
+          <p>2.5 yrs full-time + 8-mo co-op</p>
           <p><span className="dim">Loaded: </span>MS CS Northeastern · 4.0 GPA</p>
           <p><span className="dim">Active: </span><span className="ok">active (seeking)</span> <span className="spin" aria-hidden="true" /></p>
           <p><span className="dim">Location: </span>Boston, MA</p>
           <p className="dim">CGroup: /roles</p>
           <div className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-[2ch]">
             <p><span className="dim">├─</span> RoonCyber.AI</p><p className="dim">swe co-op · 2026</p>
-            <p><span className="dim">├─</span> Everpure</p><p className="dim">mts 2 · 2023–24</p>
+            <p><span className="dim">├─</span> Pure Storage</p><p className="dim">mts 2 · 2023–24</p>
             <p><span className="dim">└─</span> Mercedes-Benz</p><p className="dim">swe · 2022</p>
           </div>
         </div>
