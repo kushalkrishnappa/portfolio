@@ -8,7 +8,7 @@ function Bullet({ text, case: id }: B) {
       {text.split("**").map((part, i) =>
         i % 2 ? <strong key={i} className="hi">{part}</strong> : part,
       )}
-      {id && <> <a href={`#case-${id}`} className="dim no-underline hover:underline whitespace-nowrap">→ case</a></>}
+      {id && <> <a href={`#case-${id}`} className="dim whitespace-nowrap">→ case</a></>}
     </li>
   );
 }
