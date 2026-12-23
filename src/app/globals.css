@@ -85,6 +85,8 @@
     @media (prefers-reduced-motion: no-preference) {
       .pane-type { display: inline-block; vertical-align: top; animation: pane-type steps(14) both;
         animation-timeline: view(); animation-range: entry 20% entry 90%; }
+      /* `tree stack/` prints its rows as each one scrolls up into view */
+      #stack [marker-=tree] > li { animation: pane-type steps(12) both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     }
   }
   @keyframes pane-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
