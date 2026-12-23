@@ -72,6 +72,7 @@ export const metadata: Metadata = {
       { url: '/kk.svg', type: 'image/svg+xml' }
     ],
     shortcut: '/kk.ico',
+    apple: '/kk-apple.png',
   },
 };
 
