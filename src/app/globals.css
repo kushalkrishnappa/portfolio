@@ -87,9 +87,12 @@
         animation-timeline: view(); animation-range: entry 20% entry 90%; }
       /* `tree stack/` prints its rows as each one scrolls up into view */
       #stack [marker-=tree] > li { animation: pane-type steps(12) both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+      /* the `git log --graph` rail draws down as you read each role */
+      .exp-rail { transform-origin: top; animation: rail-draw linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
     }
   }
   @keyframes pane-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes rail-draw { from { transform: scaleY(0); } }
   /* Themes tint headings (yellow on latte fails AA); hierarchy comes from weight, not hue. */
   h1, h2, h3, h4, h5, h6 { color: var(--foreground0); }
   /* Links keep their text colour (WebTUI greys them); the underline marks them. */

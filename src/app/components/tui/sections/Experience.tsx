@@ -18,7 +18,7 @@ function Commit({ main, end, children }: { main: boolean; end: boolean; children
     <div className="grid grid-cols-[1ch_1fr] gap-x-[2ch] max-sm:gap-x-[1ch]">
       <span aria-hidden="true" className="flex flex-col items-center">
         <span className={main ? "accent" : "dim"}>{main ? "●" : "○"}</span>
-        {!end && <span className="w-px flex-1 bg-[var(--background3)]" />}
+        {!end && <span className="exp-rail w-px flex-1 bg-[var(--background3)]" />}
       </span>
       <div className={`min-w-0 ${end ? "" : "pb-[2lh]"}`}>{children}</div>
     </div>
