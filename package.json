@@ -17,7 +17,7 @@
     "@webtui/theme-nord": "^0.0.4",
     "@webtui/theme-osmium": "^0.0.1",
     "@webtui/theme-vitesse": "^0.0.3",
-    "next": "15.5.19",
+    "next": "15.5.31",
     "nodemailer": "^9.0.1",
     "react": "19.1.0",
     "react-dom": "19.1.0"
@@ -30,7 +30,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.5.19",
+    "eslint-config-next": "15.5.31",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^4.1.9"
