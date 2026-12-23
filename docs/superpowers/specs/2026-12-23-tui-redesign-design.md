@@ -16,7 +16,7 @@ WebTUI. Decisions were made by Kushal before going AFK (brainstorm Q&A, 2026-12-
 
 ## Page (one scroll, tmux-like panes)
 
-1. **Status bar** (sticky): `kushal@kushalkrishnappa.com` · `[1 about] [2 impact] [3 work] [4 projects] [5 stack] [6 writing] [7 contact]` · theme picker · `[résumé]`. Number keys jump; `t` cycles theme; `?` shows keys.
+1. **Status bar** (sticky): `kushal@kushalkrishnappa.com` · `[1 about] [2 impact] [3 work] [4 projects] [5 stack] [6 writing] [7 contact]` · theme picker · `[résumé]`. Number keys jump; `t` cycles theme (hints in the nav and footer; no `?` overlay — it would repeat them).
 2. **Hero pane**: `$ whoami` → name (dominant, legible in an iframe embed), role, "MS CS @ Northeastern · open to full-time May 2027", one hero metric (MTTR 5 h → 10 min across 9,000+ VMs), action buttons (Résumé, Email, GitHub, LinkedIn).
 3. **Impact**: headline numbers, each with one ≤45-char context line (no bare numbers).
 4. **Experience**: one pane per employer, title on the border (lazygit-style), period/role, 3–5 bullets.
