@@ -46,8 +46,8 @@ export default function Experience() {
                 <span className="font-normal text-[var(--foreground1)] whitespace-nowrap max-sm:block">{r.title}</span>
               </h3>
               <p className="dim">
-                <span className="accent whitespace-nowrap">{r.period}</span><span className="max-sm:hidden">{"\u00a0· "}</span>
-                <span className="whitespace-nowrap max-sm:block">{r.location}</span>
+                <span className="whitespace-nowrap"><span className="accent">{r.period}</span>{"\u00a0·"}</span>{" "}
+                <span className="whitespace-nowrap">{r.location}</span>
               </p>
               <p className="dim"><span className="sr-only">Stack: </span>{r.stack.join("\u00a0· ")}</p>
               <Bullets items={r.bullets} />
