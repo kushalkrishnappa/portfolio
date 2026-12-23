@@ -53,7 +53,6 @@
     background-attachment: local, local, scroll, scroll;
   }
   .cs-scroll:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
-  .cs-more { display: none; }
 
   .cs-ls > li::before { content: none; }
 
