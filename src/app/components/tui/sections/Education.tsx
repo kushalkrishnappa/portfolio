@@ -15,7 +15,7 @@ export default function Education() {
       <div className="flex flex-col gap-[1lh]">
         {education.map((e) => (
           <article key={e.school}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-[2ch]">
+            <div className="sm:flex sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-[2ch]">
               <h3 className="hi text-balance">{e.school}</h3>
               <p className="dim"><span className="sr-only">, </span>{e.period}</p>
             </div>
@@ -50,7 +50,7 @@ export default function Education() {
             {certifications.filter((c) => c.featured).map((c) => (
               <li key={c.name}>
                 <a href={c.url} {...ext} className="hi">{c.name}<Ext /></a>
-                {c.date && <span className="dim whitespace-nowrap">{"\u00a0· "}{c.date}</span>}
+                {c.date && <span className="dim whitespace-nowrap max-sm:block"><span className="max-sm:hidden">{"\u00a0· "}</span>{c.date}</span>}
               </li>
             ))}
           </ul>
@@ -60,7 +60,7 @@ export default function Education() {
               {earlier.map((c) => (
                 <li key={c.name} className="dim">
                   {c.url ? <a href={c.url} {...ext} className="dim">{c.name}<Ext /></a> : c.name}
-                  {c.date && <span className="whitespace-nowrap">{"\u00a0· "}{c.date}</span>}
+                  {c.date && <span className="whitespace-nowrap max-sm:block"><span className="max-sm:hidden">{"\u00a0· "}</span>{c.date}</span>}
                 </li>
               ))}
             </ul>
