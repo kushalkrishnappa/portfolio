@@ -9,7 +9,7 @@ import { THEMES, DEFAULT_THEME } from "@/app/components/tui/themes";
 const mono = localFont({
   src: "../assets/fonts/JetBrainsMono-var.woff2",
   variable: "--font-mono",
-  weight: "100 800",
+  weight: "400 700",
   display: "swap",
   // A monospace fallback keeps the character grid intact until the font lands (the default is scaled Arial).
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
