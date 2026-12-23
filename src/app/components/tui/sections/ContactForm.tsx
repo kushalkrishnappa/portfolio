@@ -1,5 +1,6 @@
 "use client";
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
+import { profile } from "@/data/profile";
 
 // `website` is a honeypot: hidden from people, filled by bots, checked by the API.
 const EMPTY = { name: "", email: "", message: "", website: "" };
@@ -29,10 +30,11 @@ export default function ContactForm() {
         setStatus({ type: "success", message: "Message sent. I'll get back to you soon." });
         setForm(EMPTY);
       } else {
-        setStatus({ type: "error", message: data.error || "Failed to send message. Please try again." });
+        // 4xx carries a fixable reason (bad email, empty field); 5xx is ours, so offer the direct route
+        setStatus({ type: "error", message: res.status < 500 && data.error ? data.error : "Couldn't send right now." });
       }
     } catch {
-      setStatus({ type: "error", message: "Network error. Please check your connection and try again." });
+      setStatus({ type: "error", message: "Couldn't send right now." });
     } finally {
       setSending(false);
     }
@@ -70,6 +72,7 @@ export default function ContactForm() {
         <p role="status" aria-live="polite" className={status.type === "success" ? "ok" : status.type === "error" ? "hi" : "dim"}>
           {status.type === "error" && "✗ "}{status.type === "success" && "✓ "}
           {status.message || "Goes straight to my inbox."}
+          {status.type === "error" && <> Or email <a href={`mailto:${profile.email}`} className="hi">{profile.email}</a>.</>}
         </p>
       </div>
     </form>
