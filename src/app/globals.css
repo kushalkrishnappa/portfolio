@@ -135,7 +135,7 @@
       --warn: #7a5a00 !important; --dim-mix: 30% !important;
     }
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    header, footer, form, .fleet-sim, .hero-actions, .cs-hint { display: none !important; }
+    header, footer, form, .fleet-sim, .hero-actions, .cs-hint, .cs-sum-mark { display: none !important; }
     .cs-d::details-content { content-visibility: visible; display: block; }
     figure, pre, li, .impact-cell { break-inside: avoid; }
     h2, h3, .pane-title { break-after: avoid; }
