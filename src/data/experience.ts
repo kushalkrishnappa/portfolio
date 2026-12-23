@@ -49,7 +49,7 @@ export const experience: Role[] = [
     period: "Aug – Dec 2022",
     stack: ["Java", "Spring Boot", "Azure Event Hubs", "PySpark", "Delta Lake"],
     bullets: [
-      { text: "Built a **multi-source telemetry ingestion service** on Azure Event Hubs feeding PySpark / Delta Lake across 90+ TB of OTA data." },
+      { text: "Built a **multi-source telemetry ingestion service** on Azure Event Hubs feeding PySpark / Delta Lake across 90+ TB of over-the-air (OTA) update data." },
       { text: "Traced the slowest OTA endpoints to an N+1 query and **cut p95 latency by 50%**." },
     ],
     previously: {
