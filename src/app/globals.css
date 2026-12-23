@@ -68,6 +68,8 @@
   /* native scrollbars, select popups and autofill follow the theme; latte is the one light theme */
   :root { color-scheme: dark; scrollbar-color: var(--background3) var(--background0); }
   :root[data-webtui-theme=catppuccin-latte] { color-scheme: light; }
+  /* iOS Safari zooms into any focused field under 16px; touch screens get 16px fields, and the bar its selects sit in */
+  @media (pointer: coarse) { input, textarea, select, body > header { font-size: max(16px, 1em); } }
   /* latte's surface1 badge ground is 4.39:1 with text; surface0 is 5.17:1. */
   [data-webtui-theme=catppuccin-latte] [is-~=badge][variant-=background2] { --badge-color: var(--surface0); }
   /* A pane: WebTUI box with its title cut into the top border (lazygit-style). */
