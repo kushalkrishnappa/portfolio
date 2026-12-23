@@ -1,5 +1,4 @@
 import "./Impact.css";
-import FleetSim from "./FleetSim";
 import { caseStudies } from "@/data/caseStudies";
 
 const caseLabel = (id: string) => `case study: ${caseStudies.find((c) => c.id === id)?.title}`;
@@ -33,9 +32,7 @@ export default function Impact() {
         </div>
       </figure>
 
-      <FleetSim />
-
-      <ul className="grid gap-x-[4ch] gap-y-[1.5lh] sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-x-[2ch] gap-y-[1.5lh] sm:gap-x-[4ch] lg:grid-cols-4">
         {STATS.map((s) => (
           <li key={s.ctx} className="impact-cell">
             <strong className={`block leading-[1.2] ${s.n.length > 8 ? "text-[1.2em] sm:text-[1.6em]" : "text-[1.6em]"} text-[var(--foreground0)]`}>{s.n}</strong>

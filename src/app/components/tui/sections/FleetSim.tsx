@@ -127,7 +127,8 @@ export default function FleetSim() {
         <p className="mt-[.5lh] min-h-[2lh]">
           <span className="dim">sim · </span>
           <span className="hi max-sm:hidden">reconciler · </span>
-          <span className="dim">{frame.snap} restoring · {frame.rebuild} rebuilding · {frame.human} waiting on a human</span>
+          {/* each count trails its separator, so a wrap never starts a line with "·" */}
+          <span className="dim"><span className="whitespace-nowrap">{frame.snap} restoring ·</span> <span className="whitespace-nowrap">{frame.rebuild} rebuilding ·</span> <span className="whitespace-nowrap">{frame.human} waiting on a human</span></span>
         </p>
       </div>
     </div>

@@ -42,8 +42,8 @@
 
   /* Box-drawing art: never wrap; scroll inside its own box on narrow screens. */
   .cs pre.cs-art { white-space: pre; line-height: 1.2; padding: 1lh 2ch; margin: 0; width: max-content; min-width: 100%;
-    /* shrink to fit the box (JetBrains Mono advance = .6em; +4 cols of padding), never below 8px; wider still scrolls */
-    font-size: max(8px, min(1em, calc(100cqw / ((var(--cols) + 4) * .6)))); }
+    /* shrink to fit the box (JetBrains Mono advance = .6em; +4 cols of padding), never below 10px (still legible); wider scrolls */
+    font-size: max(10px, min(1em, calc(100cqw / ((var(--cols) + 4) * .6)))); }
   .cs-scroll {
     container-type: inline-size; overflow-x: auto; background-color: var(--background1);
     /* edge fades: local covers hide the shadow at each scroll end */

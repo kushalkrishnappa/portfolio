@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { caseStudies, sideProjects, type CaseStudy } from "@/data/caseStudies";
 import CaseHash from "./case/CaseHash";
+import FleetSim from "./FleetSim";
 import "./case/case-studies.css";
 
 /** Arrowheads on the diagram: each gets a staggered colour pulse (data flowing, reading order). */
@@ -52,6 +53,8 @@ function Detail({ c, n, open }: { c: CaseStudy; n: number; open: boolean }) {
         <span className="sr-only">Stack:</span>
         <span className="dim">{c.stack.join(" · ")}</span>
       </p>
+      {/* the reconciler at work: where "restoring / rebuilding" means something */}
+      {c.id === "fleet" && <div className="mt-[1lh]"><FleetSim /></div>}
       <figure className="mt-[1lh]">
         <div className="cs-scroll" role="region" aria-label={`${c.title} architecture diagram`}>
           <pre className="cs-art dim" aria-hidden="true" style={{ "--cols": Math.max(...c.diagram.split("\n").map((l) => [...l.replace(/[{}⟦⟧]/g, "")].length)) } as React.CSSProperties}><Art src={c.diagram} /></pre>
@@ -97,7 +100,7 @@ export default function CaseStudies() {
             <span className="dim max-sm:order-last">{p.stack}</span>
             <span>
               {p.href ? <a className={link} href={p.href}>{p.name}/</a> : <span className="hi">{p.name}/</span>}
-              {p.note && <span className="dim"> · {p.note}</span>}
+              {p.note && <span className="dim">{"\u00a0·"} {p.note}</span>}
               {p.writeup && <> <span className="dim">·</span> <a className={link} href={p.writeup}>write-up{"\u00a0↗"}</a></>}
               <span className="block text-[var(--foreground1)]">{p.blurb}</span>
             </span>
