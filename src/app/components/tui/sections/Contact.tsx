@@ -20,14 +20,14 @@ export default function Contact() {
           Open to backend, platform, infra and SRE roles, full-time from May 2027.
           <span className="cursor" aria-hidden="true" />
         </p>
-        <p>Building fleets, pipelines or multi-tenant services that have to stay up? Let&apos;s talk.</p>
+        <p>Building fleets, pipelines or <span className="whitespace-nowrap">multi-tenant</span> services that have to stay up? Let&apos;s talk.</p>
         <ul marker-="tree" aria-label="Direct links">
           {LINKS.map((l) => (
             <li key={l.k}>
               <span className="dim inline-block w-[6ch]">{l.k}</span>
               <a href={l.href} className="hi inline-block max-w-[calc(100%-6ch)] align-top break-words" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                {/* break only at @ and /, never mid-word */}
-                {l.label.split(/(?=[@/])/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}
+                {/* break before @ and after /, never mid-word */}
+                {l.label.split(/(?=@)|(?<=\/)/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}
               </a>
             </li>
           ))}

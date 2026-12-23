@@ -2,7 +2,7 @@ import { Certification } from "@/types";
 
 export const certifications: Certification[] = [
   {
-    name: "AWS Certified Solutions Architect – Associate",
+    name: "AWS Certified Solutions Architect\u00a0– Associate",
     issuer: "Amazon Web Services",
     date: "Nov 2026",
     featured: true,

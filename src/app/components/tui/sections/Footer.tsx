@@ -9,7 +9,7 @@ export default function Footer() {
   return (
     <footer className="flex flex-wrap items-center gap-x-[1ch] bg-[var(--background1)] pr-[1ch] text-[var(--foreground1)]">
       <span is-="badge" className="[--badge-color:var(--accent)] [--badge-text:var(--background0)] font-bold">NORMAL</span>
-      <span className="text-[var(--foreground0)]">kushalkrishnappa.com</span>
+      <span className="text-[var(--foreground0)] max-sm:hidden">kushalkrishnappa.com</span>
       {sep}
       <span className="dim max-sm:hidden"><kbd>1</kbd>–<kbd>{SECTIONS.length}</kbd> jump · <kbd>t</kbd> theme</span>
       <span className="flex flex-wrap gap-x-[1ch] ml-auto">
