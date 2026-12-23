@@ -29,11 +29,11 @@ Use only theme variables, never hex values:
 | `--foreground1` | body copy |
 | `--foreground2` / `.dim` | metadata, chrome, de-emphasised text |
 | `--accent` / `.accent` | the ONE accent: prompts, jump keys, the critical path |
-| `--ok`, `--info`, `--warn` | sparing state colours (status dots, diagram arrows) |
+| `--ok`, `--warn` | sparing state colours (status dots, diagram arrows) |
 
 Every text token above is ≥4.5:1 on `--background0` and `--background1` in all seven
 themes (measured in the browser, 2026-12-23). Where a theme fell short, `globals.css`
-overrides it per theme: nord's accent, vitesse's green, gruvbox's info (aqua),
+overrides it per theme: nord's accent, vitesse's green,
 everforest's and latte's `--foreground1`, latte's `--background1` (mantle), and
 `--dim` (`.dim`, and any secondary text in component CSS) with `--dim-mix` (how much `--foreground2` goes into `.dim`; default 50%).
 

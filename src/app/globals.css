@@ -29,27 +29,25 @@
     --box-border-width: 1px;
     --accent: var(--foreground0);
     --ok: var(--foreground0);
-    --info: var(--foreground1);
     --warn: var(--foreground0);
   }
-  [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --info: var(--blue-fg); --warn: var(--yellow-fg); }
-  [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }
+  [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --warn: var(--yellow-fg); }
+  [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --warn: var(--yellow); }
   /* Latte's pastels sit near 3:1 on its light base; darken them to pass AA for text. */
   [data-webtui-theme=catppuccin-latte] {
     --foreground1: color-mix(in oklab, var(--subtext1) 70%, var(--text));
     --dim-mix: 30%;
     /* surface0 as the raised ground is too dark for body text; mantle keeps it light. */
     --background1: var(--mantle);
-    --info: color-mix(in oklab, var(--blue) 70%, black);
     --accent: color-mix(in oklab, var(--peach) 62%, black);
     --ok: color-mix(in oklab, var(--green) 70%, black);
     --warn: color-mix(in oklab, var(--yellow) 65%, black);
   }
-  [data-webtui-theme|=gruvbox] { --accent: var(--gb-orange); --ok: var(--gb-green); --info: var(--gb-aqua); --warn: var(--gb-yellow); }
+  [data-webtui-theme|=gruvbox] { --accent: var(--gb-orange); --ok: var(--gb-green); --warn: var(--gb-yellow); }
   /* Nord's orange (nord12) is 4.4:1 on nord0; lift it toward snow storm to pass AA. */
-  [data-webtui-theme=nord] { --accent: color-mix(in oklab, var(--nord12) 75%, var(--nord6)); --ok: var(--nord14); --info: var(--nord8); --warn: var(--nord13); }
-  [data-webtui-theme|=everforest] { --accent: var(--orange); --ok: var(--green); --info: var(--blue); --warn: var(--yellow); }
-  [data-webtui-theme|=vitesse] { --accent: var(--orange); --ok: color-mix(in oklab, var(--green) 70%, white); --info: var(--aqua); --warn: var(--yellow); }
+  [data-webtui-theme=nord] { --accent: color-mix(in oklab, var(--nord12) 75%, var(--nord6)); --ok: var(--nord14); --warn: var(--nord13); }
+  [data-webtui-theme|=everforest] { --accent: var(--orange); --ok: var(--green); --warn: var(--yellow); }
+  [data-webtui-theme|=vitesse] { --accent: var(--orange); --ok: color-mix(in oklab, var(--green) 70%, white); --warn: var(--yellow); }
   /* Everforest's grey text sits under AA on its raised surface; pull it toward fg0. */
   [data-webtui-theme|=everforest] { --foreground1: color-mix(in oklab, var(--gray2) 50%, var(--fg)); --dim-mix: 15%; }
 
@@ -122,7 +120,6 @@
   .hi { color: var(--foreground0); }
   .accent { color: var(--accent); }
   .ok { color: var(--ok); }
-  .info { color: var(--info); }
   .cursor::after { content: "█"; color: var(--accent); animation: blink 1.1s steps(1) infinite; margin-left: .2ch; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
