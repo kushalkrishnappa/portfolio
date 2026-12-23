@@ -62,14 +62,14 @@ export default function StatusBar() {
         aria-label="Jump to section"
         value=""
         onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
-        className="min-[68rem]:hidden [field-sizing:content] pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+        className="min-[69rem]:hidden [field-sizing:content] pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
       >
         {/* tmux-style window name: where you are, and the menu to go elsewhere */}
         <option value="">{at >= 0 ? `${at + 1}:${SECTIONS[at].label}` : "jump"}</option>
         {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
-      <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch] min-[68rem]:hidden">▾</span>
-      <nav aria-label="Sections" className="hidden min-[68rem]:flex gap-x-[1ch]">
+      <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch] min-[69rem]:hidden">▾</span>
+      <nav aria-label="Sections" className="hidden min-[69rem]:flex gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
           <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
             className="no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)] aria-[current=true]:text-[var(--foreground0)] aria-[current=true]:font-bold aria-[current=true]:underline underline-offset-4">
