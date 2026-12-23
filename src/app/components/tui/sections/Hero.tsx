@@ -60,8 +60,7 @@ export default function Hero() {
             <span className="dim">$ </span>systemctl status kushal.service{"\n"}
             <span className="ok">●</span> <strong>kushal.service</strong> - Backend &amp; platform engineer{"\n"}
             <Row k="Loaded:">loaded (MS CS Northeastern · 4.0 GPA)</Row>
-            <Row k="Active:"><span className="ok">active (seeking)</span> · full-time May 2027</Row>
-            <Row k="Docs:">man kushal · <a href={RESUME_HREF} download="KushalKrishnappa.pdf" tabIndex={-1}>résumé.pdf</a></Row>
+            <Row k="Active:"><span className="ok">active (seeking)</span></Row>
             <Row k="Location:">Boston, MA</Row>
             <Row k="Stack:">Go · Python · Kubernetes · Temporal</Row>
             {"          AWS · PostgreSQL\n"}
@@ -76,7 +75,7 @@ export default function Hero() {
         <div className="unit-compact" aria-hidden="true">
           <p><span className="dim">$ </span>systemctl status kushal.service</p>
           <p><span className="ok">●</span> <strong>kushal.service</strong> - Backend &amp; platform engineer</p>
-          <p><span className="dim">Active: </span><span className="ok">active (seeking)</span> · full-time May 2027</p>
+          <p><span className="dim">Active: </span><span className="ok">active (seeking)</span></p>
           <p className="dim">CGroup: /roles</p>
           <p><span className="dim">├─</span> RoonCyber.AI <span className="dim">swe co-op 2026</span></p>
           <p><span className="dim">├─</span> Everpure <span className="dim">mts 2 2023–24</span></p>

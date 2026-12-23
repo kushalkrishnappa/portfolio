@@ -9,7 +9,7 @@ function setTheme(id: string) {
   try { localStorage.setItem("theme", id); } catch {}
 }
 
-/** Sticky tmux-style top bar: section jumps (keys 1–8), theme picker (t), résumé. */
+/** Sticky tmux-style top bar: section jumps (keys 1–7), theme picker (t), résumé. */
 export default function StatusBar() {
   const [theme, setThemeState] = useState<string>(DEFAULT_THEME);
 

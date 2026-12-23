@@ -48,7 +48,7 @@ export interface Education {
   period: string;
   gpa?: string;
   honors?: string;
-  coursework: string[];
+  coursework?: string[];
   /** Course projects worth naming (described, never linked). */
   projects?: string[];
   /** Research and industry projects during the degree. */

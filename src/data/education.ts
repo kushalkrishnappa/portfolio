@@ -25,7 +25,6 @@ export const education: Education[] = [
     school: "PES University",
     degree: "B.Tech Computer Science & Engineering",
     period: "Aug 2018 – Jun 2022",
-    coursework: ["Machine Learning", "Network & Information Security", "Big Data", "Operating Systems"],
     honors: "Specialization in Machine Intelligence & Data Science",
     research: [
       "Undergraduate research at C-ISFCR (Center for Information Security, Forensics and Cyber Resilience); the capstone was published at IEEE CONECCT 2022",

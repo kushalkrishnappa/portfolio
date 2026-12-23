@@ -42,7 +42,7 @@ everforest's and latte's `--foreground1`, latte's `--background1` (mantle), and
 - **Pane** (`components/tui/Pane.tsx`): rounded WebTUI box, its `<h2>` title cut into
   the top border as `[n] name`; the border brightens on hover/focus-within.
 - **Status bar** (`StatusBar.tsx`): sticky, `kushal@krishnappa`, numbered section
-  links (keys 1–8), theme select, résumé download.
+  links (keys 1–7), theme select, résumé download.
 - **Hero**: name as `<h1>`, role and availability under it, the résumé/email/github/linkedin
   buttons; to its right a `systemctl status kushal.service` block (roles as the CGroup
   tree, real milestones as journal lines), aria-hidden with an sr-only caption.

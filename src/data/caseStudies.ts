@@ -17,6 +17,8 @@ export interface CaseStudy {
   problem: string;
   built: string;
   result: string;
+  /** A recorded trade-off: what he chose, what he rejected, why. Only from the goldmine. */
+  chose?: string;
   link?: { href: string; label: string };
   stack: string[];
   diagram: string;
@@ -37,7 +39,8 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "2,000 OpenStack testbeds (9,000+ VMs). A failed one waited hours for a contractor, a Slack thread and a script that rebuilt 8 at a time.",
     built:
-      "An event-driven reconciliation controller on Temporal: it acts only on system-raised offlines, runs one workflow per testbed under a semaphore sized live from Consul, and routes each failure to a snapshot restore or a full rebuild.",
+      "An event-driven reconciliation controller on Temporal: one workflow per testbed under a semaphore sized live from Consul, and routes each failure to a snapshot restore or a full rebuild.",
+    chose: "Act only on system-raised offlines. An engineer's deliberate offline looks identical to a failure, so the controller checks who set the state and never undoes it.",
     result: "Recovery fell from 5+ hours to about 10 minutes; testbed pool availability stayed above 95% during recovery.",
     stack: ["Python", "Go", "Temporal", "RabbitMQ", "Consul", "OpenStack"],
     diagram: art`
@@ -108,6 +111,7 @@ export const caseStudies: CaseStudy[] = [
       "Critical AI risks had to reach the right tenant within a minute, from consumers that retry and run as several replicas.",
     built:
       "Sole designer and builder, PRD to UI. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notify.",
+    chose: "Defer overflow past the per-tick cap to the next tick, not drop it, so a burst never loses an alert.",
     result: "In production 18 days after the PRD; every guard mutation-tested under the real least-privilege DB role.",
     stack: ["Go", "Postgres", "SQS", "React"],
     diagram: art`
@@ -170,6 +174,7 @@ export const caseStudies: CaseStudy[] = [
       "An enterprise prospect needed programmatic API access to a multi-tenant platform, with no path from one tenant's key to another's data.",
     built:
       "Designed the request path: hashed, prefixed keys shown once; a format check before any DB work; the tenant taken from the key, never the URL; row-level security set per transaction; one opaque 401 for every bad key; pub/sub eviction so a revoke beats the cache.",
+    chose: "Validate keys against the primary, not a replica, so a just-revoked key can't pass on replica lag.",
     result: "The design was later reused to secure the platform's MCP server.",
     stack: ["Go", "Postgres RLS", "SHA-256"],
     diagram: art`
@@ -228,6 +233,8 @@ export interface SideProject {
   stack: string;
   blurb: string;
   note?: string;
+  /** Blog post about this project. */
+  writeup?: string;
 }
 
 export const sideProjects: SideProject[] = [
@@ -243,6 +250,7 @@ export const sideProjects: SideProject[] = [
     href: "https://github.com/kushalkrishnappa/temporal-onprem-stack",
     stack: "nginx · mTLS",
     blurb: "Self-hosted Temporal behind mTLS: a self-renewing private CA, Cloudflare Tunnel, Tailscale.",
+    writeup: "https://kushalkrishnappa.github.io/blogs/deploying-temporal-with-mtls",
   },
   {
     name: "codeflow",

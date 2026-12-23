@@ -25,16 +25,14 @@ function Detail({ c, n, open }: { c: CaseStudy; n: number; open: boolean }) {
       </summary>
       <h3 id={`case-${c.id}-h`} className="hi cs-head">{c.title}</h3>
       <p className="dim">{c.org} · {c.year}</p>
-      <p className="mt-[1lh] cs-head">
-        <strong className="accent">{c.metric}</strong> <span className="dim">{c.context}</span>
-      </p>
       <dl className="cs-psr mt-[1lh]">
         <dt>problem</dt><dd>{c.problem}</dd>
         <dt>built</dt><dd>{c.built}</dd>
+        {c.chose && <><dt>chose</dt><dd>{c.chose}</dd></>}
         <dt>result</dt>
         <dd>
           <span className="hi">{c.result}</span>
-          {c.link && <> <a className={link} href={c.link.href}>{c.link.label}\u00a0↗</a></>}
+          {c.link && <> <a className={link} href={c.link.href}>{c.link.label}{"\u00a0↗"}</a></>}
         </dd>
       </dl>
       <p className="mt-[1lh] flex flex-wrap gap-x-[1ch] gap-y-[.5lh]">
@@ -88,6 +86,7 @@ export default function CaseStudies() {
             <span>
               {p.href ? <a className={link} href={p.href}>{p.name}/</a> : <span className="hi">{p.name}/</span>}
               {p.note && <span className="dim"> · {p.note}</span>}
+              {p.writeup && <> <span className="dim">·</span> <a className={link} href={p.writeup}>write-up{"\u00a0↗"}</a></>}
               <span className="block text-[var(--foreground1)]">{p.blurb}</span>
             </span>
           </li>

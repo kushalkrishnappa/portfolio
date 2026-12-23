@@ -2,10 +2,10 @@ import "./Impact.css";
 
 // Figures from the Dec 2026 résumé. Context lines stay ≤45 chars.
 const STATS = [
-  { n: "9 of 12", ctx: "engineers adopted the AI workflow I co-built", at: "RoonCyber.AI" },
-  { n: "0 dupes", ctx: "and 0 dropped alerts across tenants · <\u00a060\u00a0s", at: "RoonCyber.AI" },
-  { n: "3 wks", ctx: "takeover → board-requested launch, on time", at: "RoonCyber.AI" },
-  { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Everpure" },
+  { n: "9 of 12", ctx: "engineers adopted the AI workflow I co-built", at: "RoonCyber.AI", id: "harness" },
+  { n: "0 dupes", ctx: "and 0 dropped alerts across tenants · <\u00a060\u00a0s", at: "RoonCyber.AI", id: "alerts" },
+  { n: "3 wks", ctx: "takeover → board-requested launch, on time", at: "RoonCyber.AI", id: "identities" },
+  { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Everpure", id: "rollout" },
 ];
 
 /** Headline numbers: one before/after bar for the biggest win, then a grid. */
@@ -16,7 +16,7 @@ export default function Impact() {
         <figcaption>
           <span className="hi">5 h+ → ~10 min testbed recovery</span>
           <span className="text-[var(--foreground1)]"> · 9,000+ VM fleet</span>
-          <span className="dim"> · Everpure</span>
+          <span className="dim"> · Everpure <a href="#case-fleet" className="dim no-underline hover:underline">→ case</a></span>
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
           <span className="dim">before</span>
@@ -34,7 +34,7 @@ export default function Impact() {
           <li key={s.ctx} box-="square" className="impact-cell max-sm:px-[1.5ch] sm:px-[2ch]">
             <strong className={`block leading-[1.2] ${s.n.length > 8 ? "text-[1.2em] sm:text-[1.6em]" : "text-[1.6em]"} text-[var(--foreground0)]`}>{s.n}</strong>
             <span className="block">{s.ctx}</span>
-            <span className="block dim">{s.at}</span>
+            <span className="block dim">{s.at} <a href={`#case-${s.id}`} className="dim no-underline hover:underline">→ case</a></span>
           </li>
         ))}
       </ul>
