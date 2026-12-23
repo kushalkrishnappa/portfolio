@@ -47,7 +47,7 @@ export default function Education() {
             {certifications.filter((c) => c.featured).map((c) => (
               <li key={c.name}>
                 <a href={c.url} {...ext} className="hi">{c.name}<Ext /></a>
-                {c.date && <span className="dim whitespace-nowrap max-sm:block"><span className="max-sm:hidden">{"\u00a0· "}</span>{c.date}</span>}
+                {c.date && <span className="dim sm:whitespace-nowrap max-sm:block"><span className="max-sm:hidden">{"\u00a0· "}</span>{c.date}</span>}
               </li>
             ))}
           </ul>

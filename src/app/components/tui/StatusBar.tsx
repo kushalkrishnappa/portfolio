@@ -78,17 +78,19 @@ export default function StatusBar() {
         ))}
       </nav>
       <span className="ml-auto flex min-w-0 items-center gap-x-[1ch] md:gap-x-[2ch]">
-        <label className="flex min-w-0 items-center gap-x-[1ch]">
+        <label className="relative flex min-w-0 items-center gap-x-[1ch] max-sm:has-[:focus-visible]:outline max-sm:has-[:focus-visible]:outline-[var(--accent)]">
           <span className="dim hidden sm:inline">theme <kbd>t</kbd></span>
+          {/* phones: the name would clip, so a swatch of the theme's own colours stands in; the select sits invisibly on top */}
+          <span aria-hidden="true" className="sm:hidden"><span className="accent">█</span><span className="text-[var(--ok)]">█</span><span className="text-[var(--warn)]">█</span></span>
           <select
             value={theme}
             aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
-            className="[field-sizing:content] min-w-0 pr-[2ch] max-w-[8ch] sm:max-w-[10ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
+            className="[field-sizing:content] min-w-0 pr-[2ch] max-sm:absolute max-sm:inset-0 max-sm:opacity-0 appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
           >
             {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
-          <span aria-hidden="true" className="dim pointer-events-none -ml-[1ch]">▾</span>
+          <span aria-hidden="true" className="dim pointer-events-none sm:-ml-[1ch] max-[22.5rem]:hidden">▾</span>
         </label>
         <a href={RESUME_HREF} download="KushalKrishnappa.pdf" className="accent font-bold">[résumé ↓]</a>
       </span>
