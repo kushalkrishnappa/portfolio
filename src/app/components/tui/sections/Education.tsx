@@ -5,7 +5,6 @@ import { certifications } from "@/data/certifications";
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const Ext = () => <span aria-hidden="true"> ↗</span>;
 // li text wraps under its first word, not under the tree glyph
-const HANG = "[&>li]:pl-[2ch] [&>li]:-indent-[2ch]";
 const earlier = certifications.filter((c) => !c.featured);
 const [paper] = publications; // the one paper; the context line below is written for it
 
@@ -27,7 +26,7 @@ export default function Education() {
             {e.honors && <p className="dim">{e.honors}</p>}
             <p className="dim">courses: {e.coursework.join(" · ")}</p>
             {e.projects && (
-              <ul marker-="tree" aria-label={`${e.school} course projects`} className={HANG}>
+              <ul marker-="tree" aria-label={`${e.school} course projects`}>
                 {e.projects.map((p) => <li key={p}>{p}</li>)}
               </ul>
             )}
@@ -47,7 +46,7 @@ export default function Education() {
 
         <section aria-labelledby="certs-h">
           <h3 id="certs-h" className="dim"># certifications</h3>
-          <ul marker-="tree" className={HANG}>
+          <ul marker-="tree">
             {certifications.filter((c) => c.featured).map((c) => (
               <li key={c.name}>
                 <a href={c.url} {...ext} className="hi">{c.name}<Ext /></a>
@@ -57,7 +56,7 @@ export default function Education() {
           </ul>
           <details>
             <summary className="dim cursor-pointer">earlier certifications ▸</summary>
-            <ul marker-="tree" className={HANG}>
+            <ul marker-="tree">
               {earlier.map((c) => (
                 <li key={c.name} className="dim">
                   {c.url ? <a href={c.url} {...ext} className="dim">{c.name}<Ext /></a> : c.name}
