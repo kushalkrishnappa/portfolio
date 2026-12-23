@@ -27,6 +27,7 @@ function Art({ src }: { src: string }) {
 }
 
 const link = "hi underline decoration-[var(--foreground2)] underline-offset-2 hover:decoration-[var(--accent)]";
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function Detail({ c, n }: { c: CaseStudy; n: number }) {
   return (
@@ -46,7 +47,7 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
         <dt>result</dt>
         <dd>
           <span className="hi">{c.result}</span>
-          {c.link && <> <a className={link} href={c.link.href}>{c.link.label}{"\u00a0↗"}</a></>}
+          {c.link && <> <a className={link} href={c.link.href} {...ext}>{c.link.label}{"\u00a0↗"}</a></>}
         </dd>
       </dl>
       <p className="mt-[1lh] flex flex-wrap gap-x-[1ch] gap-y-[.5lh]">
@@ -95,9 +96,9 @@ export default function CaseStudies() {
           <li key={p.name} style={{ "--i": idx } as React.CSSProperties} className="grid gap-x-[2ch] sm:grid-cols-[14ch_minmax(0,1fr)]">
             <span className="dim max-sm:order-last">{p.stack}</span>
             <span>
-              {p.href ? <a className={link} href={p.href}>{p.name}/</a> : <span className="hi">{p.name}/</span>}
+              {p.href ? <a className={link} href={p.href} {...ext}>{p.name}/<span aria-hidden="true">{"\u00a0↗"}</span></a> : <span className="hi">{p.name}/</span>}
               {p.note && <span className="dim">{"\u00a0·"} {p.note}</span>}
-              {p.writeup && <> <span className="dim">·</span> <a className={link} href={p.writeup}>write-up{"\u00a0↗"}</a></>}
+              {p.writeup && <> <span className="dim">·</span> <a className={link} href={p.writeup} {...ext}>write-up{"\u00a0↗"}</a></>}
               <span className="block text-[var(--foreground1)]">{p.blurb}</span>
             </span>
           </li>
