@@ -97,9 +97,11 @@ export default function CaseStudies() {
           <li key={p.name} style={{ "--i": idx } as React.CSSProperties} className="grid gap-x-[2ch] sm:grid-cols-[14ch_minmax(0,1fr)]">
             <span className="dim max-sm:order-last">{p.stack}</span>
             <span>
-              {p.href ? <a className={link} href={p.href} {...ext}>{p.name}/<span aria-hidden="true">{"\u00a0↗"}</span></a> : <span className="hi">{p.name}/</span>}
-              {p.note && <span className="dim">{"\u00a0·"} {p.note}</span>}
-              {p.writeup && <> <span className="dim">·</span> <a className={link} href={p.writeup} {...ext}>write-up{"\u00a0↗"}</a></>}
+              <span className="dim"><Dots items={[
+                p.href ? <a key="n" className={link} href={p.href} {...ext}>{p.name}/<span aria-hidden="true">{"\u00a0↗"}</span></a> : <span key="n" className="hi">{p.name}/</span>,
+                ...(p.note?.split(" · ") ?? []),
+                ...(p.writeup ? [<a key="w" className={link} href={p.writeup} {...ext}>write-up{"\u00a0↗"}</a>] : []),
+              ]} /></span>
               <span className="block text-[var(--foreground1)]">{p.blurb}</span>
             </span>
           </li>
