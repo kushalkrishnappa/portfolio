@@ -1,0 +1,39 @@
+/* [4] case studies — a file-picker master/detail built from native radios, so it
+   needs no JS: input + label + article repeat per case; the checked one shows.
+   Below 64rem every case is stacked and the picker is hidden. */
+@layer components {
+  .cs-tab, .cs-hint { display: none; }
+  @media (max-width: 63.99rem) { .cs > input { display: none; } .cs-panel ~ .cs-panel { margin-top: 2lh; padding-top: 1lh; border-top: 1px dashed var(--background3); } }
+
+  @media (min-width: 64rem) {
+    /* grid-template-rows (one auto row per tab, then 1fr) is set inline. */
+    .cs { display: grid; grid-template-columns: 34ch minmax(0, 1fr); column-gap: 3ch; }
+    .cs-hint { display: block; }
+    .cs-tab {
+      display: block; grid-column: 1; padding: 0 1ch; cursor: pointer; color: var(--foreground1);
+    }
+    .cs-tab:hover { color: var(--foreground0); }
+    .cs-tab .cs-mark { visibility: hidden; color: var(--accent); }
+    .cs-panel { display: none; grid-column: 2; grid-row: 1 / -1;
+      border-left: 1px solid var(--background3); padding-left: 3ch; }
+    input:checked + .cs-tab { background: var(--background1); color: var(--foreground0); }
+    input:checked + .cs-tab .cs-mark { visibility: visible; }
+    input:focus-visible + .cs-tab { outline: 1px solid var(--accent); outline-offset: -1px; }
+    input:checked + .cs-tab + .cs-panel { display: block; }
+  }
+
+  .cs-psr { display: grid; grid-template-columns: 8ch minmax(0, 1fr); column-gap: 1ch; row-gap: .5lh; }
+  @media (max-width: 40rem) { .cs-psr { grid-template-columns: minmax(0, 1fr); row-gap: 0; } .cs-psr dd { margin-bottom: .5lh; } }
+  .cs-psr dt { color: var(--foreground2); }
+  .cs-psr dd { color: var(--foreground1); }
+
+  /* Box-drawing art: never wrap; scroll inside its own box on narrow screens.
+     The JetBrains Mono subset has no box-drawing glyphs and next/font's metric
+     fallback (Arial) draws them ~1.6ch wide, so skip it for real monospace. */
+  .cs pre.cs-art {
+    white-space: pre; overflow-x: auto; line-height: 1.2; padding: 1lh 2ch; background: var(--background1);
+    font-family: "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  }
+
+  .cs-ls > li::before { content: none; }
+}

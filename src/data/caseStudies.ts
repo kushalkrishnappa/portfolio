@@ -67,18 +67,18 @@ export const caseStudies: CaseStudy[] = [
     title: "Rollout-safety gate",
     org: "Everpure (Pure Storage)",
     year: "2023–24",
-    metric: "3,000",
-    context: "machines per pool, never restarted at once",
+    metric: "3,000 machines",
+    context: "in a pool, never all restarted at once",
     problem:
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
     built:
-      "The disruption manager the fleet image deployer checks before any restart: per-group concurrency budgets in Consul and test-aware gating that waits for running tests. Then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered client backoff and a read-through cache.",
-    result: "Restarts roll through a pool in bounded waves; peak DB reads fell ~7×.",
+      "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, test-aware gating that waits for running tests. Then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After) and jittered backoff.",
+    result: "Restarts roll through a pool in bounded waves; a read-through cache, built with a partner team, cut peak DB reads ~7×.",
     link: {
       href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",
       label: "rebuilt in Go and open-sourced by the deployer's maintainer",
     },
-    stack: ["Python", "Consul", "Redis", "Dominator"],
+    stack: ["Python", "Consul", "Dominator"],
     diagram: art`
  {Dominator pushes an image to a 3,000-machine pool}
                       │
@@ -107,7 +107,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Critical AI risks had to reach the right tenant within a minute, from consumers that retry and run as several replicas.",
     built:
-      "Sole designer and builder from the PRD: 3 detectors, schema, API, bell UI, per-user settings. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notify. Overflow is deferred, never dropped.",
+      "Sole designer and builder, PRD to UI. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notify.",
     result: "In production 18 days after the PRD; every guard mutation-tested under the real least-privilege DB role.",
     stack: ["Go", "Postgres", "SQS", "React"],
     diagram: art`
@@ -115,16 +115,17 @@ export const caseStudies: CaseStudy[] = [
                                  │
                                  ▼ every 60 s, each tenant
  ⟦┌─────────────────────────────────────────────────────────┐⟧
- ⟦│ sweep · one transaction per tenant                      │⟧
+ ⟦│ sweep · one transaction per tenant · 3 detectors        │⟧
  ⟦│⟧ {1 lock the tenant row}       replicas serialize here     ⟦│⟧
  ⟦│⟧ {2 sync the dedup tracker}    one key per concern         ⟦│⟧
  ⟦│⟧ {3 notify + raise watermark}  in the same commit          ⟦│⟧
  ⟦│⟧ 4 cap per tick              overflow waits, never drops ⟦│⟧
  ⟦│⟧ cold start                  one baseline row, no flood  ⟦│⟧
  ⟦└────────────────────────────┬────────────────────────────┘⟧
-   3 detectors: high/critical · AI identity risk · shadow AI
                               ▼
-               {feed} ─► {API} ─► {bell (React)}`,
+               {feed} ─► {API} ─► {bell (React)}
+
+ detectors: high/critical · AI identity risk · shadow AI`,
     caption:
       "Findings arrive over SQS into Postgres. Every 60 seconds each tenant gets one sweep transaction: lock the tenant row so replicas serialize, sync a dedup tracker keyed per concern, then notify and raise the watermark in the same commit; overflow waits for the next tick. Three detectors feed it, and the feed reaches the bell through the API.",
   },
