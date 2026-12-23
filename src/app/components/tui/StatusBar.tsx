@@ -45,9 +45,10 @@ export default function StatusBar() {
       </nav>
       <span className="ml-auto flex items-center gap-x-[2ch]">
         <label className="flex items-center gap-x-[1ch]">
-          <span className="dim">theme <kbd>t</kbd></span>
+          <span className="dim hidden sm:inline">theme <kbd>t</kbd></span>
           <select
             value={theme}
+            aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
             className="bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
           >
