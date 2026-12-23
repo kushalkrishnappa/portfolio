@@ -3,13 +3,26 @@ import { caseStudies, sideProjects, type CaseStudy } from "@/data/caseStudies";
 import CaseHash from "./case/CaseHash";
 import "./case/case-studies.css";
 
-/** `{bright}` and `⟦accent⟧` spans inside dim art (see src/data/caseStudies.ts). */
+/** Arrowheads on the diagram: each gets a staggered colour pulse (data flowing, reading order). */
+const ARROW = /([►▶▼▲→])/;
+
+/** `{bright}` and `⟦accent⟧` spans inside dim art (see src/data/caseStudies.ts).
+ *  Each line is its own span (--i) so CSS can print the diagram in line by line. */
 function Art({ src }: { src: string }) {
-  return src.split(/(\{[^}]*\}|⟦[^⟧]*⟧)/).map((s, i) =>
-    s.startsWith("{") ? <span key={i} className="hi">{s.slice(1, -1)}</span>
-    : s.startsWith("⟦") ? <span key={i} className="accent">{s.slice(1, -1)}</span>
-    : s,
-  );
+  let a = 0;
+  const arrows = (t: string, k: string) =>
+    t.split(ARROW).map((x, j) => (ARROW.test(x) ? <span key={k + j} className="ar" style={{ "--a": a++ } as React.CSSProperties}>{x}</span> : x));
+  const lines = src.split("\n");
+  return lines.map((line, n) => (
+    <span key={n} className="cl" style={{ "--i": n } as React.CSSProperties}>
+      {line.split(/(\{[^}]*\}|⟦[^⟧]*⟧)/).map((s, i) =>
+        s.startsWith("{") ? <span key={i} className="hi">{arrows(s.slice(1, -1), `${i}.`)}</span>
+        : s.startsWith("⟦") ? <span key={i} className="accent">{arrows(s.slice(1, -1), `${i}.`)}</span>
+        : arrows(s, `${i}.`),
+      )}
+      {n < lines.length - 1 ? "\n" : ""}
+    </span>
+  ));
 }
 
 const link = "hi underline decoration-[var(--foreground2)] underline-offset-2 hover:decoration-[var(--accent)]";
@@ -78,10 +91,9 @@ export default function CaseStudies() {
       <h3 className="hi mt-[2lh]">
         also built <span className="dim font-normal" aria-hidden="true">— ls -l ~/side-projects</span>
       </h3>
-      <ul className="cs-ls mt-[.5lh] flex flex-col gap-[.5lh]">
-        {sideProjects.map((p) => (
-          <li key={p.name} className="grid gap-x-[2ch] sm:grid-cols-[10ch_14ch_minmax(0,1fr)]">
-            <span className="dim hidden sm:block" aria-hidden="true">{p.href ? "drwxr-xr-x" : "drwx------"}</span>
+      <ul className="cs-ls mt-[1lh] flex flex-col gap-[1lh]">
+        {sideProjects.map((p, idx) => (
+          <li key={p.name} style={{ "--i": idx } as React.CSSProperties} className="grid gap-x-[2ch] sm:grid-cols-[14ch_minmax(0,1fr)]">
             <span className="dim">{p.stack}</span>
             <span>
               {p.href ? <a className={link} href={p.href}>{p.name}/</a> : <span className="hi">{p.name}/</span>}

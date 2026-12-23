@@ -6,15 +6,6 @@ export const education: Education[] = [
     degree: "M.S. Computer Science",
     period: "Jan 2025 – May 2027",
     gpa: "4.0/4.0",
-    coursework: [
-      "Computer Systems",
-      "Agentic AI",
-      "Algorithms",
-      "Programming Design Paradigms",
-      "Database Management Systems",
-      "Web Development",
-      "Foundations of AI",
-    ],
     projects: [
       "Multithreaded key-value server in C (pthreads): 7K+ requests at 16 threads, zero corrupt reads",
       "Agentic RAG over SEC 10-K filings: recall@5 0.67 → 1.00",

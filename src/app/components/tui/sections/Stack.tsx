@@ -13,9 +13,11 @@ function Groups({ groups, core }: { groups: typeof skillGroups; core: boolean })
           <p className="basis-full pl-[2ch] sm:basis-0 sm:flex-1 sm:pl-0">
             {g.skills.map((s, i) => (
               <span key={s}>
-                {i > 0 && <span className="dim" aria-hidden="true"> · </span>}
-                <span className={`whitespace-nowrap ${!core ? "dim" : KEY.has(s) ? "hi font-bold" : "hi"}`}>{s}</span>
-                {i < g.skills.length - 1 && <span className="sr-only">,</span>}
+                {/* separator trails its item, so a wrapped line never starts with "·" */}
+                <span className="whitespace-nowrap">
+                  <span className={!core ? "dim" : KEY.has(s) ? "hi font-bold" : "hi"}>{s}</span>
+                  {i < g.skills.length - 1 && <><span className="sr-only">,</span><span className="dim" aria-hidden="true"> ·</span></>}
+                </span>{" "}
               </span>
             ))}
           </p>

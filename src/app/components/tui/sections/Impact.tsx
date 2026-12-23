@@ -1,4 +1,5 @@
 import "./Impact.css";
+import FleetSim from "./FleetSim";
 
 // Figures from the Dec 2026 résumé. Context lines stay ≤45 chars.
 const STATS = [
@@ -28,6 +29,8 @@ export default function Impact() {
           <span className="accent">~10 min</span>
         </div>
       </figure>
+
+      <FleetSim />
 
       <ul className="grid grid-cols-2 gap-x-[1ch] lg:grid-cols-4">
         {STATS.map((s) => (

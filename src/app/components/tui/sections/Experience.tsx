@@ -21,14 +21,14 @@ function Commit({ main, end, children }: { main: boolean; end: boolean; children
         <span className={main ? "accent" : "dim"}>{main ? "●" : "○"}</span>
         {!end && <span className="w-px flex-1 bg-[var(--background3)]" />}
       </span>
-      <div className="min-w-0 pb-[1lh]">{children}</div>
+      <div className={`min-w-0 ${end ? "" : "pb-[2lh]"}`}>{children}</div>
     </div>
   );
 }
 
 function Bullets({ items }: { items: B[] }) {
   return (
-    <ul marker-="tree" className="mt-[.5lh]">
+    <ul marker-="tree" className="mt-[.75lh] max-w-[80ch] [&>li+li]:mt-[.4lh]">
       {items.map((b) => <Bullet key={b.text} {...b} />)}
     </ul>
   );
@@ -50,12 +50,7 @@ export default function Experience() {
                 <span className="accent whitespace-nowrap">{r.period}</span>{"\u00a0· "}
                 <span className="whitespace-nowrap">{r.location}</span>
               </p>
-              <p className="mt-[.5lh] flex flex-wrap gap-x-[1ch] gap-y-[.25lh]">
-                <span className="sr-only">Stack:</span>
-                {r.stack.map((s) => (
-                  <span key={s} is-="badge" variant-="background2">{s}</span>
-                ))}
-              </p>
+              <p className="dim"><span className="sr-only">Stack: </span>{r.stack.join(" · ")}</p>
               <Bullets items={r.bullets} />
             </Commit>
             {r.previously && (
