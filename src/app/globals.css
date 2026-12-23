@@ -71,7 +71,26 @@
   /* Links keep their text colour (WebTUI greys them); the underline marks them. */
   a:not([is-~=button]), p a:not([is-~=button]), li a:not([is-~=button]) { color: inherit; text-decoration-color: var(--foreground2); text-underline-offset: 3px; }
   a:hover { text-decoration-color: var(--accent); }
-  .dim { color: var(--foreground2); }
+  /* --foreground2 sits at ~3.8:1 in most themes; halfway to --foreground1 clears AA. */
+  .dim { color: color-mix(in oklab, var(--foreground2), var(--foreground1)); }
+  p, li, dd { text-wrap: pretty; }
+  h1, h2, h3, h4, summary { text-wrap: balance; }
+
+  /* Tree lists: WebTUI's ├ └ glyphs gap at line-height 1.5 and stop at wrapped lines,
+     so draw the branches as continuous rules on the character grid instead. */
+  ul[marker-~=tree] > li { position: relative; padding-left: 3ch; }
+  ul[marker-~=tree] > li::before {
+    content: ""; position: absolute; left: .5ch; top: .5lh; width: 1.75ch;
+    border-top: 1px solid var(--foreground2);
+  }
+  ul[marker-~=tree] > li::after {
+    content: ""; position: absolute; left: .5ch; top: 0; bottom: 0;
+    border-left: 1px solid var(--foreground2);
+  }
+  ul[marker-~=tree] > li:last-child::after { bottom: auto; height: .5lh; }
+
+  .skip { position: absolute; left: 1ch; top: -3lh; z-index: 60; padding: 0 1ch; background: var(--accent); color: var(--background0); }
+  .skip:focus { top: .25lh; }
   .hi { color: var(--foreground0); }
   .accent { color: var(--accent); }
   .ok { color: var(--ok); }

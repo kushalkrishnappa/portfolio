@@ -100,7 +100,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <a href="#main" className="skip">skip to content</a>
+        {children}
+      </body>
     </html>
   );
 }

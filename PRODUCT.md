@@ -76,16 +76,11 @@ with mutation tests, real-role RLS tests, and property-based tests).
   banner). This is treated as *evidence of the current identity, not a binding
   pin*: the user has explicitly opened the visual identity to a redesign via the
   design skill, so later visual-direction work may preserve, evolve, or replace it.
-- **Binding visual constraints (user, 2026-11-09):**
-  - **Dark theme only — no light theme at all.** Every direction renders on a dark
-    ground; no light-mode variant ships. (Consistent with the current black site.)
-  - **Name-reveal intro on page open.** The hero reveals "Kushal Krishnappa" with
-    motion as the page loads (e.g. a split-text / staggered display reveal), per the
-    reference site **abhirao.in** the user cited — a dark (`#0a0a0a`), Go-cyan-accent,
-    motion-forward "backend & platform engineer" site with a two-line split-text name
-    reveal, role + current-company line, and keyword chips. Use it as a *craft-bar and
-    mechanic reference only* — do NOT clone it; it is a real person's (Abhishek Rao,
-    a collaborator) site and brand. Kushal's identity must be his own.
+- **Current visual direction (user, 2026-12-23):** a terminal-UI site after
+  ironclad.sh / WebTUI, recruiter-first, with a multi-theme picker (Osmium default,
+  light Catppuccin Latte allowed). This supersedes the 2026-11-09 "dark theme only"
+  and "name-reveal intro" constraints. The name stays dominant in the hero and in
+  the `/embed` signature.
 
 ## Evidence on Hand
 

@@ -17,7 +17,7 @@ export default async function Home() {
   return (
     <>
       <StatusBar />
-      <main className="mx-auto flex max-w-[120ch] flex-col gap-[1lh] px-[1ch] py-[2lh]">
+      <main id="main" className="mx-auto flex max-w-[120ch] flex-col gap-[1lh] px-[1ch] py-[2lh]">
         <Pane id="about" n={1} title="about"><Hero /></Pane>
         <Pane id="impact" n={2} title="impact"><Impact /></Pane>
         <Pane id="work" n={3} title="experience"><Experience /></Pane>

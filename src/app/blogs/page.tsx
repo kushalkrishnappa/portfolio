@@ -19,7 +19,7 @@ export default async function BlogIndex() {
   return (
     <>
       <StatusBar />
-      <main className="mx-auto flex max-w-[120ch] flex-col gap-[1lh] px-[1ch] py-[2lh]">
+      <main id="main" className="mx-auto flex max-w-[120ch] flex-col gap-[1lh] px-[1ch] py-[2lh]">
         <h1 className="sr-only">Writing — {DESCRIPTION}</h1>
         <Pane id="writing" title={`writing · ${posts.length} posts`}>
           <Writing posts={posts} total={posts.length} />
