@@ -29,6 +29,7 @@
     --ok: var(--foreground0);
     --warn: var(--foreground0);
   }
+  @media (min-width: 96rem) { :root { --font-size: 16px; } } /* big monitors sit further away */
   [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --warn: var(--yellow-fg); }
   [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --warn: var(--yellow); }
   /* Latte's pastels sit near 3:1 on its light base; darken them to pass AA for text. */
