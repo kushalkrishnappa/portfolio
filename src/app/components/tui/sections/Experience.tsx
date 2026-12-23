@@ -43,7 +43,7 @@ export default function Experience() {
           <li key={r.org}>
             <Commit main end={last && !r.previously}>
               <h3 className="text-balance text-[var(--foreground0)]">
-                <span className="hi">{r.org}</span> <span className="dim">·</span>{" "}
+                <span className="hi">{r.org}</span><span className="dim">{"\u00a0·"}</span>{" "}
                 <span className="font-normal text-[var(--foreground1)]">{r.title}</span>
               </h3>
               <p className="dim">

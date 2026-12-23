@@ -75,12 +75,12 @@ export default function Hero() {
         <div className="unit-compact" aria-hidden="true">
           <p><span className="dim">$ </span>systemctl status kushal.service</p>
           <p><span className="ok">●</span> <strong>kushal.service</strong> - Backend &amp; platform engineer</p>
-          <p><span className="dim">Active: </span><span className="ok">active (seeking)</span></p>
+          <p><span className="dim">Loaded: </span>MS CS Northeastern · 4.0 GPA</p>
+          <p><span className="dim">Active: </span><span className="ok">active (seeking)</span> · Boston, MA</p>
           <p className="dim">CGroup: /roles</p>
           <p><span className="dim">├─</span> RoonCyber.AI <span className="dim">swe co-op 2026</span></p>
           <p><span className="dim">├─</span> Everpure <span className="dim">mts 2 2023–24</span></p>
           <p><span className="dim">└─</span> Mercedes-Benz <span className="dim">swe 2022</span></p>
-          <p className="mt-[.5lh]"><span className="dim">2023–24</span> <span className="accent">everpure:</span> Ubuntu 14 → 22 gate, 1,500 VMs</p>
         </div>
       </figure>
     </div>

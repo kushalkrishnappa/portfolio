@@ -75,8 +75,8 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
     built:
-      "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, test-aware gating that waits for running tests. Then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After) and jittered backoff.",
-    result: "Restarts roll through a pool in bounded waves; a read-through cache, built with a partner team, cut peak DB reads ~7×.",
+      "The gate the fleet image deployer checks before any restart: per-group concurrency budgets in Consul, test-aware gating that waits for running tests.",
+    result: "Restarts roll through a pool in bounded waves. Then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a read-through cache built with a partner team cut peak DB reads ~7×.",
     link: {
       href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",
       label: "rebuilt in Go and open-sourced by the deployer's maintainer",
@@ -203,7 +203,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "AI-written work drifted from its spec: requirements fell out between PRD, spec and plan, and a wrong spec surfaced in code review, days late.",
     built:
-      "Co-built an 8-stage harness that takes Claude from PRD to PR with a human approval gate after every stage. Drift and spec-fidelity validators feed one auto-revise loop; every dropped requirement needs a recorded decision.",
+      "An 8-stage harness, co-built with our tech lead, that takes Claude from PRD to PR with a human approval gate after every stage. I designed the stage pipeline, the validators, and the implementation and ticketing stages. Drift and spec-fidelity validators feed one auto-revise loop; every dropped requirement needs a recorded decision.",
     result: "A wrong spec now costs minutes at a gate instead of days in review.",
     stack: ["Claude Code", "MCP", "Jira", "git worktrees"],
     diagram: art`

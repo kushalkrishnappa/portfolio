@@ -3,7 +3,7 @@ import "./Impact.css";
 // Figures from the Dec 2026 résumé. Context lines stay ≤45 chars.
 const STATS = [
   { n: "9 of 12", ctx: "engineers adopted the AI workflow I co-built", at: "RoonCyber.AI", id: "harness" },
-  { n: "0 dupes", ctx: "and 0 dropped alerts across tenants · <\u00a060\u00a0s", at: "RoonCyber.AI", id: "alerts" },
+  { n: "0 dupes", ctx: "or drops, by design · mutation-tested", at: "RoonCyber.AI", id: "alerts" },
   { n: "3 wks", ctx: "takeover → board-requested launch, on time", at: "RoonCyber.AI", id: "identities" },
   { n: "~7×", ctx: "fewer peak DB reads after a retry storm", at: "Everpure", id: "rollout" },
 ];

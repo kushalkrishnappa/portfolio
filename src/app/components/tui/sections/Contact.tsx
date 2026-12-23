@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { profile } from "@/data/profile";
 import ContactForm from "./ContactForm";
 
@@ -24,8 +25,9 @@ export default function Contact() {
           {LINKS.map((l) => (
             <li key={l.k}>
               <span className="dim inline-block w-[6ch]">{l.k}</span>
-              <a href={l.href} className="hi inline-block max-w-[calc(100%-6ch)] align-top break-all" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                {l.label}
+              <a href={l.href} className="hi inline-block max-w-[calc(100%-6ch)] align-top break-words" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                {/* break only at @ and /, never mid-word */}
+                {l.label.split(/(?=[@/])/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}
               </a>
             </li>
           ))}

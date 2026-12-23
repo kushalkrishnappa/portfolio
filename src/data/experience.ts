@@ -27,7 +27,7 @@ export const experience: Role[] = [
     bullets: [
       { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule: 13 PRs of Neo4j identity-risk queries.", case: "identities" },
       { text: "Built **real-time AI-security alerting**: zero duplicate or dropped alerts across tenants, critical risks flagged within 60 s.", case: "alerts" },
-      { text: "Co-built an **8-stage agentic dev harness**, PRD to merged PR behind human gates: 9 of 12 engineers shipped 25+ features in 4 months.", case: "harness" },
+      { text: "Co-built an **8-stage agentic dev harness**, PRD to PR behind human gates: 9 of 12 engineers shipped 25+ features in 4 months.", case: "harness" },
     ],
   },
   {
