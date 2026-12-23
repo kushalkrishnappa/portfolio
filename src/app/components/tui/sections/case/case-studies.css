@@ -3,14 +3,26 @@
    Below 64rem every case is stacked and the picker is hidden. */
 @layer components {
   .cs-tab, .cs-hint { display: none; }
+  .cs { border: 0; padding: 0; margin: 0; min-width: 0; }
   @media (max-width: 63.99rem) { .cs > input { display: none; } .cs-panel ~ .cs-panel { margin-top: 2lh; padding-top: 1lh; border-top: 1px dashed var(--background3); } }
 
+  /* Mobile: each case is a <details>; desktop shows content regardless and hides the summary. */
+  .cs-sum { cursor: pointer; list-style: none; display: block; }
+  .cs-sum::-webkit-details-marker { display: none; }
+  .cs-sum-mark::before { content: "▸ "; color: var(--accent); }
+  details[open] > .cs-sum .cs-sum-mark::before { content: "▾ "; }
+  .cs-sum:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  .cs-d[open] > .cs-sum { margin-bottom: 1lh; }
+  @media (max-width: 63.99rem) { .cs-head { display: none; } }
+
   @media (min-width: 64rem) {
+    .cs-sum { display: none; }
+    .cs-d::details-content { content-visibility: visible; display: block; }
     /* grid-template-rows (one auto row per tab, then 1fr) is set inline. */
     .cs { display: grid; grid-template-columns: 34ch minmax(0, 1fr); column-gap: 3ch; }
     .cs-hint { display: block; }
     .cs-tab {
-      display: block; grid-column: 1; padding: 0 1ch; cursor: pointer; color: var(--foreground1);
+      display: block; grid-column: 1; padding: .25lh 1ch; cursor: pointer; color: var(--foreground1);
     }
     .cs-tab:hover { color: var(--foreground0); }
     .cs-tab .cs-mark { visibility: hidden; color: var(--accent); }
@@ -28,9 +40,18 @@
   .cs-psr dd { color: var(--foreground1); }
 
   /* Box-drawing art: never wrap; scroll inside its own box on narrow screens. */
-  .cs pre.cs-art {
-    white-space: pre; overflow-x: auto; line-height: 1.2; padding: 1lh 2ch; background: var(--background1);
+  .cs pre.cs-art { white-space: pre; line-height: 1.2; padding: 1lh 2ch; margin: 0; width: max-content; min-width: 100%; }
+  .cs-scroll {
+    overflow-x: auto; background-color: var(--background1);
+    /* edge fades: local covers hide the shadow at each scroll end */
+    background-image: linear-gradient(to right, var(--background1), var(--background1)), linear-gradient(to left, var(--background1), var(--background1)),
+      linear-gradient(to right, var(--background3), transparent), linear-gradient(to left, var(--background3), transparent);
+    background-position: left, right, left, right; background-repeat: no-repeat; background-size: 3ch 100%, 3ch 100%, 3ch 100%, 3ch 100%;
+    background-attachment: local, local, scroll, scroll;
   }
+  .cs-scroll:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  .cs-more { text-align: right; font-size: .85em; }
+  @media (min-width: 64rem) { .cs-more { display: none; } }
 
   .cs-ls > li::before { content: none; }
 }
