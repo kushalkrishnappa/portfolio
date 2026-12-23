@@ -27,7 +27,7 @@ function Art({ src }: { src: string }) {
   ));
 }
 
-const link = "hi underline decoration-[var(--foreground2)] underline-offset-2 hover:decoration-[var(--accent)]";
+const link = "hi underline decoration-[var(--foreground2)] underline-offset-2 hover:decoration-[var(--accent)] pointer-coarse:py-[12px] pointer-coarse:-my-[12px]"; // 44px touch target, layout unchanged
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 function Detail({ c, n }: { c: CaseStudy; n: number }) {

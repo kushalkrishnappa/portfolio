@@ -111,7 +111,7 @@
   .dim { color: var(--dim); }
   /* "a · b · c" that wraps with no "·" at either end of a line: every item leads with its dot,
      and the row sits 3ch left inside a clipping box, so each line's first dot is cut off */
-  .dots { display: block; overflow: hidden; }
+  .dots { display: block; overflow-x: clip; } /* x only: links keep their taller touch area */
   .dots > span { display: flex; flex-wrap: wrap; margin-left: -3ch; }
   .dots > span > span { white-space: nowrap; }
   .dots a:focus-visible { outline-offset: -1px; } /* the clipping box would cut a ring drawn outside */

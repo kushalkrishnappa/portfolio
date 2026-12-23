@@ -1,5 +1,6 @@
 import "./Impact.css";
 import { caseStudies } from "@/data/caseStudies";
+import Dots from "../Dots";
 
 const caseLabel = (id: string) => `case study: ${caseStudies.find((c) => c.id === id)?.title}`;
 
@@ -19,8 +20,11 @@ export default function Impact() {
         <figcaption>
           {/* the page's biggest win reads at the same scale as the grid below, not smaller */}
           <strong className="block leading-[1.2] text-[1.6em] text-[var(--foreground0)]">5 h+ → ~10 min</strong>
-          <span className="text-[var(--foreground1)]">testbed recovery · 9,000+ VM fleet</span>
-          <span className="dim"> · <span className="whitespace-nowrap">Pure Storage <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim underline">→ case</a></span></span>
+          <Dots items={[
+            <span key="a" className="text-[var(--foreground1)]">testbed recovery</span>,
+            <span key="b" className="text-[var(--foreground1)]">9,000+ VM fleet</span>,
+            <span key="c" className="dim">Pure Storage <a href="#case-fleet" aria-label={caseLabel("fleet")} className="dim underline pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">→ case</a></span>,
+          ]} />
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
           <span className="dim">before</span>
@@ -38,7 +42,7 @@ export default function Impact() {
           <li key={s.ctx} className="impact-cell">
             <strong className={`block leading-[1.2] ${s.n.length > 8 ? "text-[1.2em] sm:text-[1.6em]" : "text-[1.6em]"} text-[var(--foreground0)]`}>{s.n}</strong>
             <span className="block">{s.ctx}</span>
-            <span className="block dim">{s.at} <a href={`#case-${s.id}`} aria-label={caseLabel(s.id)} className="dim whitespace-nowrap max-sm:block max-sm:w-max">→ case</a></span>
+            <span className="block dim">{s.at} <a href={`#case-${s.id}`} aria-label={caseLabel(s.id)} className="dim whitespace-nowrap max-sm:block max-sm:w-max pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">→ case</a></span>
           </li>
         ))}
       </ul>
