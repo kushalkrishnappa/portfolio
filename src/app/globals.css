@@ -63,6 +63,9 @@
 }
 
 @layer site {
+  /* native scrollbars, select popups and autofill follow the theme; latte is the one light theme */
+  :root { color-scheme: dark; }
+  :root[data-webtui-theme=catppuccin-latte] { color-scheme: light; }
   /* latte's surface1 badge ground is 4.39:1 with text; surface0 is 5.17:1. */
   [data-webtui-theme=catppuccin-latte] [is-~=badge][variant-=background2] { --badge-color: var(--surface0); }
   /* A pane: WebTUI box with its title cut into the top border (lazygit-style). */
