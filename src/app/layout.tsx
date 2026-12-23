@@ -16,7 +16,7 @@ const mono = localFont({
 const SITE_URL = "https://kushalkrishnappa.com";
 const SITE_TITLE = "Kushal Krishnappa — Backend & Platform Engineer";
 const SITE_DESCRIPTION =
-  "Kushal Krishnappa, backend & platform engineer: self-healing fleets, tenant isolation and sub-minute alerting in Go, Temporal and AWS. Open to full-time roles from May 2027.";
+  "Kushal Krishnappa, backend & platform engineer: self-healing fleets, tenant isolation and alerting within a minute, in Go, Temporal and AWS. Open to full-time roles from May 2027.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

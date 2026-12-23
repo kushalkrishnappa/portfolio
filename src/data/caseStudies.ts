@@ -34,12 +34,12 @@ export const caseStudies: CaseStudy[] = [
     title: "Fleet reconciliation",
     org: "Everpure (Pure Storage)",
     year: "2023–24",
-    metric: "5 h → ~10 min",
+    metric: "5 h+ → ~10 min",
     context: "testbed recovery across 9,000+ VMs",
     problem:
       "2,000 OpenStack testbeds (9,000+ VMs). A failed one waited hours for a contractor, a Slack thread and a script that rebuilt 8 at a time.",
     built:
-      "An event-driven reconciliation controller on Temporal that runs one workflow per testbed under a semaphore sized live from Consul and routes each failure to a snapshot restore or a full rebuild.",
+      "An event-driven reconciliation controller on Temporal: one workflow per testbed, a concurrency limit read live from Consul, and each failure routed to a snapshot restore or a full rebuild.",
     chose: "Act only on system-raised offlines. An engineer's deliberate offline looks identical to a failure, so the controller checks who set the state and never undoes it.",
     result: "Recovery fell from 5+ hours to about 10 minutes; testbed pool availability stayed above 95% during recovery.",
     stack: ["Python", "Go", "Temporal", "RabbitMQ", "Consul", "OpenStack"],
@@ -111,8 +111,8 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Critical AI risks had to reach the right tenant within a minute, from consumers that retry and run as several replicas.",
     built:
-      "Sole designer and builder, PRD to UI. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notify.",
-    chose: "Defer overflow past the per-tick cap to the next tick, not drop it, so a burst never loses an alert.",
+      "Sole designer and builder, PRD to UI. Each tenant's sweep is one transaction: a row lock serializes replicas, a dedup tracker keyed per concern absorbs retries, and the watermark rises in the same commit as the notification.",
+    chose: "Defer overflow past the per-tick cap to the next tick instead of dropping it, so a burst never loses an alert.",
     result: "In production 18 days after the PRD; every guard mutation-tested under the real least-privilege DB role.",
     stack: ["Go", "Postgres", "SQS", "React"],
     diagram: art`
@@ -170,7 +170,7 @@ export const caseStudies: CaseStudy[] = [
     org: "RoonCyber.AI",
     year: "2026",
     metric: "5 min → seconds",
-    context: "revocation, not a cache TTL, kills a key",
+    context: "for a revoked API key to stop working",
     problem:
       "An enterprise prospect needed programmatic API access to a multi-tenant platform, with no path from one tenant's key to another's data.",
     built:
@@ -270,7 +270,7 @@ export const sideProjects: SideProject[] = [
     name: "context-compaction-bench",
     href: "https://github.com/kushalkrishnappa/context-compaction-bench",
     stack: "python · vllm",
-    blurb: "LLM-agent benchmark: 4,810 GH200 episodes traced compaction's accuracy drop (68% → 59–63%) to skipped writes.",
+    blurb: "LLM-agent benchmark: across 4,810 GH200 episodes, traced the accuracy drop from context compaction (68% → 59–63%) to skipped writes.",
     note: "team project",
   },
 ];

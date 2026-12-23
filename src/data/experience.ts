@@ -25,9 +25,9 @@ export const experience: Role[] = [
     period: "Jan – Aug 2026",
     stack: ["Go", "Postgres", "Neo4j", "AWS SQS", "React", "Claude Code"],
     bullets: [
-      { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule: 13 PRs of Neo4j identity-risk queries." },
+      { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule in 13 PRs, from Neo4j privilege queries to AWS IAM dormancy." },
       { text: "Built **real-time AI-security alerting**: zero duplicate or dropped alerts across tenants, critical risks flagged within 60\u00a0s." },
-      { text: "Co-built an **8-stage agentic dev harness**, PRD to PR behind human gates: 9 of 12 engineers shipped 25+ features in 4 months." },
+      { text: "Co-built an **8-stage agentic dev harness**, PRD to PR with a human approval gate at each stage: 9 of 12 engineers shipped 25+ features in 4 months." },
     ],
   },
   {
@@ -38,8 +38,8 @@ export const experience: Role[] = [
     stack: ["Python", "Go", "Temporal", "OpenStack", "Consul", "Redis", "Packer"],
     bullets: [
       { text: "Cut **testbed recovery from 5+ hours to ~10 min** across 2,000 testbeds and 9,000+ VMs with a self-healing reconciliation controller." },
-      { text: "Designed the **rollout-safety gate** for fleet image deploys across a pool of 3,000 machines." },
-      { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff, ~7× fewer peak DB reads." },
+      { text: "Designed the **rollout-safety gate** for fleet image deploys: a 3,000-machine pool restarts in bounded waves, never all at once." },
+      { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff and a partner team's read-through cache cut peak DB reads ~7×." },
     ],
   },
   {
@@ -49,7 +49,7 @@ export const experience: Role[] = [
     period: "Aug – Dec 2022",
     stack: ["Java", "Spring Boot", "Azure Event Hubs", "PySpark", "Delta Lake"],
     bullets: [
-      { text: "Built a **multi-source telemetry ingestion service** on Azure Event Hubs feeding PySpark / Delta Lake over 90 TB+ of OTA data." },
+      { text: "Built a **multi-source telemetry ingestion service** on Azure Event Hubs feeding PySpark / Delta Lake across 90+ TB of OTA data." },
       { text: "Traced the slowest OTA endpoints to an N+1 query and **cut p95 latency by 50%**." },
     ],
     previously: {

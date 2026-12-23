@@ -126,7 +126,7 @@ describe("profile — retired RA role", () => {
   });
 
   it("uses the Northeastern now-line", () => {
-    expect(profile.nowLine).toBe("MS CS @ Northeastern · open to full-time May 2027");
+    expect(profile.nowLine).toBe("MS CS @ Northeastern · open to full-time from May 2027");
   });
 });
 

@@ -23,7 +23,6 @@ export default function Education() {
               {e.gpa && <> <span is-="badge" variant-="background2">GPA {e.gpa}</span></>}
             </p>
             {e.honors && <p className="dim">{e.honors}</p>}
-            {e.coursework && <p className="dim">courses: {e.coursework.map((c, i) => <span key={c}>{i > 0 && " · "}<span className="whitespace-nowrap">{c}</span></span>)}</p>}
             {e.projects && (
               <ul marker-="tree" aria-label={`${e.school} course projects`}>
                 {e.projects.map((p) => <li key={p}>{p}</li>)}

@@ -4,7 +4,7 @@ export const profile: Profile = {
   name: "Kushal Krishnappa",
   role: "Backend & platform engineer",
   email: "kushalkrishnappa333@gmail.com",
-  nowLine: "MS CS @ Northeastern · open to full-time May 2027",
+  nowLine: "MS CS @ Northeastern · open to full-time from May 2027",
   chips: ["Go", "Python", "Kubernetes", "Temporal", "AWS", "PostgreSQL"],
   socials: [
     {

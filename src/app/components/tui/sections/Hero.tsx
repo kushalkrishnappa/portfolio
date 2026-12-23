@@ -30,7 +30,7 @@ export default function Hero() {
 
         <p style={line(7)} className="max-w-[60ch] text-pretty">
           Distributed systems that repair fleets on their own, keep tenants isolated and get
-          the right alert out in under a minute.
+          the right alert out within a minute.
         </p>
 
         <nav aria-label="Contact" className="hero-actions">

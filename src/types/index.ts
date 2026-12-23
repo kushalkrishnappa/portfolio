@@ -26,18 +26,14 @@ export interface Education {
   period: string;
   gpa?: string;
   honors?: string;
-  coursework?: string[];
   /** Course projects worth naming (described, never linked). */
   projects?: string[];
-  /** Research and industry projects during the degree. */
-  research?: string[];
 }
 
 export interface Publication {
   title: string;
   venue: string;
   year: string;
-  description: string;
   url?: string;
 }
 

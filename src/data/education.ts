@@ -17,9 +17,5 @@ export const education: Education[] = [
     degree: "B.Tech Computer Science & Engineering",
     period: "Aug 2018 – Jun 2022",
     honors: "Specialization in Machine Intelligence & Data Science",
-    research: [
-      "Undergraduate research at C-ISFCR (Center for Information Security, Forensics and Cyber Resilience); the capstone was published at IEEE CONECCT 2022",
-      "Two-month 5G edge project with Niral Networks on Magma, the open-source LTE/5G packet core: access gateways as edge nodes on commodity Linux",
-    ],
   },
 ];
