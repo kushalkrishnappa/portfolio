@@ -4,7 +4,7 @@ import { profile } from "@/data/profile";
 // What a backend/platform recruiter scans for: bold and bright.
 const KEY = new Set([...profile.chips, "gRPC", "Docker", "Terraform", "Redis", "Linux"]);
 
-function Groups({ groups, core }: { groups: typeof skillGroups; core: boolean }) {
+function Groups({ groups }: { groups: typeof skillGroups }) {
   return (
     <ul marker-="tree">
       {groups.map((g) => (
@@ -15,7 +15,7 @@ function Groups({ groups, core }: { groups: typeof skillGroups; core: boolean })
               <span key={s}>
                 {/* separator trails its item, so a wrapped line never starts with "·" */}
                 <span className="whitespace-nowrap">
-                  <span className={!core ? "dim" : KEY.has(s) ? "hi font-bold" : "hi"}>{s}</span>
+                  <span className={KEY.has(s) ? "hi font-bold" : "hi"}>{s}</span>
                   {i < g.skills.length - 1 && <><span className="sr-only">,</span><span className="dim" aria-hidden="true"> ·</span></>}
                 </span>{" "}
               </span>
@@ -34,7 +34,7 @@ export default function Stack() {
       <p className="dim">
         $ tree stack/ <span aria-hidden="true">·</span> core tools, grouped
       </p>
-      <Groups groups={skillGroups} core />
+      <Groups groups={skillGroups} />
     </>
   );
 }

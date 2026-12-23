@@ -94,7 +94,7 @@ export default function CaseStudies() {
       <ul className="cs-ls mt-[1lh] flex flex-col gap-[1lh]">
         {sideProjects.map((p, idx) => (
           <li key={p.name} style={{ "--i": idx } as React.CSSProperties} className="grid gap-x-[2ch] sm:grid-cols-[14ch_minmax(0,1fr)]">
-            <span className="dim">{p.stack}</span>
+            <span className="dim max-sm:order-last">{p.stack}</span>
             <span>
               {p.href ? <a className={link} href={p.href}>{p.name}/</a> : <span className="hi">{p.name}/</span>}
               {p.note && <span className="dim"> · {p.note}</span>}
