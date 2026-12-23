@@ -4,7 +4,6 @@ import { certifications } from "@/data/certifications";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const Ext = () => <span aria-hidden="true">{"\u00a0↗"}</span>;
-// li text wraps under its first word, not under the tree glyph
 const [paper] = publications; // the one paper; the context line below is written for it
 
 /** Degrees, the IEEE paper and certifications as compact terminal rows. */
