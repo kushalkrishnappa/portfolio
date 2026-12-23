@@ -1,6 +1,9 @@
 /* [4] case studies — a file-picker master/detail built from native radios, so it
    needs no JS: input + label + article repeat per case; the checked one shows.
    Below 64rem every case is stacked and the picker is hidden. */
+/* registered so the scroll-edge fade interpolates (custom props otherwise flip at 50%) */
+@property --fl { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fr { syntax: "<length>"; inherits: false; initial-value: 0px; }
 @layer components {
   .cs-tab { display: none; }
   .cs { border: 0; padding: 0; margin: 0; min-width: 0; }
@@ -49,13 +52,13 @@
   .cs pre.cs-art { white-space: pre; line-height: 1.2; padding: 1lh 2ch; margin: 0; width: max-content; min-width: 100%;
     /* shrink to fit the box (JetBrains Mono advance = .6em; +4 cols of padding), never below 10px (still legible); wider scrolls */
     font-size: max(10px, min(1em, calc(100cqw / ((var(--cols) + 4) * .6)))); }
-  .cs-scroll {
-    container-type: inline-size; overflow-x: auto; background-color: var(--background1);
-    /* edge fades: local covers hide the shadow at each scroll end */
-    background-image: linear-gradient(to right, var(--background1), var(--background1)), linear-gradient(to left, var(--background1), var(--background1)),
-      linear-gradient(to right, var(--background3), transparent), linear-gradient(to left, var(--background3), transparent);
-    background-position: left, right, left, right; background-repeat: no-repeat; background-size: 3ch 100%, 3ch 100%, 3ch 100%, 3ch 100%;
-    background-attachment: local, local, scroll, scroll;
+  .cs-scroll { container-type: inline-size; overflow-x: auto; background-color: var(--background1); }
+  /* overflow cue: the art itself fades out at whichever edge has more to scroll to.
+     A diagram that fits has no scroll timeline, so the animation is inactive and nothing is masked. */
+  @supports (animation-timeline: scroll()) {
+    .cs-scroll { mask-image: linear-gradient(to right, transparent, #000 var(--fl), #000 calc(100% - var(--fr)), transparent);
+      animation: cs-edge linear both; animation-timeline: scroll(self inline); }
+    @keyframes cs-edge { 0% { --fl: 0px; --fr: 5ch; } 10%, 90% { --fl: 5ch; --fr: 5ch; } 100% { --fl: 5ch; --fr: 0px; } }
   }
   .cs-scroll:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
 
