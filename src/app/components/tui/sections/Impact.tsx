@@ -14,7 +14,7 @@ const STATS = [
 /** Headline numbers: one before/after bar for the biggest win, then a grid. */
 export default function Impact() {
   return (
-    <div className="flex flex-col gap-[1lh] pt-[.5lh]">
+    <div className="flex flex-col gap-[1lh]">
       <figure>
         <figcaption>
           <span className="hi">5 h+ → ~10 min testbed recovery</span>

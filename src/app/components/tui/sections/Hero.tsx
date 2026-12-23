@@ -12,7 +12,7 @@ const Row = ({ k, children }: { k: string; children: React.ReactNode }) => <>{K(
 /** whoami pane: left = name, pitch, proof, actions; right = `systemctl status` of his career. */
 export default function Hero() {
   return (
-    <div className="boot grid gap-x-[4ch] gap-y-[1lh] pt-[.5lh] xl:grid-cols-[minmax(0,1fr)_auto]">
+    <div className="boot grid gap-x-[4ch] gap-y-[1lh] xl:grid-cols-[minmax(0,1fr)_auto]">
       <div className="flex min-w-0 flex-col gap-[1lh]">
         <p className="dim" style={line(0)} aria-hidden="true">
           <span className="accent">$</span> <span className="boot-type">whoami</span>
