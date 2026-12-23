@@ -11,6 +11,9 @@ const mono = localFont({
   variable: "--font-mono",
   weight: "100 800",
   display: "swap",
+  // A monospace fallback keeps the character grid intact until the font lands (the default is scaled Arial).
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+  adjustFontFallback: false,
 });
 
 const SITE_URL = "https://kushalkrishnappa.com";
