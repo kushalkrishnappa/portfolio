@@ -84,7 +84,7 @@ export default function StatusBar() {
             value={theme}
             aria-label="Colour theme (key t)"
             onChange={(e) => { setTheme(e.target.value); setThemeState(e.target.value); }}
-            className="max-w-[8ch] sm:max-w-[10ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
+            className="[field-sizing:content] pr-[2ch] max-w-[8ch] sm:max-w-[10ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit] md:max-w-none"
           >
             {THEMES.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
           </select>
