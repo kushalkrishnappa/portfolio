@@ -1,6 +1,7 @@
 import { profile } from "@/data/profile";
 
-const sep = <span className="dim" aria-hidden="true">│</span>;
+// Separators only on desktop, where the line never wraps.
+const sep = <span className="dim max-sm:hidden" aria-hidden="true">│</span>;
 
 /** vim/tmux-style statusline closing the page. */
 export default function Footer() {
@@ -13,7 +14,7 @@ export default function Footer() {
       <span className="flex flex-wrap gap-x-[1ch] sm:ml-auto">
         <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer">built with WebTUI</a>
         {sep}
-        <span className="dim">© 2026 {profile.name}</span>
+        <span className="dim">© 2026<span className="max-sm:hidden"> {profile.name}</span></span>
       </span>
     </footer>
   );
