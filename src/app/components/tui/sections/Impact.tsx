@@ -14,8 +14,10 @@ export default function Impact() {
     <div className="flex flex-col gap-[1lh] pt-[.5lh]">
       <figure>
         <figcaption>
-          <strong className="accent">5 h+ → ~10 min</strong>{" "}
-          <span className="text-[var(--foreground1)]">testbed recovery, 9,000+ VM fleet</span>
+          {/* The hero already says the numbers; here the bar ends carry them, so screen readers get them once. */}
+          <span className="sr-only">5 h+ to ~10 min: </span>
+          <span className="hi">testbed recovery time</span>
+          <span className="text-[var(--foreground1)]"> · 9,000+ VM fleet</span>
           <span className="dim"> · Everpure</span>
         </figcaption>
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">

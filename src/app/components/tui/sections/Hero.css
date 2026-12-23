@@ -1,9 +1,11 @@
 @layer components {
   /* One-time boot: each line steps in, terminal-style. Text is in the HTML from the start. */
-  .boot > * { animation: boot-in 0s steps(1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+  .boot [style*="--i"] { animation: boot-in 0s steps(1) both; animation-delay: calc(var(--i, 0) * 90ms); }
   .boot-type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom;
     animation: boot-type 420ms steps(6) both; }
   @keyframes boot-in { from { visibility: hidden; } }
   @keyframes boot-type { from { width: 0; } to { width: 6ch; } }
-  @media (prefers-reduced-motion: reduce) { .boot > *, .boot-type { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .boot [style*="--i"], .boot-type { animation: none; } }
+  .neo-row { display: grid; grid-template-columns: 7ch minmax(0, 1fr); }
+  .neo-sw { display: inline-block; width: 4ch; height: 1lh; }
 }
