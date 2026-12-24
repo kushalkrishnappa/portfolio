@@ -5,12 +5,16 @@ import Pane from "@/app/components/tui/Pane";
 import Writing from "@/app/components/tui/sections/Writing";
 import Footer from "@/app/components/tui/sections/Footer";
 import { getAllPosts } from "@/lib/blog";
+import { alt, size } from "@/app/opengraph-image";
 
 const DESCRIPTION = "Writing on distributed systems, infrastructure automation, and security.";
 
 export const metadata: Metadata = {
   title: "Writing",
   description: DESCRIPTION,
+  // a shared /blogs link otherwise previews as the home page (nested metadata objects replace, not merge)
+  openGraph: { type: "website", url: "https://kushalkrishnappa.com/blogs", title: "Writing — Kushal Krishnappa", description: DESCRIPTION, siteName: "Kushal Krishnappa", locale: "en_US", images: [{ url: "/opengraph-image", ...size, alt }] },
+  twitter: { card: "summary_large_image", title: "Writing — Kushal Krishnappa", description: DESCRIPTION, images: [{ url: "/opengraph-image", alt }] },
 };
 
 /** /blogs — every post from the blog manifest; each links out to the post. */
