@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { profile } from "@/data/profile";
 import { RESUME_HREF } from "@/app/components/tui/sections";
+import Dots from "@/app/components/tui/Dots";
 import "./Hero.css";
 
 const social = (name: string) => profile.socials.find((s) => s.name === name)!.url;
@@ -44,7 +45,7 @@ export default function Hero() {
         </nav>
         {/* print hides the buttons above; a printout still needs a way to reach him on page 1 */}
         <p className="hidden print:block">
-          kushalkrishnappa.com · {profile.email} · {social("LinkedIn").replace("https://", "")} · {social("GitHub").replace("https://", "")}
+          <Dots items={["kushalkrishnappa.com", profile.email, social("LinkedIn").replace("https://", ""), social("GitHub").replace("https://", "")]} />
         </p>
       </div>
 
