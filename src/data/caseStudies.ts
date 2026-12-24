@@ -34,14 +34,14 @@ export const caseStudies: CaseStudy[] = [
     title: "Fleet reconciliation",
     org: "Everpure (Pure Storage)",
     year: "2023–24",
-    metric: "5 h+ → ~10 min",
-    context: "testbed recovery across 9,000+ VMs",
+    metric: "5\u00a0h+ → ~10\u00a0min",
+    context: "testbed recovery across 9,000+\u00a0VMs",
     problem:
-      "2,000 OpenStack testbeds (9,000+ VMs). A failed testbed waited hours on a contractor, a Slack thread and a script that rebuilt 8 at a time.",
+      "2,000 OpenStack testbeds (9,000+\u00a0VMs). A failed testbed waited hours on a contractor, a Slack thread and a script that rebuilt 8 at a time.",
     built:
       "An event-driven reconciliation controller on Temporal: one workflow per testbed, a concurrency limit read live from Consul, and each failure routed to a snapshot restore or a full rebuild.",
     chose: "Act only on system-raised offlines. An engineer's deliberate offline looks identical to a failure, so the controller checks who set the state and never undoes it.",
-    result: "Recovery fell from 5+ hours to about 10 minutes; testbed availability rose above 95%.",
+    result: "Recovery fell from 5+\u00a0hours to about 10 minutes; testbed availability rose above 95%.",
     stack: ["Python", "Go", "Temporal", "RabbitMQ", "Consul", "OpenStack"],
     diagram: art`
  {testbed fails} ──► {inventory DB} ──► {RabbitMQ}  "offline" event
@@ -70,7 +70,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Rollout-safety gate",
     org: "Everpure (Pure Storage)",
     year: "2023–24",
-    metric: "3,000 machines",
+    metric: "3,000\u00a0machines",
     context: "in a pool, never all restarted at once",
     problem:
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
@@ -139,12 +139,12 @@ export const caseStudies: CaseStudy[] = [
     title: "AI Identities launch",
     org: "RoonCyber.AI",
     year: "2026",
-    metric: "3 weeks",
+    metric: "3\u00a0weeks",
     context: "from takeover to an on-schedule launch",
     problem:
-      "The engineer building AI Identities left 3 weeks before a board-requested launch, with the write paths and privilege analysis unfinished.",
+      "The engineer building AI Identities left 3\u00a0weeks before a board-requested launch, with the write paths and privilege analysis unfinished.",
     built:
-      "Took over the whole pipeline and shipped 13 PRs: Neo4j path queries computing effective IAM privileges, evidence-based dormancy from AWS last-used data, identity-to-workload links, read-after-write from the primary.",
+      "Took over the whole pipeline and shipped 13\u00a0PRs: Neo4j path queries computing effective IAM privileges, evidence-based dormancy from AWS last-used data, identity-to-workload links, read-after-write from the primary.",
     result: "Launched on the board's date; thanked by the CEO and the Director of Product.",
     stack: ["Go", "Neo4j", "Postgres", "AWS IAM"],
     diagram: art`
@@ -169,7 +169,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Multi-tenant API keys",
     org: "RoonCyber.AI",
     year: "2026",
-    metric: "5 min → seconds",
+    metric: "5\u00a0min → seconds",
     context: "for a revoked API key to stop working",
     problem:
       "An enterprise prospect needed programmatic API access to a multi-tenant platform, with no path from one tenant's key to another's data.",
@@ -200,13 +200,13 @@ export const caseStudies: CaseStudy[] = [
     org: "RoonCyber.AI",
     year: "2026",
     metric: "9 of 12",
-    context: "engineers adopted it; 25+ features, 4 months",
+    context: "engineers adopted it; 25+\u00a0features, 4\u00a0months",
     problem:
       "AI-written work drifted from its spec: requirements fell out between PRD, spec and plan, and a wrong spec surfaced in code review, days late.",
     built:
       "An 8-stage harness, co-built with our tech lead, that takes Claude from PRD to PR with a human approval gate after every stage. I designed the stage pipeline, the validators, and the implementation and ticketing stages. Drift and spec-fidelity validators feed one auto-revise loop; every dropped requirement needs a recorded decision.",
     chose: "Gate every stage, not just the final diff: engineers approve a short spec at each step, which is why they trusted it.",
-    result: "9 of 12 engineers shipped 25+ features through it in 4\u00a0months; a wrong spec is caught at a gate, not days later in review.",
+    result: "9 of 12\u00a0engineers shipped 25+\u00a0features through it in 4\u00a0months; a wrong spec is caught at a gate, not days later in review.",
     stack: ["Claude Code", "MCP", "Jira", "git worktrees"],
     diagram: art`
  {PRD}
@@ -264,7 +264,7 @@ export const sideProjects: SideProject[] = [
     name: "ebpf-http-scan",
     href: "https://github.com/kushalkrishnappa/ebpf-http-scan",
     stack: "go · ebpf",
-    blurb: "HTTP capture with cilium/ebpf: fentry/fexit on tcp_recvmsg into a 256 KiB ring buffer.",
+    blurb: "HTTP capture with cilium/ebpf: fentry/fexit on tcp_recvmsg into a 256\u00a0KiB ring buffer.",
     note: "in progress",
   },
   {

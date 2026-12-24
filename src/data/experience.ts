@@ -25,9 +25,9 @@ export const experience: Role[] = [
     period: "Jan – Aug 2026",
     stack: ["Go", "Postgres", "Neo4j", "AWS SQS", "React", "Claude Code"],
     bullets: [
-      { text: "Took over **AI Identities 3 weeks before a board-requested launch** and shipped it on schedule in 13 PRs, from Neo4j privilege queries to dormant-identity detection on AWS IAM." },
+      { text: "Took over **AI Identities 3\u00a0weeks before a board-requested launch** and shipped it on schedule in 13\u00a0PRs, from Neo4j privilege queries to dormant-identity detection on AWS IAM." },
       { text: "Built **real-time AI-security alerting**: zero duplicate or dropped alerts across tenants, critical risks flagged within 60\u00a0s." },
-      { text: "Co-built an **8-stage agentic dev harness** that takes a requirements doc to a pull request, with a human approval gate at each stage; 9 of 12 engineers shipped 25+ features with it in 4 months." },
+      { text: "Co-built an **8-stage agentic dev harness** that takes a requirements doc to a pull request, with a human approval gate at each stage; 9 of 12\u00a0engineers shipped 25+\u00a0features with it in 4\u00a0months." },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const experience: Role[] = [
     period: "Jan 2023 – Dec 2024",
     stack: ["Python", "Go", "Temporal", "OpenStack", "Consul", "Redis", "Packer"],
     bullets: [
-      { text: "Cut **testbed recovery from 5+ hours to ~10 min** across 2,000 testbeds and 9,000+ VMs with a self-healing reconciliation controller." },
+      { text: "Cut **testbed recovery from 5+\u00a0hours to ~10\u00a0min** across 2,000\u00a0testbeds and 9,000+\u00a0VMs with a self-healing reconciliation controller." },
       { text: "Designed the **rollout-safety gate** for fleet image deploys: a 3,000-machine pool restarts in bounded waves, never all at once." },
       { text: "Led the **postmortem of a 1,000+ agent retry storm**: load shedding, jittered backoff and a partner team's read-through cache cut peak DB reads ~7×." },
     ],
@@ -49,7 +49,7 @@ export const experience: Role[] = [
     period: "Aug – Dec 2022",
     stack: ["Java", "Spring Boot", "Azure Event Hubs", "PySpark", "Delta Lake"],
     bullets: [
-      { text: "Built a **multi-source telemetry ingestion service** on Azure Event Hubs feeding PySpark / Delta Lake across 90+ TB of over-the-air (OTA) update data." },
+      { text: "Built a **multi-source telemetry ingestion service** on Azure Event Hubs feeding PySpark / Delta Lake across 90+\u00a0TB of over-the-air (OTA) update data." },
       { text: "Traced the slowest OTA endpoints to an N+1 query and **cut p95 latency by 50%**." },
     ],
     previously: {
