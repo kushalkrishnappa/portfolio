@@ -21,6 +21,8 @@ export default function StatusBar() {
   const [theme, setThemeState] = useState<string>(DEFAULT_THEME);
 
   const [active, setActive] = useState<string>("");
+  // the t key changes the theme with focus elsewhere, so screen readers get told (WCAG 4.1.3)
+  const [said, setSaid] = useState("");
 
   useEffect(() => {
     // active = last pane whose top has passed 35% of the viewport; the page end always means the last pane
@@ -55,6 +57,7 @@ export default function StatusBar() {
         const next = THEMES[(THEMES.findIndex((t) => t.id === cur) + 1) % THEMES.length].id;
         setTheme(next);
         setThemeState(next);
+        setSaid(`theme: ${THEMES.find((t) => t.id === next)?.label}`);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -111,6 +114,7 @@ export default function StatusBar() {
         </label>
         <a href={RESUME_HREF} download="KushalKrishnappa.pdf" className="flex items-center accent font-bold"><span aria-hidden="true">[</span>résumé<span className="sr-only"> (PDF)</span><span aria-hidden="true">{"\u00a0↓]"}</span></a>
       </span>
+      <span role="status" className="sr-only">{said}</span>
     </header>
   );
 }
