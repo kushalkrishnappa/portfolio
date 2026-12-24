@@ -131,15 +131,18 @@ describe("profile — retired RA role", () => {
 });
 
 describe("binding content rules", () => {
-  const tuiDir = path.join(SRC, "app/components/tui");
-  const tuiFiles = shippedSources(tuiDir).filter((f) => f.endsWith(".tsx"));
+  const siteDir = path.join(SRC, "app/components/site");
+  const siteFiles = fs.existsSync(siteDir) ? shippedSources(siteDir).filter((f) => f.endsWith(".tsx")) : [];
+  const pageFiles = shippedSources(path.join(SRC, "app")).filter((f) => path.basename(f) === "page.tsx");
   const text = [
-    ...tuiFiles.map((f) => fs.readFileSync(f, "utf8")),
+    ...[...siteFiles, ...pageFiles].map((f) => fs.readFileSync(f, "utf8")),
+    // canvas copy; quoted hex colours are dropped, or "#14213d" reads as a PR number
+    ...["lib/plates.ts", "lib/fleetGame.ts"].map((f) => fs.readFileSync(path.join(SRC, f), "utf8").replace(/"#[0-9a-f]{6}"/gi, "")),
     collectStrings({ profile, experience, caseStudies, education, certifications, publications, skillGroups }, []).join("\n"),
   ].join("\n");
 
-  it("scans the TUI components", () => {
-    expect(tuiFiles.length).toBeGreaterThan(0);
+  it("scans the site components", () => {
+    expect(siteFiles.length).toBeGreaterThan(0);
   });
 
   it("credits authorship the defensible way (floor)", () => {
@@ -158,7 +161,7 @@ describe("binding content rules", () => {
     expect(text).not.toMatch(/Research Assistant|Auth Server/);
   });
 
-  it("keeps private ids out of the TUI copy", () => {
+  it("keeps private ids out of the site copy", () => {
     expect(PRIVATE_DENYLIST.test(text)).toBe(false);
   });
 });

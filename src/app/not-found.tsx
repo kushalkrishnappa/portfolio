@@ -3,18 +3,14 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Not found" };
 
-/** 404 — a shell error, in the site's TUI. */
+/** 404 in the blueprint look. */
 export default function NotFound() {
   return (
-    <main id="main" className="mx-auto grid min-h-dvh max-w-[80ch] place-items-center p-[1ch]">
-      <section box-="round" className="pane w-full">
-        <h1 className="pane-title"><span className="k">[404]</span> not found</h1>
-        <p><span className="accent">$</span> cd <span className="hi">this-page</span></p>
-        <p className="dim">cd: no such file or directory:{"\u00a0"}this-page</p>
-        <p className="mt-[1lh]">
-          <Link href="/" className="accent pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">cd ~</Link> <span className="dim">— back to the portfolio</span>
-        </p>
-      </section>
+    <main id="main" className="wrap" style={{ display: "grid", minHeight: "100dvh", alignContent: "center", justifyItems: "start" }}>
+      <p className="label">Error 404</p>
+      <h1>Page not found</h1>
+      <p style={{ marginBottom: 26 }}>There is nothing at this address.</p>
+      <Link href="/" className="btn red">Back to the portfolio</Link>
     </main>
   );
 }
