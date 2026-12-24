@@ -46,7 +46,7 @@ export default function ContactForm() {
   const field = "w-full min-w-0 h-auto px-[1ch] py-[.25lh] border border-[var(--dim)] user-invalid:border-[var(--warn)] focus:border-[var(--accent)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent)]";
   return (
     <form method="post" action="/api/contact" onSubmit={onSubmit} aria-labelledby={`${uid}-cap`} className="flex flex-col gap-[1lh]">
-      <h3 id={`${uid}-cap`} className="dim"># send a message</h3>
+      <h3 id={`${uid}-cap`} className="dim"><span aria-hidden="true"># </span>send a message</h3>
       <div className="grid gap-[1lh] sm:grid-cols-2 sm:gap-x-[2ch]">
         <label className="flex flex-col">
           <span><span className="hi">name</span><span className="dim">:</span></span>

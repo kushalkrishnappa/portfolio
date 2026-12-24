@@ -24,7 +24,7 @@ export default async function BlogIndex() {
     <div className="flex min-h-dvh flex-col">
       <StatusBar />
       <main id="main" className="mx-auto flex w-full max-w-[120ch] flex-1 flex-col gap-[1lh] px-[1ch] py-[2lh]">
-        <h1 className="sr-only">{DESCRIPTION}</h1>
+        <h1 className="sr-only">Writing by Kushal Krishnappa</h1>
         <Pane id="writing" title={`writing · ${posts.length} post${posts.length === 1 ? "" : "s"}`}>
           <Writing posts={posts} />
           <p className="mt-[1lh]"><Link href="/" className="accent pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">cd ~</Link> <span className="dim">— back to the portfolio</span></p>

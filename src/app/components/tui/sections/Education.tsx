@@ -33,7 +33,7 @@ export default function Education() {
 
       <div className="flex flex-col gap-[1lh]">
         <section aria-labelledby="certs-h">
-          <h3 id="certs-h" className="dim"># certifications</h3>
+          <h3 id="certs-h" className="dim"><span aria-hidden="true"># </span>certifications</h3>
           <ul marker-="tree">
             {certifications.filter((c) => c.featured).map((c) => (
               <li key={c.name}>
@@ -45,7 +45,7 @@ export default function Education() {
         </section>
 
         <section aria-labelledby="pubs-h">
-          <h3 id="pubs-h" className="dim"># publication</h3>
+          <h3 id="pubs-h" className="dim"><span aria-hidden="true"># </span>publication</h3>
           <p>
             <a href={paper.url} {...ext} className="hi">{paper.title}<Ext /></a>
             <br />
