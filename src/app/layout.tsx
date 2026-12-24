@@ -81,8 +81,8 @@ export const metadata: Metadata = {
   },
 };
 
-// Theme gate: apply the saved WebTUI theme before first paint (no flash).
-const themeGate = `(function(){try{var t=localStorage.getItem("theme");if(${JSON.stringify(THEMES.map((t) => t.id))}.indexOf(t)>-1)document.documentElement.setAttribute("data-webtui-theme",t);}catch(e){}})();`;
+// Theme gate: apply the saved WebTUI theme (and a saved keys-off, see KeysToggle) before first paint (no flash).
+const themeGate = `(function(){try{var t=localStorage.getItem("theme");if(${JSON.stringify(THEMES.map((t) => t.id))}.indexOf(t)>-1)document.documentElement.setAttribute("data-webtui-theme",t);if(localStorage.getItem("keys")==="off")document.documentElement.setAttribute("data-keys","off");}catch(e){}})();`;
 
 // JSON-LD Person structured data — sameAs points at the socials in profile.ts.
 const personJsonLd = {
