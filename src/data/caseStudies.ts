@@ -271,7 +271,7 @@ export const sideProjects: SideProject[] = [
     name: "context-compaction-bench",
     href: "https://github.com/kushalkrishnappa/context-compaction-bench",
     stack: "python · vllm",
-    blurb: "LLM-agent benchmark: across 4,810 episodes on GH200 GPUs, context compaction cut accuracy from 68% to 59–63%; traced the drop to skipped writes.",
+    blurb: "LLM-agent benchmark: across 4,810\u00a0episodes on GH200 GPUs, context compaction cut accuracy from 68% to 59–63%; traced the drop to skipped writes.",
     note: "team project",
   },
 ];
