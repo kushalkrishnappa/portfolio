@@ -89,13 +89,13 @@ export default function StatusBar() {
         {SECTIONS.map((s, i) => (
           <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
             className="pointer-coarse:py-[10.75px] no-underline hover:text-[var(--foreground0)] text-[var(--foreground1)] aria-[current=true]:text-[var(--foreground0)] aria-[current=true]:font-bold aria-[current=true]:underline underline-offset-4">
-            <span className="dim">{i + 1}</span> {s.label}
+            <span className="dim">{i + 1}</span>{` ${s.label}`}
           </Link>
         ))}
       </nav>
       <span className="ml-auto flex min-w-0 items-center pointer-coarse:items-stretch gap-x-[1ch] md:gap-x-[2ch]">
         <label className="relative flex min-w-0 items-center gap-x-[1ch] max-sm:has-[:focus-visible]:outline max-sm:has-[:focus-visible]:outline-[var(--accent)]">
-          <span className="dim hidden sm:inline">theme <kbd className="pointer-coarse:hidden">t</kbd></span>
+          <span aria-hidden="true" className="dim hidden sm:inline">theme <kbd className="pointer-coarse:hidden">t</kbd></span>
           {/* phones: the name would clip, so a swatch of the theme's own colours stands in; the select sits invisibly on top */}
           <span aria-hidden="true" className="sm:hidden"><span className="accent">█</span><span className="text-[var(--ok)]">█</span><span className="text-[var(--warn)]">█</span></span>
           <select
