@@ -1,14 +1,16 @@
 import type { ReactNode } from "react";
 import Dots from "../Dots";
 import { experience, type Bullet as B } from "@/data/experience";
+import { caseStudies } from "@/data/caseStudies";
 
 /** `**key phrase**` → bright bold; the rest stays a step dimmer. */
-function Bullet({ text }: B) {
+function Bullet({ text, case: c }: B) {
   return (
     <li className="text-[var(--foreground1)]">
       {text.split("**").map((part, i) =>
         i % 2 ? <strong key={i} className="hi">{part}</strong> : part,
       )}
+      {c && <>{" "}<a href={`#case-${c}`} aria-label={`case study: ${caseStudies.find((x) => x.id === c)?.title}`} className="dim whitespace-nowrap pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">→ case</a></>}
     </li>
   );
 }

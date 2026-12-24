@@ -163,6 +163,13 @@ describe("binding content rules", () => {
   });
 });
 
+describe("experience → case links", () => {
+  it("points every bullet's case at a real case study", () => {
+    const ids = new Set(caseStudies.map((c) => c.id));
+    for (const r of experience) for (const b of r.bullets) if (b.case) expect(ids).toContain(b.case);
+  });
+});
+
 describe("education, publications, certifications", () => {
   it("counts every skill once", () => {
     const skills = skillGroups.flatMap((g) => g.skills);
