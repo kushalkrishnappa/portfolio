@@ -31,6 +31,11 @@ h1 span{display:block}
 .ctas{display:flex;flex-wrap:wrap;gap:14px}
 figure.hplate{border-left:2px solid var(--ink);display:flex;flex-direction:column;min-width:0}
 #game{flex:1;min-height:540px}
+#game{position:relative;overflow:hidden;background:var(--paper);cursor:pointer;outline:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#game.play{touch-action:manipulation}
+#game:focus-visible{box-shadow:inset 0 0 0 3px var(--red)}
+/* absolute, so the DPR-scaled backing store never feeds back into the box size */
+#game canvas{position:absolute;inset:0;width:100%;height:100%}
 .tblock{display:grid;grid-template-columns:1.3fr 1.1fr .8fr 1.4fr 1.8fr;border-top:2px solid var(--ink)}
 .tblock div{padding:10px 14px;border-right:1px solid var(--ink)}.tblock div:last-child{border:0}
 .tblock dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--soft)}
