@@ -11,7 +11,7 @@ export type ParseResult =
   | { ok: false; error: string }
   | { ok: false; spam: true };
 
-const LIMITS = { name: 100, email: 254, message: 5000 } as const;
+export const LIMITS = { name: 100, email: 254, message: 5000 } as const; // the form sets these as maxLength too
 // One @, no whitespace (so no CR/LF can reach the Reply-To header), a dot in the domain.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

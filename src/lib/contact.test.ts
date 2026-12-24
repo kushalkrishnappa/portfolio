@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapeHtml, parseContact } from "./contact";
+import { escapeHtml, LIMITS, parseContact } from "./contact";
 
 const good = { name: "Ada", email: "ada@example.com", message: "Hi" };
 
@@ -18,6 +18,10 @@ describe("parseContact", () => {
   });
   it("caps lengths", () => {
     expect(parseContact({ ...good, message: "x".repeat(5001) })).toMatchObject({ ok: false, error: "Message is too long." });
+  });
+  it("accepts input exactly at the limits the form's maxLength allows", () => {
+    const email = "a".repeat(LIMITS.email - "@example.com".length) + "@example.com";
+    expect(parseContact({ name: "x".repeat(LIMITS.name), email, message: "x".repeat(LIMITS.message) })).toMatchObject({ ok: true });
   });
   it("collapses line breaks in the name (it goes into the Subject)", () => {
     expect(parseContact({ ...good, name: "A\r\nBcc: x" })).toMatchObject({ ok: true, data: { name: "A Bcc: x" } });

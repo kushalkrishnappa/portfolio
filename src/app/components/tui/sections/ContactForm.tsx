@@ -1,6 +1,7 @@
 "use client";
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 import { profile } from "@/data/profile";
+import { LIMITS } from "@/lib/contact";
 
 // `website` is a honeypot: hidden from people, filled by bots, checked by the API.
 const EMPTY = { name: "", email: "", message: "", website: "" };
@@ -50,16 +51,16 @@ export default function ContactForm() {
       <div className="grid gap-[1lh] sm:grid-cols-2 sm:gap-x-[2ch]">
         <label className="flex flex-col">
           <span><span className="hi">name</span><span className="dim">:</span></span>
-          <input type="text" name="name" autoComplete="name" required value={form.name} onChange={onChange} disabled={sending} className={field} />
+          <input type="text" name="name" autoComplete="name" required maxLength={LIMITS.name} value={form.name} onChange={onChange} disabled={sending} className={field} />
         </label>
         <label className="flex flex-col">
           <span><span className="hi">email</span><span className="dim">:</span></span>
-          <input type="email" name="email" autoComplete="email" required value={form.email} onChange={onChange} disabled={sending} className={field} />
+          <input type="email" name="email" autoComplete="email" required maxLength={LIMITS.email} value={form.email} onChange={onChange} disabled={sending} className={field} />
         </label>
       </div>
       <label className="flex flex-col">
         <span><span className="hi">message</span><span className="dim">:</span></span>
-        <textarea name="message" rows={4} required value={form.message} onChange={onChange} disabled={sending} className={field} />
+        <textarea name="message" rows={4} required maxLength={LIMITS.message} value={form.message} onChange={onChange} disabled={sending} className={field} />
       </label>
       {/* Honeypot: off-screen and skipped by keyboard and screen readers; bots fill it. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
