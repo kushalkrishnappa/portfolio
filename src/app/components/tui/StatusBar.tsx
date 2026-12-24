@@ -66,7 +66,7 @@ export default function StatusBar() {
   const here = at >= 0 ? `${at + 1}:${SECTIONS[at].label}` : "jump";
   return (
     <header className="sticky top-0 z-50 flex items-center pointer-coarse:min-h-[44px] pointer-coarse:items-stretch whitespace-nowrap gap-x-[1ch] sm:gap-x-[2ch] bg-[var(--background1)] px-[1ch]">
-      <Link href="/#about" className="flex items-center font-bold no-underline">
+      <Link href="/#about" className="flex items-center font-bold no-underline pointer-coarse:-mx-[9px] pointer-coarse:px-[9px]">
         <span className="accent"><span className="md:hidden">kk</span><span className="max-md:hidden">kushal</span></span><span className="dim">@</span><span className="max-md:hidden">krishnappa</span>
       </Link>
       {/* same landmark as the link list below, which replaces it from 69rem; gaps copied from the header so ▾ sits where it did */}

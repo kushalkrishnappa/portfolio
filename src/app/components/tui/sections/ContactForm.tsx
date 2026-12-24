@@ -43,7 +43,7 @@ export default function ContactForm() {
   const onChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
-  const field = "w-full min-w-0 h-auto px-[1ch] py-[.25lh] border border-[var(--dim)] user-invalid:border-[var(--warn)] focus:border-[var(--accent)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent)]";
+  const field = "w-full min-w-0 h-auto px-[1ch] py-[.25lh] pointer-coarse:py-[9px] border border-[var(--dim)] user-invalid:border-[var(--warn)] focus:border-[var(--accent)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent)]";
   return (
     <form method="post" action="/api/contact" onSubmit={onSubmit} aria-labelledby={`${uid}-cap`} className="flex flex-col gap-[1lh]">
       <h3 id={`${uid}-cap`} className="dim"><span aria-hidden="true"># </span>send a message</h3>

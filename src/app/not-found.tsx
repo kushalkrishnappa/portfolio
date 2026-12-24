@@ -12,7 +12,7 @@ export default function NotFound() {
         <p><span className="accent">$</span> cd <span className="hi">this-page</span></p>
         <p className="dim">cd: no such file or directory:{"\u00a0"}this-page</p>
         <p className="mt-[1lh]">
-          <Link href="/" className="accent pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">cd ~</Link> <span className="dim">— back to the portfolio</span>
+          <Link href="/" className="no-underline pointer-coarse:py-[12px] pointer-coarse:-my-[12px]"><span aria-hidden="true"><span className="accent underline decoration-[var(--foreground2)] underline-offset-[3px]">cd ~</span> <span className="dim">— </span></span><span className="dim">back to the portfolio</span></Link>
         </p>
       </section>
     </main>

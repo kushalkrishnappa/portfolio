@@ -28,7 +28,7 @@ export default async function BlogIndex() {
         <h1 className="sr-only">Writing by Kushal Krishnappa</h1>
         <Pane id="writing" title={`writing · ${posts.length} post${posts.length === 1 ? "" : "s"}`}>
           <Writing posts={posts} />
-          <p className="mt-[1lh]"><Link href="/" className="accent pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">cd ~</Link> <span className="dim">— back to the portfolio</span></p>
+          <p className="mt-[1lh]"><Link href="/" className="no-underline pointer-coarse:py-[12px] pointer-coarse:-my-[12px]"><span aria-hidden="true"><span className="accent underline decoration-[var(--foreground2)] underline-offset-[3px]">cd ~</span> <span className="dim">— </span></span><span className="dim">back to the portfolio</span></Link></p>
         </Pane>
       </main>
       <Footer />
