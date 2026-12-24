@@ -40,7 +40,7 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
         <span className="block pl-[5ch]"><strong className="accent">{c.metric}</strong> <span className="dim">{c.context}</span></span>
       </summary>
       <h3 id={`case-${c.id}-h`} className="hi cs-head">{c.title}</h3>
-      <p className="dim">{c.org} · {c.year}</p>
+      <p className="dim"><Dots items={[c.org, c.year]} /></p>
       <dl className="cs-psr mt-[1lh]">
         <dt>problem</dt><dd>{c.problem}</dd>
         <dt>built</dt><dd>{c.built}</dd>
