@@ -46,7 +46,7 @@ export default function StatusBar() {
     syncChrome();
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
-      if (e.metaKey || e.ctrlKey || e.altKey || el.closest("input:not([type=radio]), textarea, select, [contenteditable]")) return;
+      if (document.documentElement.dataset.keys === "off" || e.metaKey || e.ctrlKey || e.altKey || el.closest("input:not([type=radio]), textarea, select, [contenteditable]")) return;
       const i = Number(e.key) - 1;
       if (i >= 0 && i < SECTIONS.length) {
         location.href = `/#${SECTIONS[i].id}`; // sets the hash: back button, shareable URL, :target pane highlight

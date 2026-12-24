@@ -14,7 +14,7 @@ A single page styled like a terminal UI: panes with titles cut into their border
 
 ## Things worth a look
 
-- **Keyboard:** `1`–`7` jump between sections, `t` cycles the theme, `↑` `↓` move through the case studies.
+- **Keyboard:** `1`–`7` jump between sections, `t` cycles the theme, `↑` `↓` move through the case studies. The single-key shortcuts can be switched off from the footer (`keys: on`), so speech input can't fire them by accident.
 - **Motion that respects people:** section titles and diagrams draw in on scroll via CSS scroll timelines; nothing animates under `prefers-reduced-motion`, and browsers without scroll timelines get static content.
 - **Accessibility:** decorative terminal glyphs are hidden from screen readers, touch targets are at least 44px on phones, and high-contrast (forced colours) mode keeps every control and chart visible.
 - **Print:** a print stylesheet turns the page into a clean document, with contact details and headline numbers on page 1.
