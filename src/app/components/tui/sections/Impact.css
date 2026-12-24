@@ -12,4 +12,9 @@
     }
   }
   @keyframes bar-fill { from { clip-path: inset(0 100% 0 0); } }
+  /* forced colours drop gradient backgrounds; keep the bars, drawn in the visitor's own system colours */
+  @media (forced-colors: active) {
+    .impact-bar { forced-color-adjust: none; background: repeating-linear-gradient(to right, GrayText 0 calc(1ch - 2px), transparent calc(1ch - 2px) 1ch); }
+    .impact-bar-after { background: repeating-linear-gradient(to right, Highlight 0 calc(1ch - 2px), transparent calc(1ch - 2px) 1ch); }
+  }
 }
