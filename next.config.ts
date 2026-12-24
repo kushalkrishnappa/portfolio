@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
     return [
       // The listing moved from /blog to /blogs; keep old links working.
       { source: "/blog", destination: "/blogs", permanent: true },
+      { source: "/blog/:slug*", destination: "/blogs", permanent: true },
+      // pre-2026-12 pages, now sections of the home page; old résumé/LinkedIn links still point here
+      { source: "/experience", destination: "/#work", permanent: true },
+      { source: "/projects", destination: "/#projects", permanent: true },
     ];
   },
 };
