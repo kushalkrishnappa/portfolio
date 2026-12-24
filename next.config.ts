@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
       // pre-2026-12 pages, now sections of the home page; old résumé/LinkedIn links still point here
       { source: "/experience", destination: "/#work", permanent: true },
       { source: "/projects", destination: "/#projects", permanent: true },
+      // tools that skip the <link rel=icon> tags (bookmarks, feed readers, logs) still ask for /favicon.ico
+      { source: "/favicon.ico", destination: "/kk.ico", permanent: true },
     ];
   },
 };
