@@ -23,7 +23,7 @@ export default function Contact() {
         <p>Building fleets, pipelines or <span className="whitespace-nowrap">multi-tenant</span> services that have to stay up? Let&apos;s talk.</p>
         <ul marker-="tree" aria-label="Direct links">
           {LINKS.map((l) => (
-            <li key={l.k} className="pointer-coarse:not-last:pb-[.5lh]">{/* touch: rows ≥24px apart, padding keeps the tree line unbroken */}
+            <li key={l.k} className="not-last:pb-[2px] pointer-coarse:not-last:pb-[.5lh]">{/* rows 24px+ apart (WCAG 2.5.8), more on touch; padding keeps the tree line unbroken */}
               <span className="dim inline-block w-[6ch]">{l.k}</span>
               <a href={l.href} className="hi inline-block max-w-[calc(100%-6ch)] align-top break-words pointer-coarse:py-[5px] pointer-coarse:-my-[5px]" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {/* break before @ and after /, never mid-word */}
