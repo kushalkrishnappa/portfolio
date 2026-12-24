@@ -15,7 +15,7 @@ export default function Footer() {
       <span className="flex flex-wrap gap-x-[1ch] ml-auto">
         <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer" className="max-lg:hidden">built with WebTUI</a>
         {sep}
-        <span className="dim">© 2026 {profile.name}</span>
+        <span className="dim">© {new Date().getFullYear()} {profile.name}</span>{/* build year: the next deploy after New Year rolls it */}
       </span>
     </footer>
   );
