@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
       { source: "/projects", destination: "/#projects", permanent: true },
       // tools that skip the <link rel=icon> tags (bookmarks, feed readers, logs) still ask for /favicon.ico
       { source: "/favicon.ico", destination: "/kk.ico", permanent: true },
+      // the URLs people type by hand; temporary, so the PDF can move without stale browser caches
+      { source: "/:p(resume|resume\\.pdf|cv|cv\\.pdf)", destination: "/files/KushalKrishnappa.pdf", permanent: false },
     ];
   },
 };
