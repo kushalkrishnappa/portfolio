@@ -60,8 +60,11 @@ with mutation tests, real-role RLS tests, and property-based tests).
   TypeScript**. Content is data-driven under `src/data/*`. Contact form posts to
   `src/app/api/contact/route.ts` using SMTP credentials from env vars. Blog list
   is fetched from a `BLOG_MANIFEST_URL`. Must stay deployable on the current host.
-- Sections currently rendered: whoami (hero/about), impact metrics, experience,
-  projects, writing, skills, education, publications, certifications, contact.
+- Sections currently rendered on the home page, in order: header with Pause
+  motion; hero (name, role, lede, CTAs, a fleet reconciler game labelled as a
+  simulation) with the facts strip; impact figures; Selected work carousel
+  (6 cases); Experience; Skills; Education (2 certifications, publication); Also
+  built; Contact (email + copy, real form); footer.
 - **Private material that must never be published** (from the goldmine): internal
   Jira keys, PR numbers, internal table/route/tenant names, colleague names,
   anything from internal PRDs. These may inform wording but never appear verbatim.

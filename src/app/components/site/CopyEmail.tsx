@@ -7,16 +7,17 @@ export default function CopyEmail() {
   const [copied, setCopied] = useState("");
 
   const copy = async () => {
+    setCopied(""); // emptied first, so a repeat copy is announced again
     // a pending clipboard permission prompt can leave writeText unsettled forever: fall back after 1 s
     try {
       await Promise.race([
         navigator.clipboard.writeText(profile.email),
         new Promise((_, reject) => setTimeout(reject, 1000)),
       ]);
-      setCopied("Copied");
+      setTimeout(() => setCopied("Copied"));
     } catch {
       if (link.current) getSelection()?.selectAllChildren(link.current);
-      setCopied("Selected: press Ctrl/Cmd+C");
+      setTimeout(() => setCopied("Selected: press Ctrl/Cmd+C"));
     }
   };
 

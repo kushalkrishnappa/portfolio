@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useMotion } from "./motion";
 
 export default function Header() {
-  const { paused, reduce, toggle } = useMotion();
+  const { paused, toggle } = useMotion();
   const label = paused ? "Play motion" : "Pause motion";
   // section anchors live on the home page; elsewhere they lead back to it, and nothing moves to pause
   const home = usePathname() === "/", at = home ? "" : "/";
@@ -20,7 +20,7 @@ export default function Header() {
         <a href={`${at}#contact`}>Contact</a>
         <a href="/files/KushalKrishnappa.pdf" download="KushalKrishnappa.pdf"><b>Résumé ↓</b></a>
         <a className="cta" href={`mailto:${profile.email}`}>Email me</a>
-        <button id="pause" type="button" aria-label={label} onClick={toggle} hidden={reduce || !home}>
+        <button id="pause" type="button" aria-label={label} onClick={toggle} hidden={!home}>
           <span className="ic" aria-hidden="true">{paused ? "▶" : "❚❚"}</span>
           <span className="tx">{label}</span>
         </button>

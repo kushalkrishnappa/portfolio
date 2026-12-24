@@ -16,6 +16,7 @@ export default function ContactForm() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     setSending(true);
     setStatus({ type: null, message: "" });
     try {
@@ -44,15 +45,15 @@ export default function ContactForm() {
 
   return (
     <form method="post" action="/api/contact" onSubmit={onSubmit}>
-      <label>Name <input name="name" autoComplete="name" required value={form.name} onChange={onChange} disabled={sending} /></label>
-      <label>Email <input type="email" name="email" autoComplete="email" required value={form.email} onChange={onChange} disabled={sending} /></label>
-      <label>Message <textarea name="message" rows={4} required value={form.message} onChange={onChange} disabled={sending} /></label>
+      <label>Name <input name="name" autoComplete="name" required value={form.name} onChange={onChange} readOnly={sending} /></label>
+      <label>Email <input type="email" name="email" autoComplete="email" required value={form.email} onChange={onChange} readOnly={sending} /></label>
+      <label>Message <textarea name="message" rows={4} required value={form.message} onChange={onChange} readOnly={sending} /></label>
       {/* Honeypot: hidden and skipped by keyboard and screen readers; bots fill it. */}
       <div className="sr" aria-hidden="true">
         <label>website <input name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={onChange} /></label>
       </div>
       <div>
-        <button className="btn" disabled={sending}>{sending ? "Sending…" : "Send"}</button>{" "}
+        <button className="btn" aria-disabled={sending}>{sending ? "Sending…" : "Send"}</button>{" "}
         <output className="mono" aria-live="polite">
           {status.message}
           {/* the draft carries what they typed, so a failed send costs no retyping */}

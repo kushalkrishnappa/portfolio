@@ -172,20 +172,26 @@ export function playPlate(canvas: HTMLCanvasElement, id: string, still: () => bo
   // --mono names whatever the site actually loaded for IBM Plex Mono
   const mono = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || '"IBM Plex Mono", ui-monospace, monospace';
   const ctx = canvas.getContext("2d")!, k = kit(ctx, mono);
-  let raf = 0, on = false, last = 0, T = 3.1;
+  let raf = 0, on = false, last = 0, T = 3.1, drawn = false, was: boolean | undefined;
   const render = () => {
     const w = canvas.clientWidth, s = (w / W) * Math.min(2, devicePixelRatio || 1);
     if (!w) return;
     if (canvas.width !== Math.round(W * s)) { canvas.width = Math.round(W * s); canvas.height = Math.round(H * s); }
     ctx.setTransform(s, 0, 0, s, 0, 0); ctx.clearRect(0, 0, W, H);
     PLATES[id](k, T);
+    drawn = true;
   };
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (now - last < 32) return;
     T += last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; render();
   };
-  const run = () => { cancelAnimationFrame(raf); last = 0; if (on && !still()) raf = requestAnimationFrame(loop); else render(); };
+  const run = () => {
+    const animating = on && !still();
+    if (animating === was && drawn) return; // resizes redraw through the ResizeObserver
+    was = animating; cancelAnimationFrame(raf); last = 0;
+    if (animating) raf = requestAnimationFrame(loop); else render();
+  };
   const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; run(); }, { rootMargin: "100px" });
   io.observe(canvas);
   const ro = new ResizeObserver(render);

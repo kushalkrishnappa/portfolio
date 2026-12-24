@@ -122,13 +122,14 @@ footer p{border-top:2px solid var(--ink);margin-top:56px;padding:18px 0 40px;fon
  .grid3{grid-template-columns:1fr}.rev{grid-template-columns:1fr;gap:10px}
 }
 @media (max-width:600px){
- nav{gap:14px;font-size:13px;padding-block:6px}nav .home,nav a[href^="#"]{display:none}
+ nav{gap:14px;font-size:13px;padding-block:6px}nav .home,nav a[href*="#"]{display:none}
  #pause{width:44px;height:44px;padding:0;flex:none}#pause .ic{display:inline}#pause .tx{display:none}
  .big .num{white-space:normal}.fig{padding:16px 14px}
  .hero>div:first-child{padding:22px 18px 28px}h1{font-size:13.4vw}
  .cf{--w:82vw;--lap:7vw}.cf-nav{flex-wrap:nowrap;justify-content:space-between}.cf-nav button{min-width:44px;min-height:44px}.cf-nav .t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.strip{margin:0 -20px;padding-inline:9vw}.depth{padding:16px}#contact{padding:22px 16px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){#pause,.pp{display:none}}
 /* Print / save-as-PDF (hiring committees do): no screen-only chrome, every case in a vertical list.
    !important beats the inline tilt the carousel script sets. */
 @media print{
