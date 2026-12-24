@@ -15,6 +15,7 @@ const SITE_URL = "https://kushalkrishnappa.com";
 export default function EmbedSignature() {
   return (
     <main id="main" className="grid h-dvh place-items-center overflow-hidden p-[1ch]">
+      <h1 className="sr-only">{profile.name}</h1>
       <a
         href={SITE_URL}
         target="_blank"
