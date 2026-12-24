@@ -10,8 +10,8 @@ export default function Footer() {
     <footer className="flex flex-wrap items-center gap-x-[1ch] bg-[var(--background1)] pr-[1ch] text-[var(--foreground1)]">
       <span is-="badge" className="[--badge-color:var(--accent)] [--badge-text:var(--background0)] font-bold">NORMAL</span>
       <span className="text-[var(--foreground0)] max-lg:hidden">kushalkrishnappa.com</span>
-      {sep}
-      <span className="dim max-sm:hidden"><kbd>1</kbd>–<kbd>{SECTIONS.length}</kbd> jump · <kbd>t</kbd> theme</span>
+      <span className="dim max-lg:hidden pointer-coarse:hidden" aria-hidden="true">│</span>{/* divides the key hints, hidden on touch */}
+      <span className="dim max-sm:hidden pointer-coarse:hidden"><kbd>1</kbd>–<kbd>{SECTIONS.length}</kbd> jump · <kbd>t</kbd> theme</span>
       <span className="flex flex-wrap gap-x-[1ch] ml-auto">
         <a href="https://webtui.ironclad.sh" target="_blank" rel="noopener noreferrer" className="max-lg:hidden">built with WebTUI</a>
         {sep}

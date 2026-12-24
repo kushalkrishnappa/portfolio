@@ -90,7 +90,7 @@ export default function StatusBar() {
       </nav>
       <span className="ml-auto flex min-w-0 items-center pointer-coarse:items-stretch gap-x-[1ch] md:gap-x-[2ch]">
         <label className="relative flex min-w-0 items-center gap-x-[1ch] max-sm:has-[:focus-visible]:outline max-sm:has-[:focus-visible]:outline-[var(--accent)]">
-          <span className="dim hidden sm:inline">theme <kbd>t</kbd></span>
+          <span className="dim hidden sm:inline">theme <kbd className="pointer-coarse:hidden">t</kbd></span>
           {/* phones: the name would clip, so a swatch of the theme's own colours stands in; the select sits invisibly on top */}
           <span aria-hidden="true" className="sm:hidden"><span className="accent">█</span><span className="text-[var(--ok)]">█</span><span className="text-[var(--warn)]">█</span></span>
           <select

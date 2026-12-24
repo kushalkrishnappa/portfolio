@@ -72,7 +72,7 @@ export default function CaseStudies() {
   return (
     <>
       <p className="cs-hint dim mb-[1lh]">
-        {caseStudies.length} systems · <span className="lg:hidden">tap one to open</span><span className="max-lg:hidden">pick one <span aria-hidden="true">(click or ↑ ↓)</span></span>
+        {caseStudies.length} systems · <span className="lg:hidden">tap one to open</span><span className="max-lg:hidden">pick one <span aria-hidden="true" className="pointer-coarse:hidden">(click or ↑ ↓)</span></span>
       </p>
       <CaseHash />
       <fieldset className="cs">
