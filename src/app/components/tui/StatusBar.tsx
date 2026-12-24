@@ -70,7 +70,7 @@ export default function StatusBar() {
       <select
         aria-label="Jump to section"
         value=""
-        onChange={(e) => { if (e.target.value) { window.location.hash = e.target.value; e.target.value = ""; } }}
+        onChange={(e) => { if (e.target.value) { location.href = `/#${e.target.value}`; e.target.value = ""; } }} // "/#…", not just the hash, so it works from /blogs too
         // width in ch, not field-sizing (Safari < 26 sizes a select to its widest option); +2ch for the ▾ padding
         style={{ width: `${here.length + 2}ch` }}
         className="min-[69rem]:hidden pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
