@@ -115,9 +115,11 @@
      and the row sits 3ch left inside a clipping box, so each line's first dot is cut off */
   .dots { display: block; overflow-x: clip; } /* x only: links keep their taller touch area */
   .dots > span { display: flex; flex-wrap: wrap; margin-left: -3ch; }
-  .dots > span > span { white-space: nowrap; }
+  /* items keep their natural width (flex sizes them to max-content); one too long for the line
+     wraps inside itself, under its own text: the dot hangs in the padding, which the -3ch hides at line starts */
+  .dots > span > span { padding-left: 3ch; }
   .dots a:focus-visible { outline-offset: -1px; } /* the clipping box would cut a ring drawn outside */
-  .dots > span > span::before { content: "·"; content: "·" / ""; display: inline-block; width: 3ch; text-align: center; color: var(--dim); font-weight: 400; }
+  .dots > span > span::before { content: "·"; content: "·" / ""; display: inline-block; width: 3ch; margin-left: -3ch; text-align: center; color: var(--dim); font-weight: 400; }
   p, li, dd { text-wrap: pretty; }
   h1, h2, h3, h4, summary { text-wrap: balance; }
 
