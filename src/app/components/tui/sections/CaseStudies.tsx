@@ -48,7 +48,7 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
         <dt>result</dt>
         <dd>
           <span className="hi">{c.result}</span>
-          {c.link && <> <a className={link} href={c.link.href} {...ext}>{c.link.label}{"\u00a0↗"}</a></>}
+          {c.link && <> <a className={link} href={c.link.href} {...ext}>{c.link.label}<span aria-hidden="true">{"\u00a0↗"}</span></a></>}
         </dd>
       </dl>
       <p className="mt-[1lh] flex flex-wrap gap-x-[1ch] gap-y-[.5lh]">
@@ -100,7 +100,7 @@ export default function CaseStudies() {
               <span className="dim"><Dots items={[
                 p.href ? <a key="n" className={link} href={p.href} {...ext}>{p.name}/<span aria-hidden="true">{"\u00a0↗"}</span></a> : <span key="n" className="hi">{p.name}/</span>,
                 ...(p.note?.split(" · ") ?? []),
-                ...(p.writeup ? [<a key="w" className={link} href={p.writeup} {...ext}>write-up{"\u00a0↗"}</a>] : []),
+                ...(p.writeup ? [<a key="w" className={link} href={p.writeup} {...ext}>write-up<span aria-hidden="true">{"\u00a0↗"}</span></a>] : []),
               ]} /></span>
               <span className="block text-[var(--foreground1)]">{p.blurb}</span>
             </span>
