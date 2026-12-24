@@ -32,7 +32,7 @@
   html { font-size: .9375rem; } /* 15px at the browser default; rem so a larger default text size scales the page */
   @media (min-width: 96rem) { html { font-size: 1rem; } } /* big monitors sit further away */
   @media (min-width: 140rem) { html { font-size: 1.125rem; } } /* 1440p-class screens: same physical text size as 1080p */
-  [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --warn: var(--yellow-fg); }
+  [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --warn: var(--yellow-fg); --dim-mix: 35%; } /* the default theme's grey text sat at 4.9:1; lift it a step */
   [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --warn: var(--yellow); }
   /* Latte's pastels sit near 3:1 on its light base; darken them to pass AA for text. */
   [data-webtui-theme=catppuccin-latte] {

@@ -76,14 +76,16 @@ export default function Hero() {
           <p><span className="dim">$ </span>systemctl status kushal.service</p>
           <p><span className="ok">●</span> <strong>kushal.service</strong></p>
           <p>2.5 yrs full-time + 8-mo co-op</p>
-          <p><span className="dim">Loaded: </span>MS CS Northeastern · 4.0 GPA</p>
+          <p className="flex gap-x-[1ch]"><span className="dim shrink-0">Loaded:</span><Dots items={["MS CS Northeastern", "4.0 GPA"]} /></p>
           <p><span className="dim">Active: </span><span className="ok">active (seeking)</span> <span className="spin" aria-hidden="true" /></p>
           <p><span className="dim">Location: </span>Boston, MA</p>
+          {/* same row as the desktop panel; the list wraps under itself, as it does there */}
+          <p className="flex gap-x-[1ch]"><span className="dim shrink-0">Stack:</span><Dots items={["Go", "Python", "Kubernetes", "Temporal", "AWS", "PostgreSQL"]} /></p>
           <p className="dim">CGroup: /roles</p>
           <div className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-[2ch]">
-            <p><span className="dim">├─</span> RoonCyber.AI</p><p className="dim">swe co-op · 2026</p>
-            <p><span className="dim">├─</span> Pure Storage</p><p className="dim">mts 2 · 2023–24</p>
-            <p><span className="dim">└─</span> Mercedes-Benz</p><p className="dim">swe · 2022</p>
+            <p><span className="dim">├─</span> RoonCyber.AI</p><p className="dim"><Dots items={["swe co-op", "2026"]} /></p>
+            <p><span className="dim">├─</span> Pure Storage</p><p className="dim"><Dots items={["mts 2", "2023–24"]} /></p>
+            <p><span className="dim">└─</span> Mercedes-Benz</p><p className="dim"><Dots items={["swe", "2022"]} /></p>
           </div>
         </div>
       </figure>
