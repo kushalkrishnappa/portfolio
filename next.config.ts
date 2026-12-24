@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
         source: "/opengraph-image",
         headers: [{ key: "Cache-Control", value: "public, max-age=3600, must-revalidate" }],
       },
+      // No framing by other sites (the contact form can't be clickjacked); /embed exists to be framed.
+      {
+        source: "/:path((?!embed(?:/|$)).*)",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+        ],
+      },
     ];
   },
   async redirects() {
