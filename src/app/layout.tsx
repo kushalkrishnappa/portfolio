@@ -51,7 +51,12 @@ export const metadata: Metadata = {
   creator: profile.name,
   // Relative, so each page's canonical is its own URL (pages override as needed).
   alternates: {
-    canonical: "./",
+    canonical: "./", // resolves per route
+    // the posts live on the blog's own site; every page advertises its feeds, so a reader given just the domain finds them
+    types: {
+      "application/rss+xml": [{ url: "https://kushalkrishnappa.github.io/blogs/rss.xml", title: "Kushal Krishnappa — Writing (RSS)" }],
+      "application/atom+xml": [{ url: "https://kushalkrishnappa.github.io/blogs/atom.xml", title: "Kushal Krishnappa — Writing (Atom)" }],
+    },
   },
   openGraph: {
     type: "website",
