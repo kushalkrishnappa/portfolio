@@ -18,6 +18,8 @@ const serif = IBM_Plex_Serif({
   style: ["normal", "italic"],
   variable: "--font-plex-serif",
   display: "swap",
+  // Plex ships no → (U+2192); without the metric fallback the stack reaches Georgia for it, as the mock does.
+  adjustFontFallback: false,
 });
 
 const SITE_URL = "https://kushalkrishnappa.com";
