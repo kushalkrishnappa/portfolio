@@ -61,6 +61,11 @@
     @keyframes cs-edge { 0% { --fl: 0px; --fr: 5ch; } 10%, 90% { --fl: 5ch; --fr: 5ch; } 100% { --fl: 5ch; --fr: 0px; } }
   }
   .cs-scroll:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+  /* no scroll timelines (Safari < 26): a fixed right-edge fade wherever the widest art (67 cols + 4, at the 10px floor) can overflow */
+  .cs figure { container-type: inline-size; }
+  @supports not (animation-timeline: scroll()) {
+    @container (max-width: 430px) { .cs-scroll { mask-image: linear-gradient(to right, #000 calc(100% - 4ch), transparent); } }
+  }
 
   .cs-ls > li::before { content: none; }
 
