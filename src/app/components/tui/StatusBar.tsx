@@ -40,6 +40,8 @@ export default function StatusBar() {
   }, []);
 
   useEffect(() => {
+    // the pre-2026-12 home page had a #writing section; it is /blogs now (other old anchors alias in page.tsx)
+    if (location.pathname === "/" && location.hash === "#writing") location.replace("/blogs");
     setThemeState(document.documentElement.getAttribute("data-webtui-theme") ?? DEFAULT_THEME);
     syncChrome();
     const onKey = (e: KeyboardEvent) => {
