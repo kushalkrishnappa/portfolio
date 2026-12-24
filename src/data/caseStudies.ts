@@ -1,5 +1,5 @@
 /**
- * Case studies for the TUI home ([4] case studies) and the "also built" list.
+ * Case studies for the home page ([4] case studies) and the "also built" list.
  *
  * Diagram markup: `{text}` = bright (the key path), `⟦text⟧` = accent (the one
  * critical component); everything else renders dim. Keep each line ≤ 76

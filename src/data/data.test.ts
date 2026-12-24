@@ -136,6 +136,8 @@ describe("binding content rules", () => {
   const pageFiles = shippedSources(path.join(SRC, "app")).filter((f) => path.basename(f) === "page.tsx");
   const text = [
     ...[...siteFiles, ...pageFiles].map((f) => fs.readFileSync(f, "utf8")),
+    // canvas copy; quoted hex colours are dropped, or "#14213d" reads as a PR number
+    ...["lib/plates.ts", "lib/fleetGame.ts"].map((f) => fs.readFileSync(path.join(SRC, f), "utf8").replace(/"#[0-9a-f]{6}"/gi, "")),
     collectStrings({ profile, experience, caseStudies, education, certifications, publications, skillGroups }, []).join("\n"),
   ].join("\n");
 

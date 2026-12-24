@@ -50,8 +50,7 @@ with mutation tests, real-role RLS tests, and property-based tests).
 - **The hero doubles as an embeddable iframe "signature."** The user embeds the
   site (via iframe) in messages to recruiters and hiring managers, where it acts as
   his signature. Consequence: at iframe/first-viewport sizes (including small/banner
-  embeds) **his NAME must be dominant and clearly legible** — the name-reveal animates
-  then settles to a plainly visible name. A hero where the name is small, hidden, or
+  embeds) **his NAME must be dominant and clearly legible**. A hero where the name is small, hidden, or
   competes with other elements fails this use. Design the top band to read as a
   signature on its own.
 
@@ -71,16 +70,11 @@ with mutation tests, real-role RLS tests, and property-based tests).
 
 - Name: **Kushal Krishnappa**. Tagline in use: *"building invisible infrastructure
   for visible impact."* Favicon/logo mark: "kk".
-- The **current site uses a terminal / hacker aesthetic** (monospace, black
-  background, `$ command` section headers, a scrolling `./kushalkrishnappa` nav
-  banner). This is treated as *evidence of the current identity, not a binding
-  pin*: the user has explicitly opened the visual identity to a redesign via the
-  design skill, so later visual-direction work may preserve, evolve, or replace it.
-- **Current visual direction (user, 2026-12-23):** a terminal-UI site after
-  ironclad.sh / WebTUI, recruiter-first, with a multi-theme picker (Osmium default,
-  light Catppuccin Latte allowed). This supersedes the 2026-11-09 "dark theme only"
-  and "name-reveal intro" constraints. The name stays dominant in the hero and in
-  the `/embed` signature.
+- **Current visual direction (2026-12-24):** "blueprint, focused": paper and ink
+  with one red accent, IBM Plex Serif and Mono, a single light theme,
+  recruiter-first (see `DESIGN.md`). This supersedes earlier directions and the
+  2026-11-09 "dark theme only" and "name-reveal intro" constraints. The name stays
+  dominant in the hero and in the `/embed` signature.
 
 ## Evidence on Hand
 

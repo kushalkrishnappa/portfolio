@@ -3,8 +3,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { profile } from "@/data/profile";
 
-// OG card in the blueprint look: paper, faint grid, ink frame. Fonts are ASCII + box-drawing
-// subsets of JetBrains Mono (OFL) in src/assets/og, so the build never fetches; re-subset if new glyphs are used.
+// OG card in the blueprint look: paper, faint grid, ink frame. Fonts are ASCII + a few punctuation
+// subsets of IBM Plex Mono (OFL) in src/assets/og, so the build never fetches; re-subset if new glyphs are used.
 export const alt = `${profile.name} — Backend & Platform Engineer`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -18,7 +18,7 @@ const GRID = "rgba(20,62,130,.09)";
 const font = (f: string) => readFile(join(process.cwd(), "src/assets/og", f));
 
 export default async function OpengraphImage() {
-  const [bold, regular] = await Promise.all([font("JetBrainsMono-Bold-subset.ttf"), font("JetBrainsMono-Regular-subset.ttf")]);
+  const [bold, regular] = await Promise.all([font("IBMPlexMono-Bold-subset.ttf"), font("IBMPlexMono-Regular-subset.ttf")]);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", padding: 36, backgroundColor: PAPER, backgroundImage: `linear-gradient(${GRID} 2px, transparent 2px), linear-gradient(90deg, ${GRID} 2px, transparent 2px)`, backgroundSize: "24px 24px", fontFamily: "Mono", color: SOFT, fontSize: 24 }}>
