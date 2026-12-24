@@ -25,7 +25,7 @@ export default function Contact() {
           {LINKS.map((l) => (
             <li key={l.k} className="not-last:pb-[2px] pointer-coarse:not-last:pb-[.5lh]">{/* rows 24px+ apart (WCAG 2.5.8), more on touch; padding keeps the tree line unbroken */}
               <span className="dim inline-block w-[6ch]">{l.k}</span>
-              <a href={l.href} className="hi inline-block max-w-[calc(100%-6ch)] align-top break-words pointer-coarse:py-[5px] pointer-coarse:-my-[5px]" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+              <a href={l.href} aria-label={l.label} className="hi inline-block max-w-[calc(100%-6ch)] align-top break-words pointer-coarse:py-[5px] pointer-coarse:-my-[5px]" {...(l.href.startsWith("http") || l.href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {/* break before @ and after /, never mid-word */}
                 {l.label.split(/(?=@)|(?<=\/)/).map((part, i) => <Fragment key={i}>{i > 0 && <wbr />}{part}</Fragment>)}
               </a>

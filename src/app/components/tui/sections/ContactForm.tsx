@@ -67,7 +67,7 @@ export default function ContactForm() {
       </div>
       <div className="flex flex-wrap items-center gap-x-[2ch] gap-y-[1lh]">
         <button type="submit" disabled={sending} className="font-bold [--button-primary:var(--accent)]">
-          {sending ? "sending…" : "send message ⏎"}
+          {sending ? "sending…" : <>send message<span aria-hidden="true">{"\u00a0⏎"}</span></>}
         </button>
         <p role="status" aria-live="polite" className={status.type === "success" ? "ok" : status.type === "error" ? "hi" : "dim"}>
           {status.type === "error" && "✗ "}{status.type === "success" && "✓ "}

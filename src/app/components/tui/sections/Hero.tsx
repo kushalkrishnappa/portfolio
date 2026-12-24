@@ -36,11 +36,11 @@ export default function Hero() {
         <nav aria-label="Contact" className="hero-actions">
           <a is-="button" href={RESUME_HREF} download="KushalKrishnappa.pdf"
             className="no-underline font-bold [--button-primary:var(--accent)]">
-            résumé ↓
+            résumé<span className="sr-only"> (PDF)</span><span aria-hidden="true">{"\u00a0↓"}</span>
           </a>
           <a is-="button" box-="round" href={`mailto:${profile.email}`} className="no-underline">email</a>
-          <a is-="button" box-="round" href={social("GitHub")} target="_blank" rel="noopener noreferrer" className="no-underline">github ↗</a>
-          <a is-="button" box-="round" href={social("LinkedIn")} target="_blank" rel="noopener noreferrer" className="no-underline">linkedin ↗</a>
+          <a is-="button" box-="round" href={social("GitHub")} target="_blank" rel="noopener noreferrer" className="no-underline">github<span aria-hidden="true">{"\u00a0↗"}</span></a>
+          <a is-="button" box-="round" href={social("LinkedIn")} target="_blank" rel="noopener noreferrer" className="no-underline">linkedin<span aria-hidden="true">{"\u00a0↗"}</span></a>
         </nav>
         {/* print hides the buttons above; a printout still needs a way to reach him on page 1 */}
         <p className="hidden print:block">

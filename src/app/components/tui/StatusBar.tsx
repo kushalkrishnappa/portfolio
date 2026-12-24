@@ -104,7 +104,7 @@ export default function StatusBar() {
           </select>
           <span aria-hidden="true" className="dim pointer-events-none sm:-ml-[1ch] max-[22.5rem]:hidden">▾</span>
         </label>
-        <a href={RESUME_HREF} download="KushalKrishnappa.pdf" className="flex items-center accent font-bold">[résumé ↓]</a>
+        <a href={RESUME_HREF} download="KushalKrishnappa.pdf" className="flex items-center accent font-bold"><span aria-hidden="true">[</span>résumé<span className="sr-only"> (PDF)</span><span aria-hidden="true">{"\u00a0↓]"}</span></a>
       </span>
     </header>
   );
