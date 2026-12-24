@@ -34,7 +34,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Fleet reconciliation",
     org: "Everpure (Pure Storage)",
     year: "2023–24",
-    metric: "5\u00a0h+ → ~10\u00a0min",
+    metric: "5+\u00a0h → ~10\u00a0min",
     context: "testbed recovery across 9,000+\u00a0VMs",
     problem:
       "2,000 OpenStack testbeds (9,000+\u00a0VMs). A failed testbed waited hours on a contractor, a Slack thread and a script that rebuilt 8 at a time.",
