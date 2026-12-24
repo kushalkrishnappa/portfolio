@@ -14,11 +14,11 @@ export default function Hero() {
   return (
     <div className="boot grid gap-x-[4ch] gap-y-[1lh] lg:grid-cols-[minmax(0,1fr)_auto]">
       <div className="flex min-w-0 flex-col gap-[1lh]">
-        <p className="dim" style={line(0)} aria-hidden="true">
+        <p className="dim print:hidden" style={line(0)} aria-hidden="true">
           <span className="accent">$</span> <span className="boot-type">whoami</span>
         </p>
 
-        <h1 className="text-[clamp(1.9rem,8.5vw,3.75rem)] leading-[1.05] tracking-tight text-[var(--foreground0)]">
+        <h1 className="text-[clamp(1.9rem,8.5vw,3.75rem)] print:text-[2.5rem] leading-[1.05] tracking-tight text-[var(--foreground0)]">
           {profile.name}
         </h1>
 
@@ -42,6 +42,10 @@ export default function Hero() {
           <a is-="button" box-="round" href={social("GitHub")} target="_blank" rel="noopener noreferrer" className="no-underline">github ↗</a>
           <a is-="button" box-="round" href={social("LinkedIn")} target="_blank" rel="noopener noreferrer" className="no-underline">linkedin ↗</a>
         </nav>
+        {/* print hides the buttons above; a printout still needs a way to reach him on page 1 */}
+        <p className="hidden print:block">
+          kushalkrishnappa.com · {profile.email} · {social("LinkedIn").replace("https://", "")} · {social("GitHub").replace("https://", "")}
+        </p>
       </div>
 
       <figure style={line(6)} className="m-0 min-w-0 md:w-max md:max-w-[58ch] md:self-center">

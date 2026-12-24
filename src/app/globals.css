@@ -159,6 +159,10 @@
     /* box borders are absolutely-positioned ::before frames; Chrome splits them across pages into stray rules */
     [box-]::before { display: none !important; }
     main { gap: 1lh !important; padding-block: 0 !important; } /* paper needs less air between panes; lets impact share page 1 */
+    :root { --font-size: 13.5px !important; } /* ~10pt, résumé-sized; puts impact on page 1 under default margins */
+    /* the before/after bar is background colour, which browsers drop on paper unless told to keep it */
+    #impact { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    #about { padding-bottom: 0 !important; } /* no frame on paper; the room goes to the print-only contact line */
     #impact { break-inside: avoid; } /* headline, bar and all four stats print as one block */
     #contact { break-inside: avoid; } /* a short section: never leave its last links alone on a page */
     #impact ul { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
