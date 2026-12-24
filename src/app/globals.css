@@ -53,6 +53,8 @@
 
   /* Secondary text: --foreground2 alone sits near 3.8:1, so mix it toward --foreground1. */
   [data-webtui-theme] { --dim: color-mix(in oklab, var(--foreground2) var(--dim-mix, 50%), var(--foreground1)); }
+  /* OS "increase contrast": secondary text steps up to the body-text colour */
+  @media (prefers-contrast: more) { [data-webtui-theme] { --dim-mix: 0%; } }
 
   html { scroll-behavior: smooth; scroll-padding-top: 3lh; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
