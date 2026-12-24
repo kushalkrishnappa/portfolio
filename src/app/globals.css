@@ -22,15 +22,16 @@
 @layer base {
   :root {
     --font-family: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
-    --font-size: 15px;
+    --font-size: 1rem; /* = the root size set on html below; resolving rem per element, a smaller value would shrink body twice */
     --line-height: 1.5;
     --box-border-width: 1px;
     --accent: var(--foreground0);
     --ok: var(--foreground0);
     --warn: var(--foreground0);
   }
-  @media (min-width: 96rem) { :root { --font-size: 16px; } } /* big monitors sit further away */
-  @media (min-width: 140rem) { :root { --font-size: 18px; } } /* 1440p-class screens: same physical text size as 1080p */
+  html { font-size: .9375rem; } /* 15px at the browser default; rem so a larger default text size scales the page */
+  @media (min-width: 96rem) { html { font-size: 1rem; } } /* big monitors sit further away */
+  @media (min-width: 140rem) { html { font-size: 1.125rem; } } /* 1440p-class screens: same physical text size as 1080p */
   [data-webtui-theme=osmium] { --accent: var(--orange-fg); --ok: var(--green-fg); --warn: var(--yellow-fg); }
   [data-webtui-theme|=catppuccin] { --accent: var(--peach); --ok: var(--green); --warn: var(--yellow); }
   /* Latte's pastels sit near 3:1 on its light base; darken them to pass AA for text. */
@@ -163,7 +164,7 @@
     /* box borders are absolutely-positioned ::before frames; Chrome splits them across pages into stray rules */
     [box-]::before { display: none !important; }
     main { gap: 1lh !important; padding-block: 0 !important; } /* paper needs less air between panes; lets impact share page 1 */
-    :root { --font-size: 13.5px !important; } /* ~10pt, résumé-sized; puts impact on page 1 under default margins */
+    html { font-size: 13.5px !important; } /* ~10pt, résumé-sized; puts impact on page 1 under default margins */
     /* the before/after bar is background colour, which browsers drop on paper unless told to keep it */
     #impact { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
     #about { padding-bottom: 0 !important; } /* no frame on paper; the room goes to the print-only contact line */
