@@ -39,14 +39,14 @@ export async function POST(request: Request) {
   const parsed = parseContact(body);
   if (!parsed.ok) {
     // Bots that fill the honeypot get the same success a person would, and no email is sent.
-    if ("spam" in parsed) return reply(200, { message: "Email sent successfully!" });
+    if ("spam" in parsed) return reply(200, { message: "Message sent." });
     return reply(400, { error: parsed.error });
   }
 
   const { EMAIL_USER, EMAIL_PASS } = process.env;
   if (!EMAIL_USER || !EMAIL_PASS) {
     console.error("Contact form: EMAIL_USER / EMAIL_PASS are not set");
-    return reply(500, { error: "Failed to send email. Please try again later." });
+    return reply(500, { error: "Couldn't send right now." });
   }
 
   const { name, email, message } = parsed.data;
@@ -76,9 +76,9 @@ export async function POST(request: Request) {
         </div>
       `,
     });
-    return reply(200, { message: "Email sent successfully!" });
+    return reply(200, { message: "Message sent." });
   } catch (error) {
     console.error("Error sending email:", error);
-    return reply(500, { error: "Failed to send email. Please try again later." });
+    return reply(500, { error: "Couldn't send right now." });
   }
 }
