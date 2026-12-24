@@ -32,15 +32,6 @@ export default function Education() {
       </div>
 
       <div className="flex flex-col gap-[1lh]">
-        <section aria-labelledby="pubs-h">
-          <h3 id="pubs-h" className="dim"># publication</h3>
-          <p>
-            <a href={paper.url} {...ext} className="hi">{paper.title}<Ext /></a>
-            <br />
-            <span className="dim">{paper.venue} {paper.year} · 5G base-station placement by genetic algorithm</span>
-          </p>
-        </section>
-
         <section aria-labelledby="certs-h">
           <h3 id="certs-h" className="dim"># certifications</h3>
           <ul marker-="tree">
@@ -51,6 +42,15 @@ export default function Education() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section aria-labelledby="pubs-h">
+          <h3 id="pubs-h" className="dim"># publication</h3>
+          <p>
+            <a href={paper.url} {...ext} className="hi">{paper.title}<Ext /></a>
+            <br />
+            <span className="dim">{paper.venue} {paper.year} · 5G base-station placement by genetic algorithm</span>
+          </p>
         </section>
       </div>
     </div>

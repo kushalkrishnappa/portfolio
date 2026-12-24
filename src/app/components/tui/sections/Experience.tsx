@@ -55,7 +55,7 @@ export default function Experience() {
             {r.previously && (
               <Commit main={false} end={last}>
                 <h4 className="text-balance font-normal text-[var(--foreground1)]">
-                  <Dots items={[r.previously.title, <span key="p" className="dim">{r.previously.period}</span>]} />
+                  <Dots items={[r.previously.title, <span key="o" className="dim">{r.org}</span>, <span key="p" className="dim">{r.previously.period}</span>]} />
                 </h4>
                 <Bullets items={r.previously.bullets} />
               </Commit>
