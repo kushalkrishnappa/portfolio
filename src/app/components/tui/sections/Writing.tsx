@@ -23,7 +23,7 @@ export default function Writing({ posts }: { posts: BlogPostMeta[] }) {
             </a>
             {/* 26ch = date 10 + gap 2 + reading time 12 + gap 2: lines up under the title */}
             {p.summary && <p className="basis-full mt-[.25lh] max-w-[80ch] sm:pl-[26ch] sm:max-w-[106ch]">{p.summary}</p>}
-            {p.tags.length > 0 && <p className="basis-full dim sm:pl-[26ch]"><span className="sr-only">Tags: </span><Dots items={p.tags.map((t) => `#${t}`)} /></p>}
+            {p.tags.length > 0 && <p className="basis-full mt-[.25lh] dim sm:pl-[26ch]"><span className="sr-only">Tags: </span><Dots items={p.tags.map((t) => `#${t}`)} /></p>}
           </li>
         ))}
       </ul>
