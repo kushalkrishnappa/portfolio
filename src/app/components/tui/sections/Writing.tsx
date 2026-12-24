@@ -6,13 +6,13 @@ export default function Writing({ posts }: { posts: BlogPostMeta[] }) {
   if (posts.length === 0) {
     return (
       <p className="dim">
-        $ ls -lt writing/ <span aria-hidden="true">—</span> nothing to list right now.
+        <span aria-hidden="true">$ ls -lt writing/ — </span>nothing to list right now.
       </p>
     );
   }
   return (
     <>
-      <p className="dim">$ ls -lt writing/</p>
+      <p className="dim" aria-hidden="true">$ ls -lt writing/</p>
       <ul className="[&>li]:before:content-none">
         {posts.map((p) => (
           <li key={p.slug} className="flex flex-wrap gap-x-[2ch] [&+li]:mt-[1lh]">

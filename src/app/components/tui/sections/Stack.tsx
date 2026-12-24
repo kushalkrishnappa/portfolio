@@ -25,7 +25,7 @@ export default function Stack() {
   return (
     <>
       <p className="dim">
-        $ tree stack/ <span aria-hidden="true">·</span> core tools, grouped
+        <span aria-hidden="true">$ tree stack/ · </span>core tools, grouped
       </p>
       <Groups groups={skillGroups} />
     </>
