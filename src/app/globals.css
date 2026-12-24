@@ -35,6 +35,8 @@ figure.hplate{border-left:2px solid var(--ink);display:flex;flex-direction:colum
 .tblock div{padding:10px 14px;border-right:1px solid var(--ink)}.tblock div:last-child{border:0}
 .tblock dt{font-size:11.5px;text-transform:uppercase;letter-spacing:.14em;color:var(--soft)}
 .tblock dd{font:600 14px/1.4 var(--mono);overflow-wrap:anywhere}
+/* DOM order is text, facts, game (focus order on phones); on desktop the facts span both columns under the hero */
+@media (min-width:901px){.hero>.hplate{grid-column:2;grid-row:1}.hero>.tblock{grid-column:1/-1;grid-row:2}}
 /* impact */
 .figs{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin-top:22px;background:var(--paper)}
 .fig{padding:20px 18px;border-right:1px solid var(--ink);display:flex;flex-direction:column;gap:6px}
