@@ -1,0 +1,4 @@
+.blogs ul{list-style:none;display:grid;gap:18px;margin-bottom:28px}
+.blogs .head h1{font-size:clamp(2.4rem,6vw,4rem);margin:4px 0 12px}
+.blogs .card h2{font-size:1.5rem;line-height:1.3;margin:4px 0 8px}
+.blogs .card .tags{margin:10px 0 0}

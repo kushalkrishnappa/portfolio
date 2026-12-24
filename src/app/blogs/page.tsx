@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import StatusBar from "@/app/components/tui/StatusBar";
-import Pane from "@/app/components/tui/Pane";
-import Writing from "@/app/components/tui/sections/Writing";
-import Footer from "@/app/components/tui/sections/Footer";
+import Header from "@/app/components/site/Header";
+import Footer from "@/app/components/site/Footer";
 import { getAllPosts } from "@/lib/blog";
+import "./blogs.css";
 
 const DESCRIPTION = "Writing on distributed systems, infrastructure automation, and security.";
 
@@ -17,16 +16,43 @@ export const metadata: Metadata = {
 export default async function BlogIndex() {
   const posts = await getAllPosts();
   return (
-    <div className="flex min-h-dvh flex-col">
-      <StatusBar />
-      <main id="main" className="mx-auto flex w-full max-w-[120ch] flex-1 flex-col gap-[1lh] px-[1ch] py-[2lh]">
-        <h1 className="sr-only">{DESCRIPTION}</h1>
-        <Pane id="writing" title={`writing · ${posts.length} post${posts.length === 1 ? "" : "s"}`}>
-          <Writing posts={posts} />
-          <p className="mt-[1lh]"><Link href="/" className="accent pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">cd ~</Link> <span className="dim">— back to the portfolio</span></p>
-        </Pane>
+    <>
+      <Header />
+      <main id="main" className="wrap blogs">
+        <div className="head">
+          <p className="label">{`${posts.length} post${posts.length === 1 ? "" : "s"}`}</p>
+          <h1>Writing</h1>
+          <p>{DESCRIPTION}</p>
+        </div>
+        {posts.length === 0 ? (
+          <p className="ctx">Nothing to list right now.</p>
+        ) : (
+          <ul>
+            {posts.map((p) => (
+              <li key={p.slug} className="card">
+                <p className="label">
+                  <time dateTime={p.date}>{p.date}</time>
+                  {p.readingTime && ` · ${p.readingTime}`}
+                </p>
+                <h2>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer">
+                    {p.title}<span aria-hidden="true"> ↗</span>
+                  </a>
+                </h2>
+                {p.summary && <p>{p.summary}</p>}
+                {p.tags.length > 0 && (
+                  <p className="tags list">
+                    <span className="sr">Tags: </span>
+                    {p.tags.map((t) => <span key={t}>#{t}</span>)}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p><Link href="/" className="btn">← Back to the portfolio</Link></p>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }
