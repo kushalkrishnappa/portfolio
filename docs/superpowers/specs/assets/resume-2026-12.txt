@@ -1,0 +1,57 @@
+                                     KUSHAL KRISHNAPPA
+             kushalkrishnappa333@gmail.com | Boston, MA | +1 (857) 351-3884 | www.kushalkrishnappa.com
+                            linkedin.com/in/kushalkrishnappa | github.com/kushalkrishnappa
+PROFESSIONAL SUMMARY
+Software Engineer with 2.5+ years experience building distributed systems across on-prem and cloud environments, from Open-
+Stack fleet orchestration for 9,000+ VMs at Pure Storage to multi-cloud security pipelines at RoonCyber.AI. Experienced in
+Go, Python, Kubernetes and event-driven architecture, with a focus on reliability and performance at scale.
+EDUCATION
+Northeastern University — MS in Computer Science (GPA: 4.0/4.0)                                          Jan 2025 - May 2027
+Courses: Design Paradigms, Algorithms, Computer Systems, Agentic AI
+PES University — B.Tech in Computer Science and Engineering                                              Aug 2018 - Jun 2022
+Courses: Machine Learning, Network & Information Security, Big Data, Operating Systems
+TECHNICAL SKILLS
+  • Languages: Go, Python, Java, C, TypeScript, SQL
+  • Backend & Distributed Systems: gRPC, REST APIs, Temporal, Concurrency, Async I/O, Multi-Tenancy
+  • Cloud & Infrastructure: AWS, Kubernetes, Nomad, Consul, Docker, Terraform, Ansible, Packer, Linux, OpenStack
+  • Databases & Messaging: PostgreSQL, SQLAlchemy, MongoDB, Redis, RabbitMQ
+  • CI/CD & Observability: Jenkins, GitHub Actions, Nginx, Prometheus, Grafana, OpenTelemetry, RCA
+  • Developer Tools: Claude Code, MCP, Git, Visual Studio, IntelliJ, Jira, Confluence
+PROFESSIONAL EXPERIENCE
+RoonCyber.AI — Software Engineer (Co-op), Boston, MA                                                    Jan 2026 - Aug 2026
+  • Built real-time AI-security alerting (Go, Postgres, SQS) with zero duplicate or dropped alerts across tenants:
+    consumers dedupe on idempotency keys under a unique constraint; 3 detectors flag critical risks within 60 s.
+  • Took over AI Identities 3 weeks before a board-requested launch and shipped 13 PRs on schedule: Neo4j path queries
+    computing effective IAM privileges, dormancy detection, identity-to-workload links (Go).
+  • Designed multi-tenant API-key auth (Go, Postgres): hashed prefixed keys, per-transaction row-level security, and
+    pub/sub revocation so revoked keys die in seconds, not after a 5-min cache TTL; reused to secure the MCP server.
+  • Co-built an 8-stage agentic dev harness taking Claude from PRD to merged PR behind human approval gates and
+    spec-fidelity checks; adopted by 9 of 12 engineers, who shipped 25+ features in 4 months.
+Everpure (Pure Storage) — Member of Technical Staff 2, Bengaluru, India                               Jan 2023 - Dec 2024
+  • Cut testbed recovery from 5+ hours to ∼10 mins across a 2,000-testbed, 9,000+ VM fleet with a reconciliation
+    controller (Python, Go, Temporal) that routes each failure to a snapshot restore or full rebuild.
+  • Designed the fleet image deployer’s rollout-safety gate: per-group concurrency budgets, test-aware gating and health-
+    checked restart waves across a 3,000-machine pool; ported to Go and open-sourced by its maintainer (link).
+  • Led the postmortem of a 1,000+ agent retry storm that overloaded the DB; shipped load shedding (503 + Retry-After)
+    and jittered client backoff, partnered on a read-through cache (∼7x fewer peak reads), and added p95 SLO alerts.
+  • Turned a one-off Ubuntu 14→22 migration of 1,500 dev VMs into a permanent CI release gate: one Packer golden
+    image plus a pytest suite every new image must pass.
+Mercedes-Benz R&D — Software Engineer, Bengaluru, India                                             Aug 2022 - Dec 2022
+ • Built a multi-source telemetry ingestion service (Java, Spring Boot) into Azure Event Hubs, partitioned by vehicle ID
+   for per-car ordering, feeding PySpark/Delta Lake pipelines over 90 TB+ for OTA rollout analytics.
+PROJECTS
+  • Beacon | Designed and built a notification service in Go using Temporal, enabling reliable event-driven email alerts;
+    set up SMTP server with Cloudflare DNS and exposed a REST API for service integration.
+  • Auth Server | Built a multi-tenant auth service in Go using gRPC and Protocol Buffers, implementing JWT-based
+    auth, token rotation, tenant isolation and low-latency inter-service communication with focus on scalability and security.
+  • Multithreaded Key-Value Server (C, pthreads) | Made a pthread pool server thread-safe (condvar queue, locked store,
+    read leak fixed); stress-tested it at 16 threads, 7K+ requests with zero corrupt reads.
+  • Context-Compaction Benchmark (Python, vLLM, Slurm) | Built an LLM-agent benchmark and deterministic grader;
+    4,810 GH200 episodes traced compaction’s accuracy drop (68% to 59–63%) to skipped writes, not wrong arguments.
+PUBLICATIONS
+An Enhanced Deployment of 5G Network Using Multi-Objective Genetic Algorithm - IEEE, 2022 | Implemented
+a genetic algorithm to optimize dense 5G deployment, minimizing cost while maximizing coverage and efficiency.
+CERTIFICATIONS
+  • AWS Certified Solutions Architect – Associate
+  • Hashicorp Terraform Associate (004)
+

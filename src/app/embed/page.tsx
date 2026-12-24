@@ -1,14 +1,8 @@
 import type { Metadata } from "next";
-import "@/app/components/manual/field-manual.css";
-import { fmFontVars } from "@/app/components/manual/fonts";
-import Zones from "@/app/components/manual/Zones";
 import { profile } from "@/data/profile";
-import { MANUAL_PROJECT, MANUAL_REV, SHEET_TOTAL } from "@/data/manual";
 
-// Standalone signature for iframe embedding (recruiter messages, email, etc.):
-// a cropped Field Manual cover. Self-contained: no nav, no scroll, no Lenis,
-// no pinning; the only motion is the name settling in (off under reduced
-// motion). Fluid sizing keeps the one-line name dominant from ~600×200 up.
+// Standalone signature for iframe embedding (recruiter messages, email):
+// one TUI box, no nav, no scroll. Fluid type keeps the name dominant from ~600×200 up.
 export const metadata: Metadata = {
   title: "Signature",
   description: `${profile.name} — ${profile.role}`,
@@ -18,49 +12,35 @@ export const metadata: Metadata = {
 const SITE_URL = "https://kushalkrishnappa.com";
 
 export default function EmbedSignature() {
-  const [first, ...rest] = profile.name.split(" ");
   return (
-    <main className={`fm emb ${fmFontVars}`}>
-      <div className="paper-bg" />
-      <div className="emb-frame">
-        <Zones />
-        <p className="eyebrow">Field manual · Sheet 00 · Signature</p>
-        <a className="emb-name" href={SITE_URL} target="_blank" rel="noopener noreferrer" aria-label={`${profile.name} — open the field manual`}>
-          <span className="w">{first}</span>
-          <span className="w">
-            {rest.join(" ")}
-            <i className="emb-dot" aria-hidden="true" />
-          </span>
-        </a>
-        <div className="emb-sub">
-          <p className="role">{profile.role}</p>
-          <p className="emb-now">{profile.nowLine}</p>
-        </div>
-        <div className="emb-tb">
-          <div className="c opt">
-            <span>Project</span>
-            <b>{MANUAL_PROJECT}</b>
-          </div>
-          <div className="c big">
-            <span>Sheet</span>
-            <b>
-              00<small>/{SHEET_TOTAL}</small>
-            </b>
-          </div>
-          <div className="c big">
-            <span>Rev</span>
-            <b>{MANUAL_REV}</b>
-          </div>
-          <div className="c">
-            <span>Issued</span>
-            <b>
-              <a href={SITE_URL} target="_blank" rel="noopener noreferrer">
-                kushalkrishnappa.com ↗
-              </a>
-            </b>
-          </div>
-        </div>
-      </div>
+    <main id="main" className="grid h-dvh place-items-center overflow-hidden p-[1ch]">
+      <a
+        href={SITE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        box-="round"
+        className="pane block w-full max-w-[100ch] no-underline"
+        aria-label={`${profile.name} — open kushalkrishnappa.com`}
+      >
+        <span className="pane-title"><span className="k">$</span> whoami</span>
+        <span className="block font-bold leading-none text-[var(--foreground0)] text-[clamp(28px,9vw,96px)] tracking-tight">
+          {profile.name}
+        </span>
+        <span className="mt-[1lh] block">
+          {/* each phrase stays whole; its separator trails it so no line starts with "·" */}
+          {[profile.role, ...profile.nowLine.split(" · ")].map((s, i, all) => (
+            <span key={s}>
+              <span className="whitespace-nowrap">
+                <span className={i ? "text-[var(--foreground1)]" : "accent"}>{s}</span>
+                {i < all.length - 1 && <span className="dim"> ·</span>}
+              </span>{" "}
+            </span>
+          ))}
+        </span>
+        <span className="mt-[.5lh] block dim">
+          → kushalkrishnappa.com<span className="cursor" aria-hidden="true" />
+        </span>
+      </a>
     </main>
   );
 }

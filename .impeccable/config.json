@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/assets/field-manual-v3.html"
+        ],
+        "createdAt": "2026-12-23T05:59:35.282Z",
+        "reason": "Claude: archived reference mock of the retired Field Manual design, not served by the site"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/assets/field-manual-v3.html"
+        ],
+        "createdAt": "2026-12-23T05:59:35.296Z",
+        "reason": "Claude: archived reference mock of the retired Field Manual design, not served by the site"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/assets/field-manual-v3.html"
+        ],
+        "createdAt": "2026-12-23T05:59:35.312Z",
+        "reason": "Claude: archived reference mock of the retired Field Manual design, not served by the site"
+      }
+    ]
+  }
+}

@@ -1,43 +1,20 @@
-import "@/app/components/manual/field-manual.css";
-import { fmFontVars } from "@/app/components/manual/fonts";
-import { SvgDefs } from "@/app/components/manual/SvgDefs";
-import { PageChrome } from "@/app/components/manual/Chrome";
-import Leaf from "@/app/components/manual/Leaf";
-import { MANUAL_REV } from "@/data/manual";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-/** 404 — a sheet that is not in the issued set, on the manual's paper. */
+export const metadata: Metadata = { title: "Not found" };
+
+/** 404 — a shell error, in the site's TUI. */
 export default function NotFound() {
   return (
-    <div className={`fm fn-page ${fmFontVars}`}>
-      <SvgDefs />
-      <PageChrome />
-      <main>
-        <Leaf
-          id="not-found"
-          as="h1"
-          eyebrow="Error 404 · Sheet not in the issued set"
-          title="Sheet missing"
-          bp="20% 40%"
-          titleBlock={{
-            no: "—",
-            title: "Sheet missing",
-            rev: MANUAL_REV,
-            cells: [
-              { label: "Drawn", value: "K. Krishnappa" },
-              { label: "Status", value: "404" },
-              { label: "Scale", value: "NTS" },
-            ],
-          }}
-        >
-          <p className="log-none nf" data-row>
-            <span>This page is not part of the field manual.</span>
-            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- full load for the manual's motion gate */}
-            <a href="/">
-              Back to the manual <span aria-hidden="true">→</span>
-            </a>
-          </p>
-        </Leaf>
-      </main>
-    </div>
+    <main id="main" className="mx-auto grid min-h-dvh max-w-[80ch] place-items-center p-[1ch]">
+      <section box-="round" className="pane w-full">
+        <h1 className="pane-title"><span className="k">[404]</span> not found</h1>
+        <p><span className="accent">$</span> cd <span className="hi">this-page</span></p>
+        <p className="dim">cd: no such file or directory:{"\u00a0"}this-page</p>
+        <p className="mt-[1lh]">
+          <Link href="/" className="accent pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">cd ~</Link> <span className="dim">— back to the portfolio</span>
+        </p>
+      </section>
+    </main>
   );
 }

@@ -1,14 +1,28 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import localFont from "next/font/local";
 import { profile } from "@/data/profile";
+import { THEMES, DEFAULT_THEME } from "@/app/components/tui/themes";
 
-// Fonts: every page is a Field Manual surface (.fm root); its four families
-// load via next/font in components/manual/fonts.ts.
+// Self-hosted JetBrains Mono (OFL), variable weight. Google's build lacks the
+// box-drawing and arrow glyphs the ASCII diagrams need; this subset keeps them.
+const mono = localFont({
+  src: "../assets/fonts/JetBrainsMono-var.woff2",
+  variable: "--font-mono",
+  weight: "400 700",
+  display: "swap",
+  // A monospace fallback keeps the character grid intact until the font lands (the default is scaled Arial).
+  fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+  adjustFontFallback: false,
+});
 
 const SITE_URL = "https://kushalkrishnappa.com";
 const SITE_TITLE = "Kushal Krishnappa — Backend & Platform Engineer";
 const SITE_DESCRIPTION =
-  "Kushal Krishnappa — backend & platform engineer building distributed systems, multi-tenant isolation, and reliability at scale with Go, Kubernetes, Temporal, and AWS.";
+  "Kushal Krishnappa, backend & platform engineer: self-healing fleets, tenant isolation and alerting within a minute, in Go, Temporal and AWS. Open to full-time roles from May 2027.";
+
+// Mobile browser chrome matches the status bar (Osmium --background1); StatusBar re-syncs it per theme.
+export const viewport: Viewport = { themeColor: "#242336" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -35,8 +49,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
+  // Relative, so each page's canonical is its own URL (pages override as needed).
   alternates: {
-    canonical: SITE_URL,
+    canonical: "./",
   },
   openGraph: {
     type: "website",
@@ -57,16 +72,12 @@ export const metadata: Metadata = {
       { url: '/kk.svg', type: 'image/svg+xml' }
     ],
     shortcut: '/kk.ico',
-    apple: '/kk.svg',
+    apple: '/kk-apple.png',
   },
 };
 
-// Field Manual motion gate. Runs before first paint (like v3's head script):
-// on the homepage, unless the visitor prefers reduced motion, mark <html> with
-// `motion` so sheets start undrawn. If the motion runtime has not started
-// within 5s (JS failed or is very slow), fall back to the static, fully drawn
-// layout and remember that so the runtime stays static too.
-const fieldManualGate = `(function(){try{if(location.pathname!=="/")return;var d=document.documentElement;var m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!m)d.classList.add("motion");setTimeout(function(){if(!window.__fmStarted){window.__fmGaveUp=true;d.classList.remove("motion");}},5000);}catch(e){}})();`;
+// Theme gate: apply the saved WebTUI theme before first paint (no flash).
+const themeGate = `(function(){try{var t=localStorage.getItem("theme");if(${JSON.stringify(THEMES.map((t) => t.id))}.indexOf(t)>-1)document.documentElement.setAttribute("data-webtui-theme",t);}catch(e){}})();`;
 
 // JSON-LD Person structured data — sameAs points at the socials in profile.ts.
 const personJsonLd = {
@@ -77,6 +88,9 @@ const personJsonLd = {
   jobTitle: "Backend & Platform Engineer",
   email: `mailto:${profile.email}`,
   sameAs: profile.socials.map((s) => s.url),
+  address: { "@type": "PostalAddress", addressLocality: "Boston", addressRegion: "MA", addressCountry: "US" },
+  alumniOf: ["Northeastern University", "PES University"].map((name) => ({ "@type": "CollegeOrUniversity", name })),
+  knowsAbout: profile.chips,
 };
 
 export default function RootLayout({
@@ -85,18 +99,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-webtui-theme={DEFAULT_THEME} className={mono.variable} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: fieldManualGate }} />
-        <link rel="icon" href="/kk.ico" sizes="32x32" />
-        <link rel="icon" href="/kk.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/kk.ico" />
+        <script dangerouslySetInnerHTML={{ __html: themeGate }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className="antialiased">{children}</body>
+      <body>
+        <a href="#main" className="skip">skip to content</a>
+        {children}
+      </body>
     </html>
   );
 }

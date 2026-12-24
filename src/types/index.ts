@@ -1,8 +1,3 @@
-export interface QuickInfo {
-  label: string;
-  value: string;
-}
-
 export interface Social {
   name: string;
   url: string;
@@ -10,30 +5,13 @@ export interface Social {
   icon: "linkedin" | "github";
 }
 
-export interface AboutHighlight {
-  org: string;
-  detail: string;
-}
-
-export interface About {
-  intro: string;
-  built: AboutHighlight[];
-  closing: string;
-}
-
 export interface Profile {
   name: string;
   role: string;
-  tagline: string;
   /** Public résumé contact email — rendered as the Contact section's CTA. */
   email: string;
-  availability: string;
   nowLine: string;
-  /** Prior employers, most recent first — rendered in the hero's BEFORE line. */
-  before: string[];
   chips: string[];
-  about: About;
-  quickInfo: QuickInfo[];
   socials: Social[];
 }
 
@@ -48,18 +26,14 @@ export interface Education {
   period: string;
   gpa?: string;
   honors?: string;
-  coursework: string[];
   /** Course projects worth naming (described, never linked). */
   projects?: string[];
-  /** Research and industry projects during the degree. */
-  research?: string[];
 }
 
 export interface Publication {
   title: string;
   venue: string;
   year: string;
-  description: string;
   url?: string;
 }
 

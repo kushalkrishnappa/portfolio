@@ -1,0 +1,28 @@
+@layer components {
+  /* One-time boot: each line steps in, terminal-style. Text is in the HTML from the start. */
+  .boot [style*="--i"] { animation: boot-in 0s steps(1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+  .boot-type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom;
+    animation: boot-type 280ms steps(6) both; }
+  @keyframes boot-in { from { visibility: hidden; } }
+  @keyframes boot-type { from { width: 0; } to { width: 6ch; } }
+  @media (prefers-reduced-motion: reduce) { .boot [style*="--i"], .boot-type { animation: none; } }
+  /* Quadrant spinner (JetBrains Mono has no braille): fixed 1ch cell, frames stepped in CSS. */
+  .spin { display: inline-block; width: 1ch; color: var(--ok); }
+  .spin::after { content: "▖"; animation: spin 480ms steps(1) infinite; }
+  @keyframes spin { 0% { content: "▖"; } 25% { content: "▘"; } 50% { content: "▝"; } 75% { content: "▗"; } }
+  @media (prefers-reduced-motion: reduce) { .spin::after { content: "●"; animation: none; } }
+  .unit { overflow-x: auto; }
+  .unit pre { margin: 0; width: max-content; }
+  .unit-compact { display: none; }
+  .hero-actions { display: flex; flex-wrap: wrap; column-gap: 1ch; row-gap: .5lh; }
+  @media (max-width: 40rem) {
+    .unit-full { display: none; }
+    .unit-compact { display: block; overflow-wrap: anywhere; }
+  }
+  /* 2×2 when the row can't hold all four: phones, and the narrow left column of the 2-col hero below xl. */
+  @media (max-width: 40rem), (min-width: 64rem) and (max-width: 79.99rem) {
+    .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5lh 0; }
+    .hero-actions > a:not([box-]) { width: calc(100% - 1ch); justify-self: center; }
+    .hero-actions > a { width: 100%; justify-content: center; text-align: center; }
+  }
+}

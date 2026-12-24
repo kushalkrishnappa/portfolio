@@ -50,7 +50,3 @@ export async function getAllPosts(): Promise<BlogPostMeta[]> {
     return [];
   }
 }
-
-export async function getLatestPosts(limit: number): Promise<BlogPostMeta[]> {
-  return (await getAllPosts()).slice(0, limit);
-}
