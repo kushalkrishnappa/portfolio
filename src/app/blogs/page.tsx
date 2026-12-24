@@ -15,6 +15,14 @@ export const metadata: Metadata = {
   // a shared /blogs link otherwise previews as the home page (nested metadata objects replace, not merge)
   openGraph: { type: "website", url: "https://kushalkrishnappa.com/blogs", title: "Writing — Kushal Krishnappa", description: DESCRIPTION, siteName: "Kushal Krishnappa", locale: "en_US", images: [{ url: "/opengraph-image", ...size, alt }] },
   twitter: { card: "summary_large_image", title: "Writing — Kushal Krishnappa", description: DESCRIPTION, images: [{ url: "/opengraph-image", alt }] },
+  // the posts live on the blog's own site; advertise its feeds so readers can subscribe from here
+  alternates: {
+    canonical: "./",
+    types: {
+      "application/rss+xml": [{ url: "https://kushalkrishnappa.github.io/blogs/rss.xml", title: "Kushal Krishnappa — Writing (RSS)" }],
+      "application/atom+xml": [{ url: "https://kushalkrishnappa.github.io/blogs/atom.xml", title: "Kushal Krishnappa — Writing (Atom)" }],
+    },
+  },
 };
 
 /** /blogs — every post from the blog manifest; each links out to the post. */
