@@ -18,7 +18,8 @@ export default function KeysToggle() {
   return (
     <button type="button" aria-pressed={on} onClick={flip}
       className="h-auto p-0 forced-colors:px-[.5ch] bg-transparent text-[var(--dim)] font-normal hover:text-[var(--foreground0)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent)]">
-      keys<span aria-hidden="true">: <span className="text-[var(--foreground0)]">{on ? "on" : "off"}</span></span>
+      {/* the word follows <html data-keys> (set pre-paint by the layout gate), so a saved off shows from first paint */}
+      keys<span aria-hidden="true">: <span className="text-[var(--foreground0)]"><span className="in-data-[keys=off]:hidden">on</span><span className="hidden in-data-[keys=off]:inline">off</span></span></span>
     </button>
   );
 }
