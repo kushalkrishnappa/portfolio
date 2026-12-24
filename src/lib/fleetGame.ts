@@ -183,7 +183,7 @@ export function mountGame(el: HTMLElement) {
     e.preventDefault(); el.focus({ preventScroll: true });
     idle = 0; cur = y * GW + x; repairCell(cur);
   };
-  on("pointerdown", e => { if (e.pointerType !== "touch") repair(e); });
+  on("pointerdown", e => { if (e.pointerType === "touch") el.setPointerCapture(e.pointerId); else repair(e); });
   on("pointerup", e => { if (e.pointerType === "touch") repair(e); });
   on("keydown", e => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
@@ -197,15 +197,19 @@ export function mountGame(el: HTMLElement) {
     if (n >= 0 && n < N && (Math.abs(mv) > 1 || Math.floor(n / GW) === Math.floor(cur / GW))) cur = n;
     render();
   });
-  const ro = new ResizeObserver(() => {
+  const resize = () => {
     const dpr = devicePixelRatio || 1;
     W = el.clientWidth; H = el.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0);
     render();
-  });
+  };
+  const ro = new ResizeObserver(resize);
+  // a DPR change (zoom, another monitor) need not change the CSS size; the query only matches one DPR, so re-arm
+  const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`)
+    .addEventListener("change", () => { watchDpr(); resize(); }, { once: true, signal: events.signal });
   const io = new IntersectionObserver(([en]) => { vis = en.isIntersecting; });
   const mo = new MutationObserver(() => { readTheme(); render(); });
-  readTheme(); toDemo(); ro.observe(el); io.observe(el);
+  readTheme(); toDemo(); ro.observe(el); io.observe(el); watchDpr();
   mo.observe(document.documentElement, { attributeFilter: ["data-webtui-theme"] });
   raf = requestAnimationFrame(loop);
   Promise.all([500, 600].map(w => document.fonts.load(`${w} 16px ${FONT}`)))

@@ -2,7 +2,6 @@ import { Fragment } from "react";
 import Dots from "../Dots";
 import { caseStudies, sideProjects, type CaseStudy } from "@/data/caseStudies";
 import CaseHash from "./case/CaseHash";
-import FleetSim from "./FleetSim";
 import "./case/case-studies.css";
 
 /** Arrowheads on the diagram: each gets a staggered colour pulse (data flowing, reading order). */
@@ -55,8 +54,6 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
         <span className="sr-only">Stack:</span>
         <span className="dim"><Dots items={c.stack} /></span>
       </p>
-      {/* the reconciler at work: where "restoring / rebuilding" means something */}
-      {c.id === "fleet" && <div className="mt-[1lh]"><FleetSim /></div>}
       <figure className="mt-[1lh]">
         <div className="cs-scroll" role="region" aria-label={`${c.title} architecture diagram`}>
           <pre className="cs-art dim" aria-hidden="true" style={{ "--cols": Math.max(...c.diagram.split("\n").map((l) => [...l.replace(/[{}⟦⟧]/g, "")].length)) } as React.CSSProperties}><Art src={c.diagram} /></pre>
