@@ -15,7 +15,7 @@ export default function Home() {
     <>
       <StatusBar />
       <main id="main" className="mx-auto flex max-w-[120ch] flex-col gap-[2.5lh] px-[1ch] py-[2lh]">
-        <Pane id="about" n={1} title="about"><Hero /></Pane>
+        <Pane id="about" n={1} title="about" heading={false}><Hero /></Pane>
         <Pane id="impact" n={2} title="impact"><Impact /></Pane>
         <Pane id="work" alias="experience" n={3} title="experience"><Experience /></Pane>
         <Pane id="projects" n={4} title="case studies"><CaseStudies /></Pane>
