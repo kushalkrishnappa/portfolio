@@ -69,19 +69,22 @@ export default function StatusBar() {
       <Link href="/#about" className="flex items-center font-bold no-underline">
         <span className="accent"><span className="md:hidden">kk</span><span className="max-md:hidden">kushal</span></span><span className="dim">@</span><span className="max-md:hidden">krishnappa</span>
       </Link>
+      {/* same landmark as the link list below, which replaces it from 69rem; gaps copied from the header so ▾ sits where it did */}
+      <nav aria-label="Sections" className="flex items-center self-stretch pointer-coarse:items-stretch gap-x-[1ch] sm:gap-x-[2ch] min-[69rem]:hidden">
       <select
         aria-label="Jump to section"
         value=""
         onChange={(e) => { if (e.target.value) { location.href = `/#${e.target.value}`; e.target.value = ""; } }} // "/#…", not just the hash, so it works from /blogs too
         // width in ch, not field-sizing (Safari < 26 sizes a select to its widest option); +2ch for the ▾ padding
         style={{ width: `${here.length + 2}ch` }}
-        className="min-[69rem]:hidden pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
+        className="pr-[2ch] appearance-none bg-[var(--background1)] text-[var(--foreground0)] font-[inherit]"
       >
         {/* tmux-style window name: where you are, and the menu to go elsewhere */}
         <option value="">{here}</option>
         {SECTIONS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
       </select>
-      <span aria-hidden="true" className="dim pointer-events-none self-center -ml-[1ch] min-[69rem]:hidden">▾</span>
+      <span aria-hidden="true" className="dim pointer-events-none self-center -ml-[1ch]">▾</span>
+      </nav>
       <nav aria-label="Sections" className="hidden min-[69rem]:flex self-center gap-x-[1ch]">
         {SECTIONS.map((s, i) => (
           <Link key={s.id} href={`/#${s.id}`} aria-current={active === s.id ? "true" : undefined}
