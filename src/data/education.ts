@@ -8,7 +8,7 @@ export const education: Education[] = [
     gpa: "4.0/4.0",
     projects: [
       "Multithreaded key-value server in C (pthreads): 7,000+\u00a0requests at 16\u00a0threads, zero corrupt reads",
-      "Agentic RAG over SEC 10-K filings: recall@5 0.67 → 1.00",
+      "Agentic RAG over SEC 10-K filings: recall@5 0.67\u00a0→\u00a01.00",
       "Calendar app (pair project) on an AVL-balanced interval tree, 368\u00a0tests, mutation-tested",
     ],
   },
