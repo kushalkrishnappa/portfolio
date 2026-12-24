@@ -206,7 +206,7 @@ export const caseStudies: CaseStudy[] = [
     built:
       "An 8-stage harness, co-built with our tech lead, that takes Claude from PRD to PR with a human approval gate after every stage. I designed the stage pipeline, the validators, and the implementation and ticketing stages. Drift and spec-fidelity validators feed one auto-revise loop; every dropped requirement needs a recorded decision.",
     chose: "Gate every stage, not just the final diff: engineers approve a short spec at each step, which is why they trusted it.",
-    result: "9 of 12\u00a0engineers shipped 25+\u00a0features through it in 4\u00a0months; a wrong spec is caught at a gate, not days later in review.",
+    result: "9\u00a0of\u00a012\u00a0engineers shipped 25+\u00a0features through it in 4\u00a0months; a wrong spec is caught at a gate, not days later in review.",
     stack: ["Claude Code", "MCP", "Jira", "git worktrees"],
     diagram: art`
  {PRD}
