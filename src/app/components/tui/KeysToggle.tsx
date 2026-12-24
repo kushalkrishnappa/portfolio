@@ -17,7 +17,7 @@ export default function KeysToggle() {
   };
   return (
     <button type="button" aria-pressed={on} onClick={flip}
-      className="h-auto p-0 bg-transparent text-[var(--dim)] font-normal hover:text-[var(--foreground0)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent)]">
+      className="h-auto p-0 forced-colors:px-[.5ch] bg-transparent text-[var(--dim)] font-normal hover:text-[var(--foreground0)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[var(--accent)]">
       keys<span aria-hidden="true">: <span className="text-[var(--foreground0)]">{on ? "on" : "off"}</span></span>
     </button>
   );

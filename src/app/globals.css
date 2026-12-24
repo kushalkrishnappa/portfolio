@@ -110,6 +110,11 @@
   [is-~=button]:not([box-]):hover { filter: brightness(1.1); }
   /* WebTUI's button.css drops the outline; keyboard users need it back */
   [is-~=button]:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+  /* forced colours drop the send button's fill and leave the keys toggle as bare text; a frame keeps both reading as buttons */
+  @media (forced-colors: active) {
+    button:not([box-]) { outline: 1px solid ButtonText; outline-offset: -1px; }
+    button:not([box-]):focus-visible { outline: 2px solid Highlight; }
+  }
   /* boxed buttons and links draw their border on ::before, inset from the element box; ring that, not the box */
   :is([is-~=button], a)[box-]:focus-visible { outline: none; }
   :is([is-~=button], a)[box-]:focus-visible::before { outline: 1px solid var(--accent); outline-offset: 2px; }
