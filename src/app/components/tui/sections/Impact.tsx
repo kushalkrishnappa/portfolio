@@ -39,10 +39,10 @@ export default function Impact() {
 
       <ul className="grid grid-cols-2 gap-x-[2ch] gap-y-[1.5lh] sm:gap-x-[4ch] lg:grid-cols-4">
         {STATS.map((s) => (
-          <li key={s.ctx} className="impact-cell">
+          <li key={s.ctx} className="impact-cell flex flex-col">
             <strong className={`block leading-[1.2] ${s.n.length > 8 ? "text-[1.2em] sm:text-[1.6em]" : "text-[1.6em]"} text-[var(--foreground0)]`}>{s.n}</strong>
             <span className="block text-balance">{s.ctx.split(/(\S+-\S+)/).map((w, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{w}</span> : w))}</span>{/* hyphenated words never split across lines */}
-            <span className="block dim">{s.at} <a href={`#case-${s.id}`} aria-label={caseLabel(s.id)} className="dim whitespace-nowrap max-sm:block max-sm:w-max pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">→ case</a></span>
+            <span className="block dim mt-auto">{s.at} <a href={`#case-${s.id}`} aria-label={caseLabel(s.id)} className="dim whitespace-nowrap max-sm:block max-sm:w-max pointer-coarse:py-[12px] pointer-coarse:-my-[12px]">→ case</a></span>
           </li>
         ))}
       </ul>
