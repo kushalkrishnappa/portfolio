@@ -7,7 +7,7 @@ import Footer from "@/app/components/tui/sections/Footer";
 import { getAllPosts } from "@/lib/blog";
 import { alt, size } from "@/app/opengraph-image";
 
-const DESCRIPTION = "Writing on distributed systems, infrastructure automation, and security.";
+const DESCRIPTION = "Writing on distributed systems, infrastructure automation and security.";
 
 export const metadata: Metadata = {
   title: "Writing",
