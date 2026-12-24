@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { escapeHtml, LIMITS, parseContact } from "./contact";
+import { escapeHtml, LIMITS, mailtoBody, parseContact } from "./contact";
 
 const good = { name: "Ada", email: "ada@example.com", message: "Hi" };
 
@@ -34,5 +34,19 @@ describe("parseContact", () => {
 describe("escapeHtml", () => {
   it("escapes markup", () => {
     expect(escapeHtml(`<img src=x onerror="a">&'`)).toBe("&lt;img src=x onerror=&quot;a&quot;&gt;&amp;&#39;");
+  });
+});
+
+describe("mailtoBody", () => {
+  it("passes a short message through, encoded", () => {
+    expect(mailtoBody("Hi there\nAda")).toBe(encodeURIComponent("Hi there\nAda"));
+  });
+  it("cuts a long message to fit a mailto link, with a note", () => {
+    for (const msg of ["x".repeat(LIMITS.message), "é\n".repeat(2500)]) {
+      const body = mailtoBody(msg);
+      expect(body.length).toBeLessThanOrEqual(1800);
+      expect(decodeURIComponent(body)).toMatch(/paste the rest from the form\]$/);
+      expect(msg.startsWith(decodeURIComponent(body).split("…")[0])).toBe(true);
+    }
   });
 });

@@ -1,7 +1,7 @@
 "use client";
 import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 import { profile } from "@/data/profile";
-import { LIMITS } from "@/lib/contact";
+import { LIMITS, mailtoBody } from "@/lib/contact";
 
 // `website` is a honeypot: hidden from people, filled by bots, checked by the API.
 const EMPTY = { name: "", email: "", message: "", website: "" };
@@ -74,7 +74,7 @@ export default function ContactForm() {
           {status.type === "error" && "✗ "}{status.type === "success" && "✓ "}
           {status.message || "Goes straight to my inbox."}
           {/* the draft carries what they typed, so a failed send costs no retyping */}
-          {status.type === "error" && <> Or email it to <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Hello from ${form.name || "your site"}`)}&body=${encodeURIComponent(form.message)}`} className="hi">{profile.email}</a>.</>}
+          {status.type === "error" && <> Or email it to <a href={`mailto:${profile.email}?subject=${encodeURIComponent(`Hello from ${form.name || "your site"}`)}&body=${mailtoBody(form.message)}`} className="hi">{profile.email}</a>.</>}
         </p>
       </div>
     </form>
