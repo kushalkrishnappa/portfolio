@@ -22,6 +22,8 @@
     .cs-sum { display: none; }
     .cs-d::details-content { content-visibility: visible; display: block; }
     .cs { display: grid; grid-template-columns: 34ch minmax(0, 1fr); column-gap: 3ch; }
+    /* the visually hidden radios ride with the viewport, so focusing one (click, ↑ ↓) never scrolls the page */
+    .cs > input { position: fixed; top: 50%; }
     /* Every tab shares one full-height area at a fixed 2.5lh slot (--n), so each can stay
        stuck beside a long case: the list follows the reader instead of leaving a void. */
     .cs-tab {

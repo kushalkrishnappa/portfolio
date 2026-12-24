@@ -23,7 +23,11 @@ export default function CaseHash() {
     };
     const pick = (e: Event) => {
       const t = e.target as HTMLInputElement;
-      if (t.name === "case" && t.checked) history.replaceState(null, "", "#case-" + t.id.slice(3));
+      if (t.name !== "case" || !t.checked) return;
+      history.replaceState(null, "", "#case-" + t.id.slice(3));
+      // desktop: a reader scrolled deep into a long case would land mid-way into the next one
+      const p = document.getElementById("projects");
+      if (desk.matches && p && p.getBoundingClientRect().top < 0) p.scrollIntoView({ block: "start" });
     };
     // phones: opening a case by tap gives it a shareable hash too
     const opened = (e: Event) => {
