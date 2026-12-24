@@ -40,7 +40,7 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
         <span className="block pl-[5ch]"><strong className="accent">{c.metric}</strong> <span className="dim">{c.context}</span></span>
       </summary>
       <h3 id={`case-${c.id}-h`} className="hi cs-head">{c.title}</h3>
-      <p className="dim">{c.org} · {c.year}</p>
+      <p className="dim"><Dots items={[c.org, c.year]} /></p>
       <dl className="cs-psr mt-[1lh]">
         <dt>problem</dt><dd>{c.problem}</dd>
         <dt>built</dt><dd>{c.built}</dd>
@@ -48,7 +48,7 @@ function Detail({ c, n }: { c: CaseStudy; n: number }) {
         <dt>result</dt>
         <dd>
           <span className="hi">{c.result}</span>
-          {c.link && <> <a className={link} href={c.link.href} {...ext}>{c.link.label}{"\u00a0↗"}</a></>}
+          {c.link && <> <a className={link} href={c.link.href} {...ext}>{c.link.label}<span aria-hidden="true">{"\u00a0↗"}</span></a></>}
         </dd>
       </dl>
       <p className="mt-[1lh] flex flex-wrap gap-x-[1ch] gap-y-[.5lh]">
@@ -72,7 +72,7 @@ export default function CaseStudies() {
   return (
     <>
       <p className="cs-hint dim mb-[1lh]">
-        {caseStudies.length} systems · <span className="lg:hidden">tap one to open</span><span className="max-lg:hidden">pick one <span aria-hidden="true" className="pointer-coarse:hidden">(click or ↑ ↓)</span></span>
+        {caseStudies.length} systems · <span className="lg:hidden"><span className="hidden pointer-coarse:inline">tap</span><span className="pointer-coarse:hidden">click</span> one to open</span><span className="max-lg:hidden">pick one <span aria-hidden="true" className="pointer-coarse:hidden">(click or ↑ ↓)</span></span>
       </p>
       <CaseHash />
       <fieldset className="cs">
@@ -81,7 +81,7 @@ export default function CaseStudies() {
           <Fragment key={c.id}>
             <input type="radio" name="case" id={`cs-${c.id}`} defaultChecked={i === 0} className="sr-only" />
             <label htmlFor={`cs-${c.id}`} className="cs-tab" style={{ "--n": i, "--rest": caseStudies.length - 1 - i } as React.CSSProperties}>
-              <span className="cs-mark" aria-hidden="true">▸</span> <span className="dim">{String(i + 1).padStart(2, "0")}</span> {c.title}
+              <span className="cs-mark" aria-hidden="true">▸</span> <span className="dim">{String(i + 1).padStart(2, "0")}</span>{` ${c.title}`}
               <span className="block pl-[5ch] dim">{c.metric}</span>
             </label>
             <Detail c={c} n={i + 1} />
@@ -100,7 +100,7 @@ export default function CaseStudies() {
               <span className="dim"><Dots items={[
                 p.href ? <a key="n" className={link} href={p.href} {...ext}>{p.name}/<span aria-hidden="true">{"\u00a0↗"}</span></a> : <span key="n" className="hi">{p.name}/</span>,
                 ...(p.note?.split(" · ") ?? []),
-                ...(p.writeup ? [<a key="w" className={link} href={p.writeup} {...ext}>write-up{"\u00a0↗"}</a>] : []),
+                ...(p.writeup ? [<a key="w" className={link} href={p.writeup} {...ext}>write-up<span aria-hidden="true">{"\u00a0↗"}</span></a>] : []),
               ]} /></span>
               <span className="block text-[var(--foreground1)]">{p.blurb}</span>
             </span>

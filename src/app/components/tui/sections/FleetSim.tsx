@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Dots from "../Dots";
 
 // Cell states: 0 healthy, 1 failed, 2 restoring (snapshot), 3 restoring (rebuild), 4 operator-offline.
 // every glyph must exist in the self-hosted JetBrains Mono subset, or a fallback font breaks the grid
@@ -126,10 +127,9 @@ export default function FleetSim() {
             ))}
           </div>
         ))}
-        <p className="mt-[.5lh] min-h-[2lh]">
-          <span className="dim">sim · </span>
-          {/* each count trails its separator, so a wrap never starts a line with "·" */}
-          <span className="dim"><span className="whitespace-nowrap"><G s={2} />{frame.snap} restoring ·</span> <span className="whitespace-nowrap"><G s={3} />{frame.rebuild} rebuilding ·</span> <span className="whitespace-nowrap"><G s={4} />{frame.human} waiting on a human</span></span>
+        {/* Dots: no line starts or ends with "·"; two lines reserved so a wrap doesn't shift the page */}
+        <p className="dim mt-[.5lh] min-h-[2lh]">
+          <Dots items={["sim", <><G s={2} />{frame.snap} restoring</>, <><G s={3} />{frame.rebuild} rebuilding</>, <><G s={4} />{frame.human} waiting on a human</>]} />
         </p>
       </div>
     </div>

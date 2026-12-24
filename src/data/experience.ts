@@ -28,7 +28,7 @@ export const experience: Role[] = [
     bullets: [
       { text: "Took over **AI Identities 3\u00a0weeks before a board-requested launch** and shipped it on schedule in 13\u00a0PRs, from Neo4j privilege queries to dormant-identity detection on AWS IAM.", case: "identities" },
       { text: "Built **real-time AI-security alerting**: zero duplicate or dropped alerts across tenants, critical risks flagged within 60\u00a0s.", case: "alerts" },
-      { text: "Co-built an **8-stage agentic dev harness** that takes a requirements doc to a pull request, with a human approval gate at each stage; 9 of 12\u00a0engineers shipped 25+\u00a0features with it in 4\u00a0months.", case: "harness" },
+      { text: "Co-built an **8-stage agentic dev harness** that takes a requirements doc to a pull request, with a human approval gate at each stage; 9\u00a0of\u00a012\u00a0engineers shipped 25+\u00a0features with it in 4\u00a0months.", case: "harness" },
     ],
   },
   {

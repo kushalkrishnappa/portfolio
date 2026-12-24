@@ -25,4 +25,10 @@
     .hero-actions > a:not([box-]) { width: calc(100% - 1ch); justify-self: center; }
     .hero-actions > a { width: 100%; justify-content: center; text-align: center; }
   }
+  /* high-contrast mode drops the résumé button's fill; a frame keeps it reading as a button like its three neighbours */
+  /* (its fill is a gradient inset .5lh top and bottom, so the frame is too; an overlay, so layout doesn't move) */
+  @media (forced-colors: active) {
+    .hero-actions > a:not([box-]) { position: relative; }
+    .hero-actions > a:not([box-])::after { content: ""; position: absolute; inset: .5lh 0; border: 1px solid LinkText; pointer-events: none; }
+  }
 }

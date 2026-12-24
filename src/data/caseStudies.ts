@@ -34,7 +34,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Fleet reconciliation",
     org: "Everpure (Pure Storage)",
     year: "2023–24",
-    metric: "5\u00a0h+ → ~10\u00a0min",
+    metric: "5+\u00a0h → ~10\u00a0min",
     context: "testbed recovery across 9,000+\u00a0VMs",
     problem:
       "2,000 OpenStack testbeds (9,000+\u00a0VMs). A failed testbed waited hours on a contractor, a Slack thread and a script that rebuilt 8 at a time.",
@@ -75,9 +75,9 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "A disruptive image restarted every machine in a group together: a 3,000-machine test pool could drop to zero, and one bad image broke all of it.",
     built:
-      "The gate Dominator, the fleet image deployer, checks before any restart: per-group concurrency budgets in Consul, and a wait for running tests.",
+      "A gate that Dominator, the fleet image deployer, checks before any restart: per-group concurrency budgets in Consul, and a wait for running tests.",
     chose: "A plug-in interface on the deployer's existing check\u00a0/\u00a0request\u00a0/\u00a0cancel hook, not a testbed-only gate: other teams plug in their own state checks.",
-    result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff, and a partner team's read-through cache cut peak DB reads ~7×.",
+    result: "Restarts roll through a pool in bounded waves. I then led the postmortem of a 1,000+ agent retry storm: load shedding (503 + Retry-After), jittered backoff and a partner team's read-through cache cut peak DB reads ~7×.",
     link: {
       href: "https://github.com/Cloud-Foundations/Dominator/tree/master/cmd/disruption-manager",
       label: "Later rebuilt in Go and open-sourced by the deployer's maintainer",
@@ -206,7 +206,7 @@ export const caseStudies: CaseStudy[] = [
     built:
       "An 8-stage harness, co-built with our tech lead, that takes Claude from PRD to PR with a human approval gate after every stage. I designed the stage pipeline, the validators, and the implementation and ticketing stages. Drift and spec-fidelity validators feed one auto-revise loop; every dropped requirement needs a recorded decision.",
     chose: "Gate every stage, not just the final diff: engineers approve a short spec at each step, which is why they trusted it.",
-    result: "9 of 12\u00a0engineers shipped 25+\u00a0features through it in 4\u00a0months; a wrong spec is caught at a gate, not days later in review.",
+    result: "9\u00a0of\u00a012\u00a0engineers shipped 25+\u00a0features through it in 4\u00a0months; a wrong spec is caught at a gate, not days later in review.",
     stack: ["Claude Code", "MCP", "Jira", "git worktrees"],
     diagram: art`
  {PRD}

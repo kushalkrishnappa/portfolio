@@ -19,7 +19,7 @@ export default function Impact() {
       <figure>
         <figcaption>
           {/* the page's biggest win reads at the same scale as the grid below, not smaller */}
-          <strong className="block leading-[1.2] text-[1.6em] text-[var(--foreground0)]">5 h+ → ~10 min</strong>
+          <strong className="block leading-[1.2] text-[1.6em] text-[var(--foreground0)]">5+ h → ~10 min</strong>
           <Dots items={[
             <span key="a" className="text-[var(--foreground1)]">testbed recovery</span>,
             <span key="b" className="text-[var(--foreground1)]">9,000+ VM fleet</span>,
@@ -29,7 +29,7 @@ export default function Impact() {
         <div aria-hidden="true" className="mt-[.5lh] grid grid-cols-[7ch_1fr_8ch] gap-x-[1ch]">
           <span className="dim">before</span>
           <span className="impact-bar" style={{ width: "100%" }} />
-          <span className="dim">5 h+</span>
+          <span className="dim">5+ h</span>
           <span className="dim">after</span>
           {/* 10 min / 300 min ≈ 3.3%, floored to one cell so it stays visible */}
           <span className="impact-bar impact-bar-after" style={{ width: "max(1ch, round(3.3%, 1ch))" }} />
