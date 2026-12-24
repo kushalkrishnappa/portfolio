@@ -2,24 +2,19 @@
 import { GW, GH, N, ROUND, OK, DOWN, HELD, WAIT, FIX, seeded, createState, availability, dispatch, step, resultLines, type State } from "./fleetSim";
 
 const TAU = Math.PI * 2;
-// no colour names: dot and ring colours follow the theme
-const HINT = ["Fix big dots.", "Rings are an engineer's."];
+const HINT = ["Fix red dots.", "Black rings: an engineer's."];
 
 /** Mounts onto a host holding a <canvas> and a [role=status] node; returns the teardown. */
-export function mountGame(el: HTMLElement) {
+export function mountGame(el: HTMLElement, { paused = () => false }: { paused?: () => boolean } = {}) {
   const cv = el.querySelector("canvas")!, g = cv.getContext("2d")!, live = el.querySelector("[role=status]")!;
-  // theme tokens are var()/color-mix() chains; a probe's computed `color` gives the canvas a concrete value
-  const probe = el.appendChild(document.createElement("span"));
-  probe.hidden = true;
-  const color = (v: string) => { probe.style.color = v; return getComputedStyle(probe).color; };
-  let PAPER = "", INK = "", RED = "", SOFT = "", FONT = "monospace", ready = false;
-  const readTheme = () => {
-    PAPER = color("var(--background0)"); INK = color("var(--foreground0)"); RED = color("var(--accent)");
-    SOFT = color("var(--dim, var(--foreground2))"); FONT = getComputedStyle(el).fontFamily;
-  };
+  const css = getComputedStyle(document.documentElement);
+  const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+  const PAPER = token("--paper", "#f6f1e6"), INK = token("--ink", "#14213d"), RED = token("--red", "#b8321a"), SOFT = token("--soft", "#4a5470");
+  const FONT = token("--mono", '"IBM Plex Mono", ui-monospace, monospace');
+  let ready = false;
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const touch = matchMedia("(pointer: coarse)").matches;
-  let s: State, mode: "demo" | "still" | "play" | "over", cur = 44, idle = 0, overT = 0, clock = 0, vis = true, last = 0, raf = 0;
+  let s: State, mode: "demo" | "still" | "play" | "over", cur = 44, idle = 0, overT = 0, clock = 0, vis = true, last = 0, raf = 0, held = false;
   let W = 0, H = 0, box = { x: 0, y: 0, c: 1 }, fx: { at: number; wrong?: boolean }[] = [];
 
   const text = (str: string, x: number, y: number, size: number, color = INK, align: CanvasTextAlign = "left", weight = 500, track = 0, max?: number) => {
@@ -67,14 +62,16 @@ export function mountGame(el: HTMLElement) {
   }
 
   function render() {
+    held = paused();
     el.classList.toggle("play", mode === "play");
     if (!ready || !W || !H) return;
     g.clearRect(0, 0, W, H);
     const pad = W * 0.06, u = Math.min(1.2, W / 520), big = Math.max(30, 44 * u), small = W < 420 ? 11 : 12, hs = W < 420 ? 12 : 13;
     const head = small + 16 * u + big + 4 + small + 14 * u, foot = 12 * u + 14 + 10 * u;
     g.font = `500 ${hs}px ${FONT}`;
-    const hint = [HINT.join(" ")];
-    const fit = (b: number) => g.measureText(hint[0]).width <= b ? hint : HINT.flatMap(part => {
+    const stopped = held && mode === "play";
+    const hint = stopped ? ["Paused. Press Play motion."] : [HINT.join(" ")];
+    const fit = (b: number) => g.measureText(hint[0]).width <= b ? hint : (stopped ? hint : HINT).flatMap(part => {
       const out = [""];
       for (const word of part.split(" ")) {
         const last = out[out.length - 1], next = (last + " " + word).trim();
@@ -111,7 +108,7 @@ export function mountGame(el: HTMLElement) {
       if (k < s.slots.length) circle(px, fy + small / 2, 5, INK); else circle(px, fy + small / 2, 4.5, INK, 1.2);
     }
     fy += 14 + 10 * u;
-    if (!over) lines.forEach((l, k) => text(l, x0, fy + k * hs * 1.4, hs, SOFT, "left", 500, 0, B));
+    if (!over) lines.forEach((l, k) => text(l, x0, fy + k * hs * 1.4, hs, stopped ? RED : SOFT, "left", 500, 0, B));
     g.globalAlpha = 1;
 
     const cx = W / 2;
@@ -136,7 +133,7 @@ export function mountGame(el: HTMLElement) {
     render();
   };
   const start = () => {
-    if (mode === "over" && overT > 7.3) return; // a last-second repair must not skip the result
+    if (mode === "over" && overT > 7.3 && !paused()) return; // a last-second repair must not skip the result
     s = createState(); mode = "play"; idle = 0; fx = []; live.textContent = ""; render();
   };
   const repairCell = (i: number) => {
@@ -163,7 +160,8 @@ export function mountGame(el: HTMLElement) {
     raf = requestAnimationFrame(loop);
     if (now - last < 40) return; // ~25 fps
     const dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (mode !== "still" && vis && !document.hidden) tick(dt);
+    if (paused() !== held) render();
+    if (mode !== "still" && vis && !document.hidden && !paused()) tick(dt);
   }
 
   const events = new AbortController();
@@ -208,15 +206,13 @@ export function mountGame(el: HTMLElement) {
   const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`)
     .addEventListener("change", () => { watchDpr(); resize(); }, { once: true, signal: events.signal });
   const io = new IntersectionObserver(([en]) => { vis = en.isIntersecting; });
-  const mo = new MutationObserver(() => { readTheme(); render(); });
-  readTheme(); toDemo(); ro.observe(el); io.observe(el); watchDpr();
-  mo.observe(document.documentElement, { attributeFilter: ["data-webtui-theme"] });
+  toDemo(); ro.observe(el); io.observe(el); watchDpr();
   raf = requestAnimationFrame(loop);
   Promise.all([500, 600].map(w => document.fonts.load(`${w} 16px ${FONT}`)))
     .then(() => document.fonts.ready)
     .finally(() => { ready = true; render(); });
 
   return () => {
-    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); mo.disconnect(); events.abort(); probe.remove();
+    cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); events.abort();
   };
 }
